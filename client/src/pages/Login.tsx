@@ -21,7 +21,7 @@ const Login = () => {
 
   const onSubmit = (data: LoginInput) => {
     loginUser(data, {
-      onSuccess: () => navigate("/")
+      onSuccess: () => navigate("/dashboard")
     });
   };
 
@@ -34,7 +34,7 @@ const Login = () => {
   }
   
   if (user) {
-    return <Navigate to="/" replace />;
+    return <Navigate to="/dashboard" replace />;
   }
   
 

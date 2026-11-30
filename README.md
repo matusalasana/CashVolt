@@ -1,285 +1,137 @@
+# CashVolt
 
-<!-- Banner -->
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=1D4ED8&height=140&section=header"/>
-
-# 💰 CashVolt — Personal Finance Management Platform
+CashVolt is a personal finance app for keeping accounts, transactions, budgets, savings goals, and financial insights in one place. Its dashboard turns everyday money activity into a clearer picture of your finances.
 
 <p align="center">
-  <img src="https://img.shields.io/github/stars/matusalasana/CashVolt?style=flat&color=1D4ED8"/>
-  <img src="https://img.shields.io/github/forks/matusalasana/CashVolt?style=flat&color=1D4ED8"/>
-  <img src="https://img.shields.io/github/license/matusalasana/CashVolt?style=flat&color=1D4ED8"/>
-</p>
-
-> A modern full-stack personal finance management platform built with the **PERN Stack**.
-
-CashVolt helps users manage income, expenses, budgets, and financial insights through a fast, scalable, and intuitive dashboard experience.
-
-Designed with modern frontend architecture and secure backend systems, the platform focuses on performance, usability, and production-grade scalability.
-
-
-## 🌐 Live Demo
-
-<p align="center">
-  <a href="https://cash-volt.vercel.app">
-    <img width="90%" src="./screenshots/dashboard-preview.jpg" alt="CashVolt Dashboard Preview"/>
-  </a>
+  <a href="https://cash-volt.vercel.app">Live app</a>
+  ·
+  <a href="https://github.com/matusalasana/CashVolt/issues">Report an issue</a>
 </p>
 
 <p align="center">
-  <a href="https://cash-volt.vercel.app">
-    <img src="https://img.shields.io/badge/Live%20Demo-1D4ED8?style=for-the-badge&logo=vercel&logoColor=white"/>
-  </a>
+  <img src="./screenshots/dashboard-preview.jpg" alt="CashVolt dashboard" width="900" />
 </p>
 
-## ✨ Highlights
+## Features
 
-- Secure JWT Authentication
-- Budget & expense management
-- Real-time financial analytics
-- Interactive dashboard system
-- Optimized API caching
-- Responsive modern UI
-- Scalable PERN architecture
+- **Dashboard and analytics** — review account balances, income, expenses, and trends.
+- **Transactions and categories** — record financial activity and organize it by category.
+- **Accounts** — keep multiple financial accounts together.
+- **Budgets and savings** — set category budgets and track savings goals.
+- **Authentication** — sign in to a protected, personal workspace.
+- **Responsive interface** — use the app on desktop and mobile, with light and dark themes.
 
-# 🛠️ Tech Stack
+## Technology
 
-## 🎨 Frontend
+| Area | Technologies |
+| --- | --- |
+| Client | React 19, TypeScript, Vite |
+| UI | Tailwind CSS 4, DaisyUI, Lucide |
+| Data and forms | TanStack Query, Axios, React Hook Form, Zod |
+| Charts | Chart.js, Recharts |
+| Server | Node.js, Express 5 |
+| Database | PostgreSQL with Neon |
+| Authentication | JSON Web Tokens, HTTP cookies |
 
-<p>
-  <img src="https://skillicons.dev/icons?i=react,ts,vite,tailwind,zustand" />
-</p>
+## Project layout
 
-- React 19
-- TypeScript
-- Vite
-- Tailwind CSS v4
-- DaisyUI
-- Zustand
-- TanStack Query
-- React Hook Form
-- Zod Validation
-- Axios
-- Framer Motion
-- Chart.js
-
-## ⚙️ Backend
-
-<p>
-  <img src="https://skillicons.dev/icons?i=nodejs,express,postgres,redis" />
-</p>
-
-- Node.js
-- Express.js
-- Neon PostgreSQL
-- Redis
-- JWT Authentication
-- Zod Validation
-- Winston Logger
-
-# 🚀 Core Features
-
-## 🔐 Authentication System
-- JWT authentication
-- Refresh token rotation
-- Protected routes
-- HTTP-only cookies
-- Role-based access control
-
-## 💳 Finance Management
-- Income & expense tracking
-- Multi-account management
-- Budget planning system
-- Category organization
-- Transaction history
-
-## 📊 Analytics Dashboard
-- Financial summaries
-- Expense breakdown charts
-- Income vs expense visualization
-- Monthly and yearly analytics
-
-## ⚡ System Features
-- Responsive modern UI
-- Dark / light theme support
-- Optimized API requests
-- Rate limiting & backend security
-- Error handling & validation
-- Modular scalable architecture
-
-# 🏗️ Architecture
-
-```bash
-Client (React + Vite)
-        ↓
-API Layer (Axios + React Query)
-        ↓
-Server (Express + TypeScript)
-        ↓
-Database (Neon PostgreSQL)
-```
-
-# 📁 Project Structure
-
-```bash
+```text
 CashVolt/
-│
 ├── client/
+│   ├── public/
 │   └── src/
-│       ├── api/
-│       ├── components/
-│       ├── context/
-│       ├── pages/
-│       ├── hooks/
-│       ├── types/
-│       ├── utils/
-│       ├── App.tsx
-│       ├── index.css
-│       └── main.tsx
-│    
-├── server/
-│   └── src/
-│       ├── config/
-│       ├── middleware/
-│       ├── modules/
-│       ├── utils/
-│       ├── App.js
-│       └── server.js
-│
-└── README.md
+│       ├── api/          # API client and resource endpoints
+│       ├── components/   # Shared UI and feature components
+│       ├── context/      # App-wide context providers
+│       ├── hooks/        # Data and authentication hooks
+│       ├── pages/        # Route-level screens
+│       ├── types/        # TypeScript types and validation schemas
+│       └── utils/
+└── server/
+    └── src/
+        ├── config/       # Database and environment configuration
+        ├── middleware/
+        ├── modules/      # API routes and feature logic
+        └── utils/
 ```
 
-# ⚡ Installation
+## Getting started
 
-## 📥 Clone Repository
+### Prerequisites
+
+- Node.js 20 or newer and npm
+- A PostgreSQL database, such as a Neon project
+
+### 1. Clone the repository
 
 ```bash
-git clone git@github.com:matusalasana/CashVolt.git
-```
-
-## 📂 Navigate Into Project
-
-```bash
+git clone https://github.com/matusalasana/CashVolt.git
 cd CashVolt
 ```
 
-# 🎨 Frontend Setup
+### 2. Configure the server
 
-## 📁 Navigate To Frontend
-
-```bash
-cd client
-```
-
-## 📦 Install Dependencies
-
-```bash
-npm install
-```
-
-## 🚀 Start Frontend Development Server
-
-```bash
-npm run dev
-```
-
-Frontend runs on:
-
-```bash
-http://localhost:5173
-```
-
-# 🛠️ Backend Setup
-
-## 📁 Navigate To Backend
-
-```bash
-cd server
-```
-
-## 📦 Install Dependencies
-
-```bash
-npm install
-```
-
-## 🔑 Create Environment Variables
-
-Create a `.env` file:
+Create `server/.env` with the database connection string and JWT secret:
 
 ```env
 PORT=3000
-
-DATABASE_URL=your_neon_database_url
-
-JWT_SECRET=your_jwt_secret
-
-FRONTEND_URL=your_frontend_url
-
+DATABASE_URL=your_postgresql_connection_string
+JWT_SECRET=replace_with_a_long_random_secret
+FRONTEND_URL=https://cash-volt.vercel.app
 FRONTEND_LOCALHOST_URL=http://localhost:5173
-
 NODE_ENV=development
 ```
 
-## 🚀 Start Backend Development Server
+`DATABASE_URL` and `JWT_SECRET` are required for the server to provide its database and authentication features. Use your own values; do not commit `.env` files.
+
+Install dependencies and start the API:
 
 ```bash
+cd server
+npm install
 npm run dev
 ```
 
-Backend runs on:
+The API listens on `http://localhost:3000`.
+
+### 3. Start the client
+
+In a second terminal, from the repository root:
 
 ```bash
-http://localhost:3000
+cd client
+npm install
+npm run dev
 ```
 
-# 🌍 Deployment
+Open the local URL printed by Vite (by default, `http://localhost:5173`). In development the client sends API requests to `http://localhost:3000/api`; in production it uses `/api`.
 
-CashVolt can be deployed on:
+## Development commands
 
-## 🎨 Frontend
-- Vercel
-- Netlify
+Run these commands from `client/`:
 
-## 🛠️ Backend
-- Railway
-- Render
-- VPS
-- Docker
-- AWS
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the Vite development server |
+| `npm run build` | Create the production client build |
+| `npm run lint` | Run ESLint |
+| `npm run preview` | Preview the production build locally |
 
-# 🚀 Performance Optimizations
+Run `npm run dev` from `server/` to start the API with Nodemon.
 
-- React Query Caching
-- Optimized API Calls
-- Bundle Optimization
-- Code Splitting
+## Deployment
 
-# 🔮 Future Improvements
+The client is configured for Vercel deployment. The Express API can be deployed to a Node.js host that supports long-running services. Configure the database connection, JWT secret, and allowed frontend origins in the server environment before deploying.
 
-- Email Notifications
-- AI Insights 
-- Real-Time Notifications
-- Mobile Application
-- Exportable financial reports
+## Contributing
 
-# 👨‍💻 Author
+Issues and pull requests are welcome. For substantial changes, please open an issue first to discuss the approach. Before submitting a client change, run:
 
-### Sana — Full-Stack Developer
+```bash
+npm run lint
+npm run build
+```
 
-<p align="left">
-  <a href="mailto:matusalasana@gmail.com">
-    <img src="https://img.shields.io/badge/Gmail-1D4ED8?style=for-the-badge&logo=gmail&logoColor=white"/>
-  </a>
+## License
 
-  <a href="#">
-    <img src="https://img.shields.io/badge/LinkedIn-1D4ED8?style=for-the-badge&logo=linkedin&logoColor=white"/>
-  </a>
-
-  <a href="#">
-    <img src="https://img.shields.io/badge/Portfolio-111827?style=for-the-badge&logo=firefox&logoColor=white"/>
-  </a>
-</p>
-
-### ⭐ Thanks for visiting
-
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=1D4ED8&height=140&section=footer"/>
+No repository-wide license file is currently included. Please contact the project owner before redistributing this project.

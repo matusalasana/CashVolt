@@ -23,6 +23,7 @@ import TermsOfService from "./pages/TermsOfService";
 import AboutDevelopers from "./pages/AboutDevelopers";
 import Login from "./pages/Login";
 import Signup from "./pages/Signup";
+import Landing from "./pages/Landing";
 import NotFound from "./pages/NotFound";
 
 function App() {
@@ -38,6 +39,7 @@ function App() {
 
       <Routes>
         {/* PUBLIC ROUTES */}
+        <Route path="/" element={<Landing />} />
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
         <Route path="/about" element={<About />} />
@@ -49,7 +51,7 @@ function App() {
         {/* PROTECTED ROUTES */}
         <Route element={<ProtectedRoutes />}>
           <Route element={<AppLayout />}>
-            <Route path="/" element={<Dashboard />} />
+            <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/transactions" element={<Transactions />} />
             <Route path="/budgets" element={<Budgets />} />
             <Route path="/accounts" element={<Accounts />} />
