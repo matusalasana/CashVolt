@@ -53,6 +53,8 @@ app.get("/health", async (_req, res) => {
   res
     .status(databaseConnected ? 200 : 503)
     .set("Cache-Control", "no-store")
+    .set("X-Content-Type-Options", "nosniff")
+    .set("Referrer-Policy", "no-referrer")
     .type("html")
     .send(html);
 });
