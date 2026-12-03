@@ -143,7 +143,7 @@ server/src/modules/ai/
 - `providers/chat-completions.provider.js` handles the shared request,
   timeout, and error behavior.
 - `providers/gemini.provider.js` configures Google's Gemini OpenAI-compatible
-  endpoint and defaults to `gemini-2.5-flash`.
+  endpoint and defaults to `gemini-3.5-flash-lite`.
 - `providers/openai.provider.js` configures the OpenAI endpoint.
 - The two test files cover deterministic calculations and provider/error
   handling.
@@ -306,7 +306,7 @@ Category mutations invalidate insight and budget recommendation queries.
 
 - Provider: Google Gemini by default; OpenAI is also supported.
 - Endpoint: `https://generativelanguage.googleapis.com/v1beta/openai`.
-- Default model: `gemini-2.5-flash`.
+- Default model: `gemini-3.5-flash-lite`.
 - Model override: `AI_MODEL`.
 - Provider selector: `AI_PROVIDER=gemini` (default) or `AI_PROVIDER=openai`.
 - Credentials are read only by the backend provider adapter.
@@ -351,7 +351,7 @@ configuration is maintained in `server/.env.example`.
 | `NODE_ENV` | No | Controls production cookie settings. |
 | `AI_PROVIDER` | No | `gemini` (default) or `openai`. |
 | `AI_API_KEY` | For model-backed endpoints | API key for the selected provider, used only by the backend. |
-| `AI_MODEL` | No | Model name; defaults to `gemini-2.5-flash` for Gemini and `gpt-4o-mini` for OpenAI. |
+| `AI_MODEL` | No | Model name; defaults to `gemini-3.5-flash-lite` for Gemini and `gpt-4o-mini` for OpenAI. |
 | `AI_REQUEST_TIMEOUT_MS` | No | Provider timeout from 1000 to 60000 ms; defaults to `20000`. |
 
 Example AI settings, using placeholders only:
@@ -359,7 +359,7 @@ Example AI settings, using placeholders only:
 ```env
 AI_PROVIDER=gemini
 AI_API_KEY=replace_with_your_own_key
-AI_MODEL=gemini-2.5-flash
+AI_MODEL=gemini-3.5-flash-lite
 AI_REQUEST_TIMEOUT_MS=20000
 ```
 
@@ -708,6 +708,9 @@ output. They do not call a live provider or PostgreSQL database.
 - **`AI_PROVIDER_TIMEOUT`** — check server connectivity to the configured
   provider or increase
   `AI_REQUEST_TIMEOUT_MS` within its supported 1,000–60,000 ms range.
+- **`AI_MODEL_NOT_FOUND`** — set `AI_MODEL` to a Gemini model enabled for your
+  API key. New projects should use a current model such as
+  `gemini-3.5-flash-lite`; access to Gemini 2.5 models is limited.
 - **No budget suggestions** — the feature requires spending in at least two
   of the three complete months before the selected budget period. It also
   suppresses suggestions close to the existing budget.

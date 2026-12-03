@@ -161,11 +161,38 @@ test("Gemini provider uses Google's endpoint, default model, and JSON output", a
           "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
         );
         assert.equal(request.options.headers.Authorization, "Bearer test-key-not-used");
-        assert.equal(body.model, "gemini-2.5-flash");
+        assert.equal(body.model, "gemini-3.5-flash-lite");
         assert.equal("temperature" in body, false);
         assert.equal("max_completion_tokens" in body, false);
         assert.deepEqual(body.response_format, { type: "json_object" });
         assert.equal(content, '{"intent":"unsupported"}');
+      },
+    );
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test("provider explains when Gemini cannot find the configured model", async () => {
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async () => new Response("not found", { status: 404 });
+
+  try {
+    await withEnvironment(
+      {
+        AI_PROVIDER: "gemini",
+        AI_API_KEY: "test-key-not-used",
+        AI_MODEL: undefined,
+        AI_REQUEST_TIMEOUT_MS: "20000",
+      },
+      async () => {
+        await assert.rejects(
+          () => getAIProvider().generateResponse("system", "question"),
+          (error) =>
+            error instanceof AIProviderError &&
+            error.code === "AI_MODEL_NOT_FOUND" &&
+            error.message.includes("AI_MODEL"),
+        );
       },
     );
   } finally {

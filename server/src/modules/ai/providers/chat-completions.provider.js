@@ -76,6 +76,13 @@ export class ChatCompletionsProvider {
       });
     }
 
+    if (response.status === 404) {
+      throw new AIProviderError(
+        "AI provider could not find the configured model. Set AI_MODEL to a model available to your provider.",
+        { code: "AI_MODEL_NOT_FOUND" },
+      );
+    }
+
     if (!response.ok) {
       throw new AIProviderError(
         `AI provider returned an unsuccessful response (HTTP ${response.status}).`,

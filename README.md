@@ -70,7 +70,7 @@ FRONTEND_LOCALHOST_URL=http://localhost:5173
 NODE_ENV=development
 AI_PROVIDER=gemini
 AI_API_KEY=your_AI_API_KEY
-AI_MODEL=gemini-2.5-flash
+AI_MODEL=gemini-3.5-flash-lite
 AI_REQUEST_TIMEOUT_MS=20000
 ```
 
