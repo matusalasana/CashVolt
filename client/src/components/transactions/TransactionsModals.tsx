@@ -23,28 +23,27 @@ const TransactionsModals = ({
 
   return (
     <>
-      {/* ADD */}
       {isAddOpen && (
-        <div className="modal modal-open animate-in fade-in duration-300">
-          <div className="modal-box p-0 max-w-lg bg-transparent border-none shadow-none relative">
+        <div className="transactions-modal">
+          <div className="transactions-modal-panel" role="dialog" aria-modal="true" aria-label="Add transaction">
             <TransactionForm
               mode="add"
               onSuccess={() => setIsAddOpen(false)}
               isTransactionLoading={isTransactionLoading}
             />
           </div>
-
-          <div
-            className="modal-backdrop bg-base-900/40 backdrop-blur-sm"
+          <button
+            className="transactions-modal-backdrop"
+            type="button"
             onClick={() => setIsAddOpen(false)}
+            aria-label="Close add transaction form"
           />
         </div>
       )}
 
-      {/* EDIT */}
       {isEditOpen && editingTransaction && (
-        <div className="modal modal-open animate-in fade-in duration-300">
-          <div className="modal-box p-0 max-w-lg bg-transparent border-none shadow-none relative">
+        <div className="transactions-modal">
+          <div className="transactions-modal-panel" role="dialog" aria-modal="true" aria-label="Edit transaction">
             <TransactionForm
               mode="edit"
               transaction={editingTransaction}
@@ -52,14 +51,15 @@ const TransactionsModals = ({
               isTransactionLoading={isTransactionLoading}
             />
           </div>
-          <div
-            className="modal-backdrop bg-base-900/40 backdrop-blur-sm"
+          <button
+            className="transactions-modal-backdrop"
+            type="button"
             onClick={() => setIsEditOpen(false)}
+            aria-label="Close edit transaction form"
           />
         </div>
       )}
 
-      {/* DELETE */}
       {isDeleteOpen && deletingTransaction && (
         <DeleteConfirmationCard
           item_name="Transaction"

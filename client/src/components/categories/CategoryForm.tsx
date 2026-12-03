@@ -3,7 +3,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect } from "react";
 import { useCreateCategory, useUpdateCategory } from "../../hooks/useCategories";
-import { Loader2, X, ArrowUpDown } from "lucide-react";
+import { Loader2, X } from "lucide-react";
 
 interface Props {
   category?: CategoryInput & { id: number };
@@ -52,75 +52,78 @@ const CategoryForm = ({ category, mode = "add", onSuccess }: Props) => {
   };
 
   return (
-    <div className="modal modal-open">
-      <div className="modal-box relative">
-
-        {/* Close button */}
+    <div className="category-modal">
+      <div className="category-modal-panel" role="dialog" aria-modal="true" aria-labelledby="category-form-title">
         <button
+          type="button"
           onClick={onSuccess}
-          className="btn btn-sm btn-circle btn-ghost absolute right-2 top-2"
+          className="cv-icon-button cv-focus-ring category-form-close"
+          aria-label="Close category form"
         >
-          <X size={18} />
+          <X size={18} aria-hidden="true" />
         </button>
 
-        <h2 className="text-lg font-semibold mb-4">
-          {mode === "edit" ? "Edit Category" : "Create Category"}
+        <div className="category-form-heading">
+          <h2 id="category-form-title">
+          {mode === "edit" ? "Edit category" : "Create category"}
         </h2>
+          <p>Add a name and choose whether it tracks income or spending.</p>
+        </div>
 
-        <form onSubmit={handleSubmit(onFormSubmit)} className="space-y-4">
-
-          {/* name */}
-          <div>
+        <form onSubmit={handleSubmit(onFormSubmit)} className="category-form">
+          <div className="category-form-field">
+            <label htmlFor="category-name">Category name</label>
             <input
+              id="category-name"
               type="text"
-              placeholder="Category name"
-              className={`input input-bordered w-full ${
-                errors.name ? "input-error" : ""
-              }`}
+              placeholder="e.g. Groceries"
+              className="transaction-form-field cv-focus-ring"
               {...register("name")}
+              aria-invalid={Boolean(errors.name)}
+              aria-describedby={errors.name ? "category-name-error" : undefined}
             />
             {errors.name && (
-              <p className="text-error text-sm mt-1">
+              <p id="category-name-error" className="category-form-error" role="alert">
                 {errors.name.message}
               </p>
             )}
           </div>
 
-          {/* type */}
-          <div>
-            <label className="label">
-              <span className="label-text flex items-center gap-2">
-                <ArrowUpDown size={14} /> Type
-              </span>
-            </label>
-
+          <div className="category-form-field">
+            <label htmlFor="category-type">Type</label>
             <select
-              className={`select select-bordered w-full ${
-                errors.type ? "select-error" : ""
-              }`}
+              id="category-type"
+              className="transaction-form-field cv-focus-ring"
               {...register("type")}
+              aria-invalid={Boolean(errors.type)}
+              aria-describedby={errors.type ? "category-type-error" : undefined}
             >
               <option value="expense">Expense</option>
               <option value="income">Income</option>
             </select>
+            {errors.type && (
+              <p id="category-type-error" className="category-form-error" role="alert">
+                Choose income or expense.
+              </p>
+            )}
           </div>
 
-          {/* submit */}
           <button
             type="submit"
             disabled={isPending}
-            className="btn btn-primary w-full"
+            className="cv-button cv-button--primary cv-focus-ring category-form-submit"
           >
             {isPending ? (
-              <Loader2 className="animate-spin" />
+              <Loader2 className="cv-spin" aria-hidden="true" />
             ) : mode === "edit" ? (
-              "Update Category"
+              "Save category"
             ) : (
-              "Add Category"
+              "Create category"
             )}
           </button>
         </form>
       </div>
+      <div className="category-modal-backdrop" aria-hidden="true" />
     </div>
   );
 };

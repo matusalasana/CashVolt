@@ -2,12 +2,10 @@ import React from "react";
 import {
   Wallet,
   Calendar,
-  TrendingUp,
-  TrendingDown,
   AlertTriangle,
   CheckCircle2,
 } from "lucide-react";
-import { useAuth } from "../../hooks/useAuth"
+import EtbAmount from "../EtbAmount";
 
 interface BudgetAnalyticsCardProps {
   name: string;
@@ -32,27 +30,24 @@ const BudgetAnalyticsCard: React.FC<BudgetAnalyticsCardProps> = ({
   const isOverBudget = Number(spent) > Number(budget);
   const isNearLimit = percentSpent >= 85 && !isOverBudget;
   
-  const { data: user } = useAuth(); 
-  const currency = user.currency;
-
   const getStatus = () => {
     if (isOverBudget)
       return {
-        label: "Over Budget",
-        color: "text-error",
+        label: "Over budget",
+        color: "analytics-budget-status--over",
         icon: <AlertTriangle size={16} />,
       };
 
     if (isNearLimit)
       return {
-        label: "Near Limit",
-        color: "text-warning",
+        label: "Near limit",
+        color: "analytics-budget-status--warning",
         icon: <AlertTriangle size={16} />,
       };
 
     return {
-      label: "On Track",
-      color: "text-success",
+      label: "On track",
+      color: "analytics-budget-status--normal",
       icon: <CheckCircle2 size={16} />,
     };
   };
@@ -67,95 +62,45 @@ const BudgetAnalyticsCard: React.FC<BudgetAnalyticsCardProps> = ({
   const monthName = monthNames[month - 1];
 
   return (
-    <div className="card bg-base-100 shadow-xl border border-base-300 hover:shadow-2xl transition-all duration-300">
-      
-      {/* HEADER */}
-      <div className="card-body pb-3">
-        <div className="flex items-start justify-between">
-          
-          {/* Title */}
-          <div>
-            <h2 className="text-xl font-bold flex items-center gap-2">
-              <Wallet size={18} className="text-primary" />
-              {name}
-            </h2>
-
-            <div className="flex items-center gap-2 text-sm opacity-70 mt-1">
-              <Calendar size={14} />
-              {monthName} {year}
-            </div>
-          </div>
-
-          {/* Status Badge */}
-          <div className={`badge ${status.color} badge-outline gap-1 relative`}>
+    <article className="analytics-budget-card">
+      <header className="analytics-budget-header">
+        <div>
+          <h2><Wallet size={18} aria-hidden="true" />{name}</h2>
+          <p><Calendar size={14} aria-hidden="true" />{monthName} {year}</p>
+        </div>
+        <div className={`analytics-budget-status ${status.color}`}>
             {status.icon}
             {status.label}
-            
-            {remaining < 0 &&
-            <span className="text-sm absolute top-7 right-0 font-normal">
-              {Number(remaining).toLocaleString()} {currency}
-            </span>
-            }
-          </div>
         </div>
+      </header>
 
-        {/* PROGRESS */}
-        <div className="mt-4">
-          <progress
-            className={`progress w-full ${
-              isOverBudget ? "progress-error" : "progress-primary"
-            }`}
-            value={spent}
-            max={budget}
-          ></progress>
-
-          <div className="flex justify-start text-xs mt-2 opacity-70">
-            <span>{percentSpent}% used</span>
-          </div>
+      <div className="analytics-budget-progress">
+        <div className="analytics-budget-progress-labels">
+          <span>Budget used</span>
+          <strong>{percentSpent}%</strong>
         </div>
+        <progress
+          className={`analytics-budget-progress-bar ${isOverBudget ? "is-over" : isNearLimit ? "is-warning" : ""}`}
+          value={percentSpent}
+          max={100}
+          aria-label={`${name} budget used`}
+        />
+        {remaining < 0 && (
+          <p className="analytics-budget-over">
+            <EtbAmount amount={Math.abs(remaining)} /> over
+          </p>
+        )}
       </div>
 
-      {/* BODY STATS */}
-      <div className="grid grid-cols-3 divide-x divide-base-300 bg-base-200/40 py-4">
-        
-        {/* Spent */}
-        <div className="flex flex-col items-center gap-1">
-          <div className="flex items-center gap-1 text-error text-xs font-bold">
-            <TrendingDown size={14} />
-            Spent
-          </div>
-          <p className="text-lg font-bold">
-            {Number(spent).toLocaleString()} <span className="text-sm font-normal">{currency}</span>
-          </p>
-        </div>
-
-        {/* Budget */}
-        <div className="flex flex-col items-center gap-1">
-          <div className="flex items-center gap-1 text-info text-xs font-bold">
-            <Wallet size={14} />
-            Budget
-          </div>
-          <p className="text-lg font-bold">
-            {Number(budget).toLocaleString()} <span className="text-sm font-normal">{currency}</span>
-          </p>
-        </div>
-
-        {/* Remaining */}
-        <div className="flex flex-col items-center gap-1">
-          <div className="flex items-center gap-1 text-success text-xs font-bold">
-            <TrendingUp size={14} />
-            Remaining
-          </div>
-          <p
-            className={`text-lg font-bold ${
-              remaining < 0 ? "text-error" : ""
-            }`}
-          >
-            {Math.max(remaining, 0)} <span className="text-sm font-normal">{currency}</span>
-          </p>
+      <div className="analytics-budget-values">
+        <div><span>Spent</span><EtbAmount amount={spent} /></div>
+        <div><span>Budget</span><EtbAmount amount={budget} /></div>
+        <div>
+          <span>{remaining < 0 ? "Over" : "Left"}</span>
+          <EtbAmount amount={Math.abs(remaining)} className={remaining < 0 ? "analytics-budget-value--over" : ""} />
         </div>
       </div>
-    </div>
+    </article>
   );
 };
 

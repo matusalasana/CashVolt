@@ -1,22 +1,34 @@
-import { Bell, Search } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Moon, Search, Sun, UserRound } from "lucide-react";
+import { useTheme } from "../context/theme";
 
 const Topbar = () => {
-  return (
-    <header className="flex justify-between items-center px-8 py-4 shadow-sm">
-      <div className="flex items-center gap-3 px-4 py-2 rounded-full w-96">
-        <Search size={18} />
-        <input
-          className=" outline-none w-full"
-          placeholder="Search..."
-        />
-      </div>
+  const { theme, setTheme } = useTheme();
+  const isDark = theme === "dark";
 
-      <div className="flex items-center gap-6">
-        <Bell />
-        <img
-          src="https://i.pravatar.cc/40"
-          className="w-10 h-10 rounded-full"
-        />
+  return (
+    <header className="app-topbar">
+      <label className="app-topbar-search">
+        <Search size={18} aria-hidden="true" />
+        <input type="search" aria-label="Search CashVolt" placeholder="Search" />
+      </label>
+      <div className="app-topbar-actions">
+        <button
+          type="button"
+          className="cv-icon-button cv-focus-ring"
+          onClick={() => setTheme(isDark ? "light" : "dark")}
+          aria-label={`Switch to ${isDark ? "light" : "dark"} theme`}
+          title={`Switch to ${isDark ? "light" : "dark"} theme`}
+        >
+          {isDark ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
+        </button>
+        <Link
+          to="/profile"
+          className="app-topbar-profile cv-focus-ring"
+          aria-label="Open profile"
+        >
+          <UserRound size={18} aria-hidden="true" />
+        </Link>
       </div>
     </header>
   );

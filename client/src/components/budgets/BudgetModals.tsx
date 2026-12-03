@@ -46,16 +46,23 @@ const BudgetModals = ({ modals }: BudgetModalsProps) => {
     <>
       {/* ADD */}
       {isAddOpen && (
-        <div className="modal modal-open animate-in fade-in duration-300">
-          <div className="modal-box p-0 max-w-lg bg-transparent border-none shadow-none relative">
+        <div className="budget-modal">
+          <div
+            className="budget-modal-panel"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="budget-form-title"
+          >
             <BudgetForm
               mode="add"
               onSuccess={() => setIsAddOpen(false)}
             />
           </div>
 
-          <div
-            className="modal-backdrop bg-base-900/40 backdrop-blur-sm"
+          <button
+            type="button"
+            className="budget-modal-backdrop cv-focus-ring"
+            aria-label="Close create budget dialog"
             onClick={() => setIsAddOpen(false)}
           />
         </div>
@@ -63,8 +70,13 @@ const BudgetModals = ({ modals }: BudgetModalsProps) => {
 
       {/* EDIT */}
       {isEditOpen && editingBudget && (
-        <div className="modal modal-open animate-in fade-in duration-300">
-          <div className="modal-box p-0 max-w-lg bg-transparent border-none shadow-none relative">
+        <div className="budget-modal">
+          <div
+            className="budget-modal-panel"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="budget-form-title"
+          >
             <BudgetForm
               mode="edit"
               budget={editingBudget}
@@ -74,8 +86,10 @@ const BudgetModals = ({ modals }: BudgetModalsProps) => {
               }}
             />
           </div>
-          <div
-            className="modal-backdrop bg-base-900/40 backdrop-blur-sm"
+          <button
+            type="button"
+            className="budget-modal-backdrop cv-focus-ring"
+            aria-label="Close edit budget dialog"
             onClick={() => {
               setIsEditOpen(false);
               setEditingBudget(null);

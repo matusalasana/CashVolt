@@ -7,19 +7,16 @@ type BudgetGridProps = {
   data: BudgetInput[];
   onEdit?: (budget: BudgetInput) => void;
   onDelete?: (budget: BudgetInput) => void;
+  onCreate?: () => void;
 };
 
-const BudgetGrid = ({ data, onEdit, onDelete }: BudgetGridProps) => {
+const BudgetGrid = ({ data, onEdit, onDelete, onCreate }: BudgetGridProps) => {
   if (!data?.length) {
-    return (
-      <div className="text-center py-20 text-base-content/60">
-        <BudgetsEmptyState />
-      </div>
-    );
+    return onCreate ? <BudgetsEmptyState onCreate={onCreate} /> : null;
   }
 
   return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="budgets-grid">
       {data.map((b) => (
         <BudgetCard 
           key={b.id}

@@ -16,8 +16,7 @@ const Categories = () => {
   const modals = useCategoryModals();
 
   return (
-    <div className="p-6 max-w-6xl mx-auto space-y-6">
-      
+    <main className="categories-page">
       <CategoriesHeader
         onAdd={() => {
           modals.setIsEditModalOpen(false);
@@ -49,7 +48,7 @@ const Categories = () => {
         deleteCategory={deleteCategory}
         isDeleting={isPending}
       />
-    </div>
+    </main>
   );
 };
 

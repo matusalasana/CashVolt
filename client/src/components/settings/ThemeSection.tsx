@@ -1,42 +1,29 @@
-import { useTheme } from "../../context/ThemeContext";
+import { useTheme } from "../../context/theme";
 
 const ThemeSection = () => {
-  const { theme, setTheme } = useTheme(); // now GLOBAL
+  const { theme, setTheme } = useTheme();
+  const themes = ["light", "dark", "system"] as const;
 
   return (
-    <div className="mx-auto w-full p-4">
-      <div className="mb-3">
-        <h2 className="text-[10px] font-semibold uppercase tracking-wider text-base-content/50">
-          Visual Theme
-        </h2>
+    <section className="settings-section">
+      <div className="settings-section-heading">
+        <h2>Appearance</h2>
+        <p>Choose how CashVolt looks on this device.</p>
       </div>
-
-      <div className="flex rounded-2xl bg-base-200 p-1">
-
-        <button
-          onClick={() => setTheme("light")}
-          className={`flex flex-1 items-center justify-center gap-2 rounded-xl py-2 text-sm font-semibold ${
-            theme === "light"
-              ? "bg-base-100 shadow-sm"
-              : "opacity-60"
-          }`}
-        >
-          Light
-        </button>
-
-        <button
-          onClick={() => setTheme("dark")}
-          className={`flex flex-1 items-center justify-center gap-2 rounded-xl py-2 text-sm font-semibold ${
-            theme === "dark"
-              ? "bg-base-100 shadow-sm"
-              : "opacity-60"
-          }`}
-        >
-          Dark
-        </button>
-
+      <div className="settings-theme-options" role="group" aria-label="Color theme">
+        {themes.map((value) => (
+          <button
+            key={value}
+            type="button"
+            className={`settings-theme-option cv-focus-ring${theme === value ? " is-selected" : ""}`}
+            onClick={() => setTheme(value)}
+            aria-pressed={theme === value}
+          >
+            {value === "system" ? "System" : value === "light" ? "Light" : "Dark"}
+          </button>
+        ))}
       </div>
-    </div>
+    </section>
   );
 };
 

@@ -1,0 +1,96 @@
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --cv-page: #F6F7F3;
+  --cv-surface: #FFFFFF;
+  --cv-subtle: #EEF2ED;
+  --cv-text: #12211E;
+  --cv-muted: #5B6B66;
+  --cv-border: #DDE3DD;
+  --cv-primary: #0E5A4F;
+  --cv-primary-hover: #09483F;
+  --cv-on-primary: #FFFFFF;
+  --cv-income: #1F8A5B;
+  --cv-expense: #B3261E;
+  --cv-warning: #8A5A00;
+  --cv-ai: #D9A21B;
+  --cv-ai-text: #795300;
+  --cv-on-ai: #12211E;
+  --cv-ai-soft: #F7F0DA;
+  --cv-chart-food: #367C6D;
+  --cv-chart-home: #91A79D;
+  --cv-chart-transport: #8B9B94;
+}
+
+[data-theme="light"],
+[data-theme="dark"],
+:root {
+  --cv-space-1: 0.25rem;
+  --cv-space-2: 0.5rem;
+  --cv-space-3: 0.75rem;
+  --cv-space-4: 1rem;
+  --cv-space-5: 1.25rem;
+  --cv-space-6: 1.5rem;
+  --cv-space-8: 2rem;
+  --cv-radius-control: 0.5rem;
+  --cv-radius-card: 0.75rem;
+  --cv-radius-feature: 1rem;
+  --cv-shadow-card: 0 1px 3px color-mix(in srgb, var(--cv-text) 8%, transparent);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --cv-page: #0C1513;
+  --cv-surface: #142320;
+  --cv-subtle: #1A2C28;
+  --cv-text: #E8EFEA;
+  --cv-muted: #A3B4AC;
+  --cv-border: #2A3D38;
+  --cv-primary: #3FB8A0;
+  --cv-primary-hover: #58C8B2;
+  --cv-on-primary: #09201B;
+  --cv-income: #55C98B;
+  --cv-expense: #F18C81;
+  --cv-warning: #F0A45D;
+  --cv-ai: #E8B63A;
+  --cv-ai-text: #E8B63A;
+  --cv-on-ai: #12211E;
+  --cv-ai-soft: #352D1C;
+  --cv-chart-food: #3FB8A0;
+  --cv-chart-home: #718C82;
+  --cv-chart-transport: #718C82;
+}
+
+@theme inline {
+  --color-base-100: var(--cv-surface);
+  --color-base-200: var(--cv-subtle);
+  --color-base-300: var(--cv-border);
+  --color-base-content: var(--cv-text);
+  --color-primary: var(--cv-primary);
+  --color-primary-content: var(--cv-on-primary);
+  --color-secondary: var(--cv-subtle);
+  --color-secondary-content: var(--cv-text);
+  --color-accent: var(--cv-primary);
+  --color-accent-content: var(--cv-on-primary);
+  --color-neutral: var(--cv-text);
+  --color-neutral-content: var(--cv-surface);
+  --color-info: var(--cv-primary);
+  --color-success: var(--cv-income);
+  --color-warning: var(--cv-warning);
+  --color-error: var(--cv-expense);
+  --color-cv-page: var(--cv-page);
+  --color-cv-surface: var(--cv-surface);
+  --color-cv-text: var(--cv-text);
+  --color-cv-muted: var(--cv-muted);
+  --color-cv-border: var(--cv-border);
+  --color-cv-primary: var(--cv-primary);
+  --color-cv-income: var(--cv-income);
+  --color-cv-expense: var(--cv-expense);
+  --color-cv-ai: var(--cv-ai);
+  --color-cv-ai-soft: var(--cv-ai-soft);
+  --color-cv-chart-food: var(--cv-chart-food);
+  --color-cv-chart-home: var(--cv-chart-home);
+  --color-cv-chart-transport: var(--cv-chart-transport);
+  --font-heading: "Bricolage Grotesque", "Noto Sans Ethiopic", Nyala, ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Public Sans", "Noto Sans Ethiopic", Nyala, ui-sans-serif, system-ui, sans-serif;
+}

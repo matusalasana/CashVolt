@@ -1,11 +1,11 @@
 const AnalyticsFilter = ({ month, year, setMonth, setYear, months, years }) => {
   return (
-    <div className="flex gap-4 flex-wrap items-end">
-      
-      <div className="flex flex-col">
-        <label className="text-sm mb-1">Month</label>
+    <div className="analytics-filters">
+      <div className="analytics-filter-field">
+        <label htmlFor="analytics-month">Month</label>
         <select
-          className="select select-bordered"
+          id="analytics-month"
+          className="analytics-filter-select cv-focus-ring"
           value={month}
           onChange={(e) => setMonth(Number(e.target.value))}
         >
@@ -17,10 +17,11 @@ const AnalyticsFilter = ({ month, year, setMonth, setYear, months, years }) => {
         </select>
       </div>
 
-      <div className="flex flex-col">
-        <label className="text-sm mb-1">Year</label>
+      <div className="analytics-filter-field">
+        <label htmlFor="analytics-year">Year</label>
         <select
-          className="select select-bordered"
+          id="analytics-year"
+          className="analytics-filter-select cv-focus-ring"
           value={year}
           onChange={(e) => setYear(Number(e.target.value))}
         >

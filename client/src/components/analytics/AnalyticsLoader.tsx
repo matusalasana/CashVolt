@@ -1,11 +1,12 @@
 const AnalyticsLoader = () => {
   return (
-    <div className="flex p-6 w-full flex-col gap-8">
-      <div className="skeleton card h-50 w-full"></div>
-      <div className="flex flex-wrap gap-5 w-full">
-        {[...Array(4)].map((_, i) => (
-          <div key={i} className="skeleton h-30 w-full"></div>
-        ))}
+    <div className="analytics-page" role="status" aria-label="Loading analytics">
+      <div className="analytics-loader-heading" />
+      <div className="analytics-summary">
+        {[...Array(3)].map((_, i) => <div key={i} className="analytics-skeleton" />)}
+      </div>
+      <div className="analytics-grid">
+        {[...Array(3)].map((_, i) => <div key={i} className="analytics-skeleton analytics-skeleton--card" />)}
       </div>
     </div>
   );

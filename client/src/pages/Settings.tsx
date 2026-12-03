@@ -7,28 +7,20 @@ import DataManagementSection from "../components/settings/DataManagementSection"
 
 const Settings = () => {
   return (
-    <div className="min-h-screen bg-base-200 px-4 py-6">
-
-      {/* Container */}
-      <div className="mx-auto w-full max-w-2xl space-y-4">
-
+    <main className="settings-page">
+      <div className="settings-content">
         <SettingsHeader />
-
-        {/* Sections */}
-        <div className="space-y-3">
+        <div className="settings-sections">
           <GeneralSettings />
           <NotificationSection />
           <ThemeSection />
           <DataManagementSection />
         </div>
-
-        {/* Logout section */}
-        <div className="pt-2">
+        <div className="settings-logout">
           <LogoutButton />
         </div>
-
       </div>
-    </div>
+    </main>
   );
 };
 

@@ -33,85 +33,95 @@ export default function UserProfileForm({ isEditOpen, onClickClose }: Props) {
   const onSubmit = async (data: ProfileFormInput) => {
     try {
       updateUser(data);
-    } catch (error: any) {
-      console.log(error.message || "Error updating profile info");
+    } catch (error: unknown) {
+      console.error(
+        error instanceof Error ? error.message : "Error updating profile info",
+      );
     }
   };
 
   if (!isEditOpen) return null;
 
   return (
-    <div className="modal modal-open">
-    
-      <div className="modal-box animate-in fade-in duration-300">
-        <h2 className="text-xl text-center font-semibold mb-4">
-          Edit Profile
+    <div className="profile-modal">
+      <section className="profile-modal-panel" role="dialog" aria-modal="true" aria-labelledby="profile-form-title">
+        <h2 id="profile-form-title">
+          Edit profile
         </h2>
-        
-        {/* Close button */}
-          <button
-            onClick={onClickClose}
-            className="absolute top-2 right-2"
-          >
-            <X size={24} />
-          </button>
+        <button
+          type="button"
+          onClick={onClickClose}
+          className="cv-icon-button cv-focus-ring profile-form-close"
+          aria-label="Close profile form"
+        >
+          <X size={18} aria-hidden="true" />
+        </button>
 
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-        
-          {/* First name */}
-          <div>
-            <label className="block text-sm">First name</label>
+        <form onSubmit={handleSubmit(onSubmit)} className="profile-form">
+          <div className="profile-form-field">
+            <label htmlFor="profile-first-name">First name</label>
             <input
+              id="profile-first-name"
               {...register("first_name")}
-              className="w-full border rounded px-3 py-2"
+              className="transaction-form-field cv-focus-ring"
+              aria-invalid={Boolean(errors.first_name)}
+              aria-describedby={errors.first_name ? "profile-first-name-error" : undefined}
             />
             {errors.first_name && (
-              <p className="text-red-500 text-sm">
+              <p id="profile-first-name-error" className="profile-form-error" role="alert">
                 {errors.first_name.message}
               </p>
             )}
           </div>
 
-          {/* Last name */}
-          <div>
-            <label className="block text-sm">Last name</label>
+          <div className="profile-form-field">
+            <label htmlFor="profile-last-name">Last name</label>
             <input
+              id="profile-last-name"
               {...register("last_name")}
-              className="w-full border rounded px-3 py-2"
+              className="transaction-form-field cv-focus-ring"
+              aria-invalid={Boolean(errors.last_name)}
+              aria-describedby={errors.last_name ? "profile-last-name-error" : undefined}
             />
             {errors.last_name && (
-              <p className="text-red-500 text-sm">
+              <p id="profile-last-name-error" className="profile-form-error" role="alert">
                 {errors.last_name.message}
               </p>
             )}
           </div>
 
-          {/* Email */}
-          <div>
-            <label className="block text-sm">Email</label>
+          <div className="profile-form-field">
+            <label htmlFor="profile-email">Email</label>
             <input
+              id="profile-email"
               {...register("email")}
               type="email"
-              className="w-full border rounded px-3 py-2"
+              className="transaction-form-field cv-focus-ring"
+              aria-invalid={Boolean(errors.email)}
+              aria-describedby={errors.email ? "profile-email-error" : undefined}
             />
             {errors.email && (
-              <p className="text-red-500 text-sm">
+              <p id="profile-email-error" className="profile-form-error" role="alert">
                 {errors.email.message}
               </p>
             )}
           </div>
 
-          {/* Submit */}
           <button
             type="submit"
             disabled={isPending}
-            className="btn btn-primary w-full"
+            className="cv-button cv-button--primary cv-focus-ring"
           >
-            {isPending ? "Saving..." : "Save Changes"}
+            {isPending ? "Saving..." : "Save changes"}
           </button>
         </form>
-      </div>
-      
+      </section>
+      <button
+        type="button"
+        className="profile-modal-backdrop"
+        onClick={onClickClose}
+        aria-label="Close profile editor"
+      />
     </div>
   );
 }

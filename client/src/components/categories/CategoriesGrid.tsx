@@ -1,5 +1,6 @@
 import CategoryCard from "./CategoryCard";
 import CategoryLoader from "./CategoryLoader";
+import { Tags } from "lucide-react";
 
 const CategoriesGrid = ({
   categories,
@@ -13,14 +14,20 @@ const CategoriesGrid = ({
 
   if (!categories?.length) {
     return (
-      <div className="text-center py-20 text-base-content/60">
-        No categories found.
-      </div>
+      <section className="categories-empty">
+        <span className="categories-empty-icon" aria-hidden="true">
+          <Tags size={22} />
+        </span>
+        <div>
+          <h2>No categories found</h2>
+          <p>Use “Add category” to create a label for your income or spending.</p>
+        </div>
+      </section>
     );
   }
 
   return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="categories-grid">
       {categories.map((cat) => (
         <CategoryCard
           key={cat.id}

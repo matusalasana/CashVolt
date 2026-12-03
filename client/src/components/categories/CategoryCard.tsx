@@ -1,4 +1,4 @@
-import { ArrowDownCircle, ArrowUpCircle, Pencil, Trash2 } from "lucide-react";
+import { ArrowDown, ArrowUp, Pencil, Trash2 } from "lucide-react";
 
 type CategoryCardProps = {
   name: string;
@@ -11,55 +11,42 @@ const CategoryCard = ({ name, type, onEdit, onDelete }: CategoryCardProps) => {
   const isIncome = type === "income";
 
   return (
-    <div className="card bg-base-200 shadow-md hover:shadow-lg transition-all duration-200">
-      <div className="card-body flex flex-row items-center justify-between p-4">
-        
-        {/* Left side */}
-        <div className="flex items-center gap-4">
-          {/* Icon */}
-          <div
-            className={`p-3 rounded-full ${
-              isIncome ? "bg-success/20 text-success" : "bg-error/20 text-error"
-            }`}
-          >
-            {isIncome ? <ArrowUpCircle size={24} /> : <ArrowDownCircle size={24} />}
-          </div>
-
-          {/* Content */}
-          <div>
-            <h2 className="font-semibold text-lg">{name}</h2>
-            <span
-              className={`text-sm font-medium ${
-                isIncome ? "text-success" : "text-error"
-              }`}
-            >
-              {type.toUpperCase()}
-            </span>
-          </div>
-        </div>
-
-        {/* Right side (actions) */}
-        <div className="flex items-center gap-2">
-          {onEdit && (
-            <button
-              onClick={onEdit}
-              className="btn btn-sm btn-ghost text-info"
-            >
-              <Pencil size={18} />
-            </button>
-          )}
-
-          {onDelete && (
-            <button
-              onClick={onDelete}
-              className="btn btn-sm btn-ghost text-error"
-            >
-              <Trash2 size={18} />
-            </button>
-          )}
-        </div>
+    <article className={`category-card${isIncome ? " category-card--income" : " category-card--expense"}`}>
+      <div className="category-card-icon" aria-hidden="true">
+        {isIncome ? <ArrowUp size={19} /> : <ArrowDown size={19} />}
       </div>
-    </div>
+      <div className="category-card-copy">
+        <h2>{name}</h2>
+        <p>{isIncome ? "Income category" : "Expense category"}</p>
+        <span className="category-type-indicator">
+          {isIncome ? "Income" : "Expense"}
+        </span>
+      </div>
+      <div className="category-card-actions">
+        {onEdit && (
+          <button
+            type="button"
+            onClick={onEdit}
+            className="category-card-action cv-focus-ring"
+            aria-label={`Edit ${name} category`}
+            title={`Edit ${name}`}
+          >
+            <Pencil size={17} aria-hidden="true" />
+          </button>
+        )}
+        {onDelete && (
+          <button
+            type="button"
+            onClick={onDelete}
+            className="category-card-action category-card-action--delete cv-focus-ring"
+            aria-label={`Delete ${name} category`}
+            title={`Delete ${name}`}
+          >
+            <Trash2 size={17} aria-hidden="true" />
+          </button>
+        )}
+      </div>
+    </article>
   );
 };
 

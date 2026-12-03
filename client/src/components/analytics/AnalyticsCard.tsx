@@ -16,14 +16,15 @@ type AnalyticsGridProps = {
 const AnalyticsGrid = ({ data }: AnalyticsGridProps) => {
   if (!data?.length) {
     return (
-      <div className="text-center py-20 text-base-content/60">
-        No analytics found for this period.
-      </div>
+      <section className="analytics-empty">
+        <h2>No budget activity for this period</h2>
+        <p>Try a different month or year to review your budget progress.</p>
+      </section>
     );
   }
 
   return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="analytics-grid">
       {data.map((b, index) => (
         <BudgetAnalyticsCard
           key={index}

@@ -1,73 +1,59 @@
 import { ArrowDownWideNarrow, ArrowUpWideNarrow, SortAsc } from "lucide-react";
 
 const sorts = [
-  { name: "Created at", value: "created_at", default: true },
+  { name: "Created at", value: "created_at" },
   { name: "Transaction date", value: "transaction_date" },
   { name: "Amount", value: "amount" },
 ];
+
+interface Props {
+  order: string;
+  isLoading: boolean;
+  onClickDescending: () => void;
+  onSortChange: (value: string) => void;
+}
 
 const TransactionSorts = ({
   order,
   isLoading,
   onClickDescending,
   onSortChange,
-}) => {
-  return (
-    <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mb-6 p-4 
-      bg-base-100/60 backdrop-blur-xl 
-      rounded-2xl border border-base-200 
-      shadow-sm transition-all">
+}: Props) => (
+  <div className="transactions-sort-bar">
+    <div className="transactions-sort-label">
+      <SortAsc size={17} aria-hidden="true" />
+      <span>Sort by</span>
+    </div>
 
-      {/* Label */}
-      <div className="flex items-center gap-3 px-2 text-base-content/60">
-        <SortAsc size={18} className="shrink-0" />
-        <span className="text-sm font-medium">Sort by</span>
-      </div>
-
-      {/* Select */}
+    <label className="transactions-sort-select">
+      <span className="sr-only">Sort transactions by</span>
       <select
-          className="select select-bordered w-full"
-          onChange={(e) => onSortChange(e.target.value)}
-          disabled={isLoading}
-        >
-        {sorts.map((sort) => (
-          <option key={sort.value} value={sort.value}>
-            {sort.name}
+        onChange={(event) => onSortChange(event.target.value)}
+        disabled={isLoading}
+      >
+        {sorts.map(({ name, value }) => (
+          <option key={value} value={value}>
+            {name}
           </option>
         ))}
       </select>
+    </label>
 
-      {/* Order button */}
-      <button
-        onClick={onClickDescending}
-        disabled={isLoading}
-        className={`
-          group relative px-5 py-2.5 rounded-xl font-medium text-sm
-          transition-all duration-300 flex items-center justify-center gap-2
-
-          ${
-            order === "desc"
-              ? "bg-base-content-100 text-base-content shadow-sm"
-              : "bg-base-content-100 text-base-content shadow-sm"
-          }
-
-          active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed
-        `}
-      >
-        {order === "desc" ? (
-          <>
-            <ArrowDownWideNarrow size={16} />
-            <span>Desc</span>
-          </>
-        ) : (
-          <>
-            <ArrowUpWideNarrow size={16} />
-            <span>Asc</span>
-          </>
-        )}
-      </button>
-    </div>
-  );
-};
+    <button
+      className="cv-button cv-button--secondary transactions-sort-order cv-focus-ring"
+      type="button"
+      onClick={onClickDescending}
+      disabled={isLoading}
+      aria-label={`Sort ${order === "desc" ? "ascending" : "descending"}`}
+    >
+      {order === "desc" ? (
+        <ArrowDownWideNarrow size={17} aria-hidden="true" />
+      ) : (
+        <ArrowUpWideNarrow size={17} aria-hidden="true" />
+      )}
+      {order === "desc" ? "Newest first" : "Oldest first"}
+    </button>
+  </div>
+);
 
 export default TransactionSorts;

@@ -1,0 +1,10 @@
+@layer utilities {
+  .cv-focus-ring:focus-visible {
+    outline: 3px solid var(--cv-primary);
+    outline-offset: 3px;
+  }
+
+  .cv-tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}

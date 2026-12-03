@@ -6,14 +6,14 @@ interface TitleProps {
 
 const TransactionFormTitle = ({mode}: TitleProps) => {
   return (
-    <h2 className="card-title flex items-center gap-2 text-2xl mb-4">
+    <h2 className="transaction-form-title">
       {mode === "edit" ? (
         <>
-          <Save className="text-primary" /> Edit Transaction
+          <Save aria-hidden="true" /> Edit transaction
         </>
       ) : (
         <>
-          <PlusCircle className="text-success" /> Add Transaction
+          <PlusCircle aria-hidden="true" /> Add transaction
         </>
       )}
     </h2>

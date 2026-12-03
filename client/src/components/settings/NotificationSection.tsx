@@ -4,87 +4,53 @@ import { Bell, Mail } from "lucide-react";
 const NotificationSection = () => {
   const [pushEnabled, setPushEnabled] = useState(true);
   const [newsletterEnabled, setNewsletterEnabled] = useState(false);
+  const rows = [
+    {
+      label: "Push notifications",
+      description: "Alerts about account activity",
+      enabled: pushEnabled,
+      setEnabled: setPushEnabled,
+      icon: Bell,
+    },
+    {
+      label: "Email updates",
+      description: "Product news and practical tips",
+      enabled: newsletterEnabled,
+      setEnabled: setNewsletterEnabled,
+      icon: Mail,
+    },
+  ];
 
   return (
-    <div className="mx-auto w-full p-4">
-      <div className="mb-3">
-        <h2 className="text-[10px] font-semibold uppercase tracking-wider text-base-content/50">
-          Notifications
-        </h2>
+    <section className="settings-section">
+      <div className="settings-section-heading">
+        <h2>Notifications</h2>
+        <p>Choose which updates you want to receive.</p>
       </div>
-
-      <div className="overflow-hidden rounded-2xl bg-base-100 border border-base-300 shadow-sm">
-
-        {/* Push Notifications */}
-        <div className="flex items-center justify-between px-4 py-3">
-
-          <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-base-200 text-emerald-600">
-              <Bell size={20} />
-            </div>
-
+      <div className="settings-preference-list">
+        {rows.map(({ label, description, enabled, setEnabled, icon: Icon }) => (
+          <div className="settings-preference" key={label}>
+            <span className="settings-preference-icon" aria-hidden="true">
+              <Icon size={19} />
+            </span>
             <div>
-              <h3 className="text-sm font-semibold text-base-content">
-                Push Notifications
-              </h3>
-              <p className="text-xs text-base-content/70">
-                Real-time alerts
-              </p>
+              <h3>{label}</h3>
+              <p>{description}</p>
             </div>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={enabled}
+              aria-label={label}
+              className={`settings-switch cv-focus-ring${enabled ? " is-on" : ""}`}
+              onClick={() => setEnabled(!enabled)}
+            >
+              <span />
+            </button>
           </div>
-
-          {/* Toggle */}
-          <button
-            onClick={() => setPushEnabled(!pushEnabled)}
-            className={`relative inline-flex h-6 w-11 items-center rounded-full  ${
-              pushEnabled ? "bg-emerald-500" : "bg-base-300"
-            }`}
-          >
-            <span
-              className={`inline-block h-4 w-4 transform rounded-full bg-white  ${
-                pushEnabled ? "translate-x-6" : "translate-x-1"
-              }`}
-            />
-          </button>
-        </div>
-
-        <div className="mx-4 border-t border-base-300" />
-
-        {/* Newsletter */}
-        <div className="flex items-center justify-between px-4 py-3">
-
-          <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-base-200 text-base-content">
-              <Mail size={20} />
-            </div>
-
-            <div>
-              <h3 className="text-sm font-semibold text-base-content">
-                Newsletter
-              </h3>
-              <p className="text-xs text-base-content/70">
-                Weekly updates
-              </p>
-            </div>
-          </div>
-
-          {/* Toggle */}
-          <button
-            onClick={() => setNewsletterEnabled(!newsletterEnabled)}
-            className={`relative inline-flex h-6 w-11 items-center rounded-full  ${
-              newsletterEnabled ? "bg-emerald-500" : "bg-base-300"
-            }`}
-          >
-            <span
-              className={`inline-block h-4 w-4 transform rounded-full bg-white  ${
-                newsletterEnabled ? "translate-x-6" : "translate-x-1"
-              }`}
-            />
-          </button>
-        </div>
-
+        ))}
       </div>
-    </div>
+    </section>
   );
 };
 

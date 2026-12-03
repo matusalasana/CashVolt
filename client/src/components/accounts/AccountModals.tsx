@@ -43,16 +43,23 @@ const AccountModals = ({
     <>
       {/* ADD */}
       {isAddOpen && (
-        <div className="modal modal-open animate-in fade-in duration-300">
-          <div className="modal-box p-0 max-w-md bg-transparent border-none relative">
+        <div className="modal modal-open accounts-modal">
+          <div
+            className="modal-box accounts-modal-box"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="account-form-title"
+          >
             <AccountForm
               mode="add"
               onSuccess={() => setIsAddOpen(false)}
             />
           </div>
 
-          <div
-            className="modal-backdrop bg-base-900/40 backdrop-blur-sm"
+          <button
+            type="button"
+            className="modal-backdrop accounts-modal-backdrop cv-focus-ring"
+            aria-label="Close add account dialog"
             onClick={() => setIsAddOpen(false)}
           />
         </div>
@@ -60,8 +67,13 @@ const AccountModals = ({
 
       {/* EDIT */}
       {isEditOpen && editingAccount && (
-        <div className="modal modal-open">
-          <div className="modal-box p-0 max-w-md bg-transparent border-none relative">
+        <div className="modal modal-open accounts-modal">
+          <div
+            className="modal-box accounts-modal-box"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="account-form-title"
+          >
             <AccountForm
               mode="edit"
               account={editingAccount}
@@ -72,8 +84,10 @@ const AccountModals = ({
             />
           </div>
 
-          <div
-            className="modal-backdrop bg-base-900/40 backdrop-blur-sm"
+          <button
+            type="button"
+            className="modal-backdrop accounts-modal-backdrop cv-focus-ring"
+            aria-label="Close edit account dialog"
             onClick={() => setIsEditOpen(false)}
           />
         </div>

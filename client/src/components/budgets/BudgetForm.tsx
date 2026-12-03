@@ -91,75 +91,107 @@ const BudgetForm = ({ budget, mode = "add", onSuccess }: Props) => {
   }, [budget, mode, reset, currentYear]);
 
   return (
-    <div>
-      <div className="relative card w-full max-w-lg bg-base-100 shadow-xl border border-base-200 p-5">
+    <div className="budget-form">
+      <div className="budget-form-card">
         <button
+          type="button"
           onClick={onSuccess}
-          className="btn btn-sm btn-circle absolute right-2 top-2"
+          className="cv-icon-button cv-focus-ring budget-form-close"
+          aria-label="Close form"
         >
-          <X size={18} />
+          <X size={18} aria-hidden="true" />
         </button>
 
-        <h2 className="text-lg text-center font-semibold mb-4">
-          {mode === "edit" ? "Edit Budget" : "Create Budget"}
-        </h2>
+        <div className="budget-form-heading">
+          <h2 id="budget-form-title">
+            {mode === "edit" ? "Edit budget" : "Create budget"}
+          </h2>
+          <p>Choose a category and set a monthly spending limit.</p>
+        </div>
 
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-          <input
-            type="number"
-            placeholder="Amount"
-            className="input input-bordered w-full"
-            {...register("amount", { valueAsNumber: true })}
-          />
-          {errors.amount && (
-            <p id="name-error" className="text-red-500 text-sm">
-              {errors.amount.message}
-            </p>
-          )}
+        <form onSubmit={handleSubmit(onSubmit)} className="budget-form-fields">
+          <div className="budget-form-field">
+            <label htmlFor="budget-amount">Monthly limit</label>
+            <input
+              id="budget-amount"
+              type="number"
+              placeholder="Enter an amount"
+              className="transaction-form-field cv-focus-ring"
+              {...register("amount", { valueAsNumber: true })}
+              aria-invalid={errors.amount ? "true" : "false"}
+              aria-describedby={errors.amount ? "budget-amount-error" : undefined}
+            />
+            {errors.amount && (
+              <p id="budget-amount-error" className="budget-form-error">
+                {errors.amount.message}
+              </p>
+            )}
+          </div>
 
-          <select
-            className="select select-bordered w-full"
-            {...register("category_id", { valueAsNumber: true })}
+          <div className="budget-form-field">
+            <label htmlFor="budget-category">Category</label>
+            <select
+              id="budget-category"
+              className="transaction-form-field cv-focus-ring"
+              {...register("category_id", { valueAsNumber: true })}
+              aria-invalid={errors.category_id ? "true" : "false"}
+              aria-describedby={errors.category_id ? "budget-category-error" : undefined}
+            >
+              <option value="">Select a category</option>
+              {categories?.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.name}
+                </option>
+              ))}
+            </select>
+            {errors.category_id && (
+              <p id="budget-category-error" className="budget-form-error">
+                Category is required.
+              </p>
+            )}
+          </div>
+
+          <div className="budget-form-field">
+            <label htmlFor="budget-form-month">Month</label>
+            <select
+              id="budget-form-month"
+              className="transaction-form-field cv-focus-ring"
+              {...register("month", { valueAsNumber: true })}
+              aria-invalid={errors.month ? "true" : "false"}
+              aria-describedby={errors.month ? "budget-month-error" : undefined}
+            >
+              <option value="">Select a month</option>
+              {monthsOfTheYear?.slice(currentMonth-1,12).map((mon) => (
+                <option key={mon.value} value={mon.value}>
+                  {mon.name}
+                </option>
+              ))}
+            </select>
+            {errors.month && (
+              <p id="budget-month-error" className="budget-form-error">
+                Select a month.
+              </p>
+            )}
+          </div>
+
+          <div className="budget-form-field">
+            <label htmlFor="budget-form-year">Year</label>
+            <input
+              id="budget-form-year"
+              type="number"
+              readOnly
+              className="transaction-form-field budget-form-year"
+              {...register("year", { valueAsNumber: true })}
+            />
+          </div>
+
+          <button
+            type="submit"
+            className="cv-button cv-button--primary cv-focus-ring budget-form-submit"
+            disabled={isPending}
+            aria-busy={isPending}
           >
-            <option value="">Select Category</option>
-            {categories?.map((c) => (
-              <option key={c.id} value={c.id}>
-                {c.name}
-              </option>
-            ))}
-          </select>
-          {errors.category_id && (
-            <p id="category-error" className="text-red-500 text-sm">
-              category is required 
-            </p>
-          )}
-
-          <select
-            className="select select-bordered w-full"
-            {...register("month", { valueAsNumber: true })}
-          >
-            <option value="">Select Month</option>
-            {monthsOfTheYear?.slice(currentMonth-1,12).map((mon) => (
-              <option key={mon.value} value={mon.value}>
-                {mon.name}
-              </option>
-            ))}
-          </select>
-          {errors.month && (
-            <p id="month-error" className="text-red-500 text-sm">
-              select month
-            </p>
-          )}
-
-          <input
-            type="number"
-            readOnly
-            className="input input-bordered w-full"
-            {...register("year", { valueAsNumber: true })}
-          />
-
-          <button className="btn btn-primary w-full" disabled={isPending}>
-            {isPending ? <Loader2 className="animate-spin" /> : "Save"}
+            {isPending ? <Loader2 className="cv-spin" /> : "Save budget"}
           </button>
         </form>
       </div>

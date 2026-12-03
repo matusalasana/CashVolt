@@ -1,63 +1,73 @@
 import { Doughnut } from "react-chartjs-2";
-import { pieOptions, chartBgColors } from "../../utils/chart";
+import { getChartTheme, pieOptions } from "../../utils/chart";
 import RectangularLoadingSkeleton from "../RectangularLoadingSkeleton";
 
-interface Props {
-  budgets: any[];
-  isLoading: boolean;
-  
+interface BudgetCategory {
+  category_name: string;
+  spent: number;
 }
 
-const CategoryPieChart = ({budgets, isLoading}: Props) => {
-  
-  const labelsOfCategories = budgets?.slice(0,5)
-    .filter(b => b.spent > 0)
-    .map(c => c.category_name);
-  const categoriesSpent = budgets?.slice(0,5)
-    .filter(b => b.spent > 0)
-    .map(c => c.spent);
+interface Props {
+  budgets: BudgetCategory[];
+  isLoading: boolean;
+}
 
-  const hasData = categoriesSpent?.length > 0
-  
-  if (isLoading){
-    return (
-      <RectangularLoadingSkeleton 
-        amount={5} 
-        height="h-80"
-      />
-    );
+const CategoryPieChart = ({ budgets, isLoading }: Props) => {
+  const chartTheme = getChartTheme();
+  const topCategories = budgets?.slice(0, 5).filter((budget) => budget.spent > 0) ?? [];
+  const hasData = topCategories.length > 0;
+
+  if (isLoading) {
+    return <RectangularLoadingSkeleton amount={1} height="h-80" />;
   }
-  
-  if(!hasData){
+
+  if (!hasData) {
     return null;
   }
-  
-  return (
-      <div className="card bg-base-100 shadow-xl p-6 h-[350px]">
-        <h2 className="text-xl font-bold mb-4">
-          Expense Breakdown
-        </h2>
 
-        <div className="h-full">
-          <Doughnut
-            data={{
-              labels: labelsOfCategories,
-              datasets: [
-                {
-                  label: "Expenses",
-                  data: categoriesSpent,
-                  backgroundColor: chartBgColors,
-                  borderWidth: 1,
-                },
-              ],
-            }}
-            options={{
-              ...pieOptions,
-              maintainAspectRatio: false,
-            }}
-          />
-        </div>
+  return (
+    <section className="dashboard-panel" aria-label="Spending by category">
+      <header className="dashboard-panel-header">
+        <h2 className="dashboard-panel-title">Spending by category</h2>
+      </header>
+      <div className="dashboard-chart">
+        <Doughnut
+          data={{
+            labels: topCategories.map((budget) => budget.category_name),
+            datasets: [
+              {
+                label: "Expenses",
+                data: topCategories.map((budget) => budget.spent),
+                backgroundColor: topCategories.map(
+                  (_, index) =>
+                    chartTheme.categories[index % chartTheme.categories.length],
+                ),
+                borderColor: chartTheme.surface,
+                borderWidth: 3,
+              },
+            ],
+          }}
+          options={{
+            ...pieOptions,
+            maintainAspectRatio: false,
+            plugins: {
+              ...pieOptions.plugins,
+              legend: {
+                ...pieOptions.plugins.legend,
+                labels: { color: chartTheme.muted, usePointStyle: true },
+              },
+              tooltip: {
+                backgroundColor: chartTheme.surface,
+                titleColor: chartTheme.text,
+                bodyColor: chartTheme.text,
+                borderColor: chartTheme.border,
+                borderWidth: 1,
+              },
+            },
+          }}
+        />
       </div>
+    </section>
   );
 };
 

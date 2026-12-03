@@ -2,10 +2,15 @@ import { LayoutGrid } from "lucide-react";
 
 const AnalyticsEmptyState = () => {
   return (
-    <div className="text-center py-20 opacity-50">
-      <LayoutGrid className="mx-auto mb-4" size={48} />
-      <p className="text-xl">No analytics found.</p>
-    </div>
+    <section className="analytics-empty">
+      <span className="analytics-empty-icon" aria-hidden="true">
+        <LayoutGrid size={22} />
+      </span>
+      <div>
+        <h2>No budget activity for this period</h2>
+        <p>Choose another month or year to review your budget progress.</p>
+      </div>
+    </section>
   );
 };
 

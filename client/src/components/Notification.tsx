@@ -1,4 +1,5 @@
 import { Bell, CheckCircle, AlertCircle, Info, X } from "lucide-react";
+import { formatDate } from "../utils/format";
 
 interface Notification {
   id: number;
@@ -27,7 +28,7 @@ const getIcon = (type?: string) => {
 };
 
 const formatTime = (date: string) => {
-  return new Date(date).toLocaleString();
+  return formatDate(date, { dateStyle: "medium", timeStyle: "short" });
 };
 
 const Notification = ({

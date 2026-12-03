@@ -1,13 +1,18 @@
-const TransactionsLoader = () => {
-  return (
-    <div className="flex p-6 w-full flex-col gap-8">
-      <div className="flex flex-wrap gap-5 w-full">
-        {[...Array(6)].map((_, i) => (
-          <div key={i} className="skeleton h-35 w-full"></div>
-        ))}
+const TransactionsLoader = () => (
+  <div className="transactions-loading" role="status" aria-label="Loading transactions">
+    <div className="transactions-loading-heading" />
+    {[...Array(5)].map((_, index) => (
+      <div className="transactions-loading-row" key={index}>
+        <span />
+        <div>
+          <span />
+          <span />
+        </div>
+        <span />
       </div>
-    </div>
-  );
-};
+    ))}
+    <span className="sr-only">Loading transactions…</span>
+  </div>
+);
 
 export default TransactionsLoader;

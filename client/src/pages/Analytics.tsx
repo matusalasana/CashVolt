@@ -69,11 +69,8 @@ const Analytics = () => {
   }
 
   return (
-    <div className="p-4 max-w-6xl mx-auto min-h-screen bg-base-100 space-y-6">
-      {/* Header Section */}
+    <main className="analytics-page">
       <AnalyticsHeader />
-
-      {/* Filters Section */}
       <AnalyticsFilter
         month={selectedMonth}
         year={selectedYear}
@@ -83,21 +80,18 @@ const Analytics = () => {
         years={getYears()}
       />
 
-      {/* Summary Cards */}
       {analyticsData && analyticsData.length > 0 && (
         <AnalyticsSummary summary={summary} />
       )}
 
-      {/* Analytics Grid */}
       {!budgetAnalyticsLoading && analyticsData && analyticsData.length > 0 && (
         <AnalyticsGrid data={analyticsData} />
       )}
 
-      {/* Empty State */}
       {!budgetAnalyticsLoading && (!analyticsData || analyticsData.length === 0) && (
         <AnalyticsEmptyState />
       )}
-    </div>
+    </main>
   );
 };
 

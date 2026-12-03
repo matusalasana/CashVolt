@@ -1,217 +1,296 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import {
+  ArrowDown,
   ArrowRight,
   ArrowUpRight,
-  ChartNoAxesCombined,
   Check,
-  CreditCard,
+  ChevronRight,
+  CircleHelp,
+  FileSpreadsheet,
   Menu,
-  PieChart,
+  Moon,
   ShieldCheck,
   Sparkles,
+  Sun,
+  Upload,
   Wallet,
   X,
-  Zap,
 } from "lucide-react";
-
-const features = [
-  {
-    icon: Wallet,
-    title: "All your accounts, together",
-    description:
-      "See the full picture across your accounts, without jumping between screens.",
-  },
-  {
-    icon: CreditCard,
-    title: "Know where it goes",
-    description:
-      "Keep income and spending organized with transactions and categories.",
-  },
-  {
-    icon: PieChart,
-    title: "Make a plan that feels doable",
-    description:
-      "Set category budgets and savings goals that work with real life.",
-  },
-  {
-    icon: ChartNoAxesCombined,
-    title: "Turn numbers into insight",
-    description:
-      "Explore clear summaries of your income, expenses, and habits over time.",
-  },
-];
+import { Link } from "react-router-dom";
+import { useTheme } from "../context/theme";
 
 const Landing = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const { theme, setTheme } = useTheme();
+  const isDark =
+    theme === "dark" ||
+    (theme === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  const toggleTheme = () => setTheme(isDark ? "light" : "dark");
+
+  const closeMenu = () => setIsMenuOpen(false);
 
   return (
     <main className="landing-page">
       <header className="landing-header">
         <Link className="landing-brand" to="/" aria-label="CashVolt home">
-          <span className="landing-brand-mark"><Zap size={19} fill="currentColor" /></span>
-          <span>cashvolt</span>
+          <span className="landing-brand-mark"><Wallet size={19} strokeWidth={2.2} /></span>
+          <span>CashVolt</span>
         </Link>
 
-        <button
-          aria-label={isMenuOpen ? "Close navigation" : "Open navigation"}
-          aria-expanded={isMenuOpen}
-          className="landing-menu-toggle"
-          onClick={() => setIsMenuOpen((open) => !open)}
-          type="button"
-        >
-          {isMenuOpen ? <X size={21} /> : <Menu size={21} />}
-        </button>
+        <nav className="landing-desktop-nav" aria-label="Main navigation">
+          <a href="#how-it-works">How it works</a>
+          <Link to="/about">About</Link>
+          <Link to="/contact">Contact</Link>
+          <Link className="landing-login-link" to="/login">Log in</Link>
+          <Link className="landing-button landing-button-nav" to="/signup">Create free account</Link>
+        </nav>
 
-        <nav className={`landing-nav${isMenuOpen ? " is-open" : ""}`}>
-          <a href="#features" onClick={() => setIsMenuOpen(false)}>Features</a>
-          <a href="#how-it-works" onClick={() => setIsMenuOpen(false)}>How it works</a>
-          <Link to="/about" onClick={() => setIsMenuOpen(false)}>About</Link>
-          <div className="landing-nav-actions">
-            <Link className="landing-login-link" to="/login" onClick={() => setIsMenuOpen(false)}>
-              Log in
-            </Link>
-            <Link className="landing-button landing-button-small" to="/signup" onClick={() => setIsMenuOpen(false)}>
-              Get started <ArrowRight size={16} />
-            </Link>
-          </div>
+        <div className="landing-mobile-actions">
+          <Link className="landing-button landing-button-mobile" to="/signup">Create free account</Link>
+          <button
+            aria-controls="landing-mobile-nav"
+            aria-expanded={isMenuOpen}
+            aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+            className="landing-menu-toggle"
+            onClick={() => setIsMenuOpen((open) => !open)}
+            type="button"
+          >
+            {isMenuOpen ? <X size={21} /> : <Menu size={21} />}
+          </button>
+        </div>
+
+        <nav
+          aria-label="Mobile navigation"
+          className={`landing-mobile-nav${isMenuOpen ? " is-open" : ""}`}
+          id="landing-mobile-nav"
+        >
+          <a href="#how-it-works" onClick={closeMenu}>How it works</a>
+          <Link to="/about" onClick={closeMenu}>About</Link>
+          <Link to="/contact" onClick={closeMenu}>Contact</Link>
+          <Link to="/login" onClick={closeMenu}>Log in</Link>
         </nav>
       </header>
 
-      <section className="landing-hero">
+      <section aria-labelledby="landing-title" className="landing-hero">
         <div className="landing-hero-copy">
-          <div className="landing-eyebrow"><Sparkles size={14} /> A clearer way to manage money</div>
-          <h1>Your money,<br /><span>in a better</span> place.</h1>
-          <p className="landing-hero-description">
-            Less guesswork, more confidence. Bring your accounts, spending,
-            budgets, and goals together in one refreshingly clear view.
+          <h1 id="landing-title">Tell CashVolt what you spent. It does the rest.</h1>
+          <p>
+            Track everyday spending in plain language, then see where your money
+            is going in ETB.
           </p>
           <div className="landing-hero-actions">
-            <Link className="landing-button" to="/signup">
-              Start your money reset <ArrowRight size={17} />
-            </Link>
-            <a className="landing-text-link" href="#features">
-              See what you can do <ArrowUpRight size={16} />
-            </a>
-          </div>
-          <div className="landing-reassurance">
-            <span className="landing-check"><Check size={13} /></span>
-            Built for everyday clarity, not financial jargon
+            <Link className="landing-button" to="/signup">Create free account <ArrowRight size={17} /></Link>
+            <a className="landing-text-link" href="#how-it-works">See how it works <ArrowDown size={16} /></a>
           </div>
         </div>
 
-        <div className="landing-visual" aria-label="CashVolt dashboard preview">
-          <div className="landing-orbit landing-orbit-one" />
-          <div className="landing-orbit landing-orbit-two" />
-          <div className="landing-dashboard-card">
-            <div className="landing-dashboard-top">
+        <div aria-label="Example of entering a lunch expense" className="landing-entry-demo" role="group">
+          <div className="landing-say-bar" role="img" aria-label="spent 200 birr on lunch">
+            <Sparkles aria-hidden="true" className="landing-say-sparkle" size={18} />
+            <span aria-hidden="true" className="landing-demo-typed">spent 200 birr on lunch</span>
+            <span aria-hidden="true" className="landing-demo-caret" />
+          </div>
+          <article className="landing-transaction-preview">
+            <div className="landing-transaction-heading">
               <div>
-                <span className="landing-card-overline">YOUR OVERVIEW</span>
-                <h2>Good morning<span className="landing-wave">✳</span></h2>
+                <span className="landing-preview-label">New transaction</span>
+                <h2>Review the details</h2>
               </div>
-              <div className="landing-avatar">S</div>
+              <span className="landing-ai-tag"><Sparkles size={13} /> AI suggested</span>
             </div>
-            <div className="landing-balance-label">Total balance</div>
-            <div className="landing-balance">$12,840<span>.50</span></div>
-            <div className="landing-change"><ArrowUpRight size={14} /> 8.2% <span>this month</span></div>
-            <div className="landing-chart">
-              <div className="landing-chart-grid">
-                <span>$15k</span><span>$10k</span><span>$5k</span>
-              </div>
-              <svg viewBox="0 0 440 124" role="img" aria-label="A rising balance trend">
-                <defs>
-                  <linearGradient id="landingChartFill" x1="0" x2="0" y1="0" y2="1">
-                    <stop offset="0%" stopColor="#b6f278" stopOpacity=".24" />
-                    <stop offset="100%" stopColor="#b6f278" stopOpacity="0" />
-                  </linearGradient>
-                </defs>
-                <path d="M0 94 C26 86 31 69 60 79 S97 91 124 64 S163 68 190 58 S226 74 253 49 S295 55 317 35 S352 50 374 23 S411 33 440 8 V124 H0 Z" fill="url(#landingChartFill)" />
-                <path d="M0 94 C26 86 31 69 60 79 S97 91 124 64 S163 68 190 58 S226 74 253 49 S295 55 317 35 S352 50 374 23 S411 33 440 8" fill="none" stroke="#b6f278" strokeWidth="3" strokeLinecap="round" />
-                <circle cx="374" cy="23" r="5" fill="#b6f278" stroke="#17281d" strokeWidth="3" />
-              </svg>
-              <div className="landing-chart-months"><span>JAN</span><span>FEB</span><span>MAR</span><span>APR</span><span>MAY</span><span>JUN</span></div>
+            <div className="landing-transaction-amount">
+              <span>Amount</span>
+              <strong className="landing-money">ETB 200.00</strong>
             </div>
-            <div className="landing-dashboard-bottom">
-              <span><i className="landing-dot landing-dot-income" /> Income <b>$4,250</b></span>
-              <span><i className="landing-dot landing-dot-spending" /> Spending <b>$2,180</b></span>
-            </div>
-          </div>
-          <div className="landing-float-card landing-budget-card">
-            <span className="landing-float-icon"><PieChart size={17} /></span>
-            <div><small>Monthly budget</small><strong>On track <Check size={13} /></strong></div>
-            <div className="landing-budget-bar"><i /></div>
-          </div>
-          <div className="landing-float-card landing-goal-card">
-            <span className="landing-goal-icon"><Zap size={16} fill="currentColor" /></span>
-            <div><small>Weekend getaway</small><strong>$780 <span>of $1,000</span></strong></div>
-            <div className="landing-goal-progress"><i /></div>
-          </div>
+            <dl className="landing-transaction-details">
+              <div><dt>Category</dt><dd>Eating out</dd></div>
+              <div><dt>Account</dt><dd>Cash on hand</dd></div>
+              <div><dt>Date</dt><dd>Today</dd></div>
+              <div><dt>Type</dt><dd><span className="landing-expense-dot" /> Expense</dd></div>
+            </dl>
+            <Link className="landing-save-button" to="/signup">Save transaction <Check size={16} /></Link>
+          </article>
         </div>
       </section>
 
-      <section className="landing-proof" aria-label="CashVolt benefits">
-        <p>Everything you need to feel good about your money</p>
-        <div className="landing-proof-items">
-          <span><Wallet size={17} /> Accounts in one view</span>
-          <span><CreditCard size={17} /> Spending with context</span>
-          <span><ShieldCheck size={17} /> Your finances, your pace</span>
-        </div>
-      </section>
-
-      <section className="landing-features" id="features">
+      <section aria-labelledby="how-title" className="landing-section landing-how" id="how-it-works">
         <div className="landing-section-heading">
-          <span className="landing-section-kicker">A little more in control</span>
-          <h2>Good money habits<br />start with a clear view.</h2>
-          <p>CashVolt brings the everyday pieces of your finances into one calm, useful workspace.</p>
+          <h2 id="how-title">How it works</h2>
+          <p>From a quick note to a clearer picture of your money.</p>
         </div>
-        <div className="landing-feature-grid">
-          {features.map(({ icon: Icon, title, description }, index) => (
-            <article className="landing-feature-card" key={title}>
-              <span className={`landing-feature-icon landing-feature-icon-${index + 1}`}><Icon size={20} /></span>
-              <h3>{title}</h3>
-              <p>{description}</p>
-              <ArrowRight className="landing-feature-arrow" size={17} />
-            </article>
-          ))}
+        <div className="landing-step-grid">
+          <article className="landing-step-card">
+            <div className="landing-step-title"><span>1</span><h3>Type or import</h3></div>
+            <p>Say it in plain words or upload a CSV.</p>
+            <div className="landing-step-ui landing-step-entry">
+              <Sparkles size={15} /><span>coffee with Hana, 85 birr</span>
+              <Upload aria-hidden="true" size={15} />
+            </div>
+          </article>
+          <article className="landing-step-card">
+            <div className="landing-step-title"><span>2</span><h3>Confirm</h3></div>
+            <p>Check the details CashVolt filled in and save.</p>
+            <div className="landing-step-ui landing-step-confirm">
+              <span><Check size={14} /> Eating out</span><strong className="landing-money">ETB 85.00</strong>
+            </div>
+          </article>
+          <article className="landing-step-card">
+            <div className="landing-step-title"><span>3</span><h3>Understand</h3></div>
+            <p>See summaries, budgets, and alerts.</p>
+            <div className="landing-step-ui landing-step-bars" aria-label="Example spending summary" role="img">
+              <span><i /><i /><i /><i /><i /><i /></span>
+              <strong>Monthly summary</strong>
+            </div>
+          </article>
         </div>
       </section>
 
-      <section className="landing-how" id="how-it-works">
-        <div className="landing-how-copy">
-          <span className="landing-section-kicker">Simple by design</span>
-          <h2>From money moments<br />to a bigger picture.</h2>
-          <p>Start with what you know. CashVolt helps connect the dots as you go, so you can make your next decision with more confidence.</p>
-          <Link className="landing-light-link" to="/signup">Make a fresh start <ArrowRight size={16} /></Link>
+      <section aria-labelledby="dashboard-title" className="landing-section landing-dashboard-section">
+        <div className="landing-dashboard-preview">
+          <div className="landing-preview-top">
+            <div><span className="landing-preview-label">Your overview</span><h3>This month</h3></div>
+            <span className="landing-month-pill">November <ChevronRight size={14} /></span>
+          </div>
+          <div className="landing-preview-balance">
+            <span>Total balance</span>
+            <strong className="landing-money">ETB 24,380.00</strong>
+          </div>
+          <div className="landing-spend-left">
+            <span className="landing-spend-icon"><Wallet size={17} /></span>
+            <p><strong className="landing-money">ETB 5,570.00</strong> left to spend this month</p>
+          </div>
+          <div className="landing-category-chart">
+            <h4>Spending by category</h4>
+            <div className="landing-category-row"><span><i className="landing-category-dot category-food" /> Food</span><b className="landing-money">ETB 2,100.00</b></div>
+            <div className="landing-category-bar"><i className="category-food" /></div>
+            <div className="landing-category-row"><span><i className="landing-category-dot category-home" /> Home</span><b className="landing-money">ETB 1,650.00</b></div>
+            <div className="landing-category-bar"><i className="category-home" /></div>
+            <div className="landing-category-row"><span><i className="landing-category-dot category-transport" /> Transport</span><b className="landing-money">ETB 980.00</b></div>
+            <div className="landing-category-bar"><i className="category-transport" /></div>
+          </div>
+          <div className="landing-budget-progress">
+            <div><span>Monthly budget</span><strong className="landing-money">ETB 8,430.00 <small>of ETB 12,000.00</small></strong></div>
+            <div className="landing-progress-track"><i /></div>
+          </div>
         </div>
-        <div className="landing-steps">
-          <div className="landing-step"><span>01</span><div><h3>Add your accounts</h3><p>Bring your financial accounts into one organized view.</p></div></div>
-          <div className="landing-step"><span>02</span><div><h3>Track what matters</h3><p>Record transactions, set budgets, and define savings goals.</p></div></div>
-          <div className="landing-step"><span>03</span><div><h3>See your progress</h3><p>Use clear summaries to understand where you are and what’s next.</p></div></div>
+        <div className="landing-dashboard-copy">
+          <h2 id="dashboard-title">Know where your money goes</h2>
+          <p>
+            Budgets and monthly summaries turn a list of expenses into a plan
+            you can actually use. See what is left, what has changed, and what
+            may need your attention.
+          </p>
+          <Link className="landing-inline-link" to="/signup">Get a clearer view <ArrowRight size={16} /></Link>
         </div>
       </section>
 
-      <section className="landing-cta">
-        <div className="landing-cta-sparkle"><Sparkles size={22} /></div>
-        <span className="landing-section-kicker">A calmer money routine starts here</span>
-        <h2>Make room for what<br />you want your money to do.</h2>
-        <p>Get a clearer view of your finances, one small step at a time.</p>
-        <Link className="landing-button" to="/signup">Get started with CashVolt <ArrowRight size={17} /></Link>
+      <section aria-labelledby="ai-title" className="landing-section landing-ai-section">
+        <div className="landing-section-heading">
+          <h2 id="ai-title">AI that helps, never decides for you</h2>
+          <p>Helpful suggestions stay suggestions. You stay in control.</p>
+        </div>
+        <div className="landing-ai-grid">
+          <article className="landing-ai-example">
+            <span className="landing-ai-icon"><Sparkles size={16} /> Spending summary</span>
+            <p>You spent <strong className="landing-money">ETB 12,430.00</strong> this month and earned <strong className="landing-money">ETB 18,000.00</strong>.</p>
+          </article>
+          <article className="landing-ai-example">
+            <span className="landing-ai-icon"><Sparkles size={16} /> Budget idea</span>
+            <p>You could set your food budget to <strong className="landing-money">ETB 3,500.00</strong> based on recent spending.</p>
+            <div aria-hidden="true" className="landing-ai-actions">
+              <button disabled type="button">Accept</button>
+              <button disabled type="button">Adjust</button>
+              <button disabled type="button">Dismiss</button>
+            </div>
+          </article>
+          <article className="landing-ai-example">
+            <span className="landing-ai-icon"><Sparkles size={16} /> Spending alert</span>
+            <p>Transport spending this week is <strong>2.3×</strong> your usual.</p>
+          </article>
+        </div>
+        <p className="landing-ai-promise">Nothing is saved or changed without your confirmation.</p>
+      </section>
+
+      <section aria-labelledby="import-title" className="landing-section landing-import-section">
+        <div className="landing-import-copy">
+          <h2 id="import-title">Bring your history with you</h2>
+          <p>Already have a transaction file? Import a CSV and check the column matches before anything is added.</p>
+        </div>
+        <div className="landing-import-preview">
+          <div className="landing-file-row">
+            <span className="landing-file-icon"><FileSpreadsheet size={19} /></span>
+            <div><strong>bank-statement.csv</strong><small>CSV file · 145 rows</small></div>
+            <Check aria-label="File ready" className="landing-file-check" size={18} />
+          </div>
+          <div className="landing-mapping-table">
+            <div className="landing-mapping-head"><span>File column</span><span>CashVolt field</span></div>
+            <div><span>Date</span><span>Date <Check size={13} /></span></div>
+            <div><span>Amount</span><span>Amount <Check size={13} /></span></div>
+            <div><span>Description</span><span>Description <Check size={13} /></span></div>
+          </div>
+          <div className="landing-import-status"><span><i />142 ready, 3 need attention</span><ArrowRight size={15} /></div>
+        </div>
+      </section>
+
+      <section aria-labelledby="ask-title" className="landing-section landing-ask-section">
+        <div className="landing-ask-copy">
+          <h2 id="ask-title">Ask in plain language</h2>
+          <p>Ask a money question the way you would ask a person. See the answer and the information behind it.</p>
+        </div>
+        <div className="landing-chat-preview">
+          <div className="landing-chat-question"><CircleHelp size={17} /><span>Can I afford ETB 3,000 this week?</span></div>
+          <div className="landing-chat-answer">
+            <span className="landing-ai-icon"><Sparkles size={15} /> CashVolt</span>
+            <p>Your monthly budget has <strong className="landing-money">ETB 5,570.00</strong> left. Based on your recent weekly spending, this purchase would put you above your usual pace.</p>
+            <div className="landing-answer-sources"><span>Based on</span><span>November budget</span><span>Recent transactions</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="privacy-title" className="landing-section landing-privacy">
+        <div className="landing-privacy-icon"><ShieldCheck size={21} /></div>
+        <div className="landing-privacy-copy">
+          <h2 id="privacy-title">Your data stays yours</h2>
+          <p>Export your data anytime. Delete your account anytime. AI never changes your records without confirmation.</p>
+        </div>
+        <Link className="landing-inline-link" to="/privacy">Read our privacy policy <ArrowUpRight size={15} /></Link>
+      </section>
+
+      <section className="landing-final-cta">
+        <div>
+          <h2>Start tracking in under a minute</h2>
+          <p>Build a clearer picture, one transaction at a time.</p>
+        </div>
+        <div className="landing-final-actions">
+          <Link className="landing-button landing-button-light" to="/signup">Create free account <ArrowRight size={16} /></Link>
+          <Link className="landing-final-login" to="/login">Log in</Link>
+        </div>
       </section>
 
       <footer className="landing-footer">
-        <Link className="landing-brand" to="/" aria-label="CashVolt home">
-          <span className="landing-brand-mark"><Zap size={17} fill="currentColor" /></span>
-          <span>cashvolt</span>
-        </Link>
-        <p>Clarity for your everyday finances.</p>
-        <nav aria-label="Footer navigation">
+        <div className="landing-footer-brand">
+          <Link className="landing-brand" to="/" aria-label="CashVolt home">
+            <span className="landing-brand-mark"><Wallet size={18} strokeWidth={2.2} /></span>
+            <span>CashVolt</span>
+          </Link>
+          <p>A clearer view of your money.</p>
+        </div>
+        <nav aria-label="Footer navigation" className="landing-footer-links">
           <Link to="/about">About</Link>
           <Link to="/contact">Contact</Link>
           <Link to="/privacy">Privacy</Link>
           <Link to="/terms">Terms</Link>
           <Link to="/login">Log in</Link>
         </nav>
-        <span className="landing-copyright">© {new Date().getFullYear()} CashVolt</span>
+        <button
+          aria-label={`Switch to ${isDark ? "light" : "dark"} theme`}
+          className="landing-theme-toggle"
+          onClick={toggleTheme}
+          type="button"
+        >
+          {isDark ? <Sun size={16} /> : <Moon size={16} />}
+          <span>{isDark ? "Light theme" : "Dark theme"}</span>
+        </button>
       </footer>
     </main>
   );

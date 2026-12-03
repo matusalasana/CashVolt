@@ -1,13 +1,16 @@
-import { ArrowRightLeft } from "lucide-react";
+import { Wallet } from "lucide-react";
 
 const AccountsEmptyState = () => {
   return (
-    <div className="flex flex-col items-center justify-center py-20 bg-base-200/30 rounded-3xl border-2 border-dashed border-base-300">
-      <ArrowRightLeft className="text-base-content/20 mb-4" size={48} />
-      <p className="text-xl font-medium text-base-content/50">
-        No accounts found
-      </p>
-    </div>
+    <section className="accounts-empty-state">
+      <span className="accounts-empty-icon" aria-hidden="true">
+        <Wallet size={22} />
+      </span>
+      <div>
+        <h2>No accounts yet</h2>
+        <p>Add your first account with the button above to see its balance here.</p>
+      </div>
+    </section>
   );
 };
 

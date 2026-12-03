@@ -1,11 +1,27 @@
 import { LayoutGrid } from "lucide-react";
 
-const BudgetsEmptyState = () => {
+type Props = {
+  onCreate: () => void;
+};
+
+const BudgetsEmptyState = ({ onCreate }: Props) => {
   return (
-    <div className="text-center py-20 opacity-50">
-      <LayoutGrid className="mx-auto mb-4" size={48} />
-      <p className="text-xl">No budgets found for this month</p>
-    </div>
+    <section className="budgets-empty-state">
+      <span className="budgets-empty-icon" aria-hidden="true">
+        <LayoutGrid size={22} />
+      </span>
+      <div>
+        <h2>No budgets for this month</h2>
+        <p>Create a budget to set a spending limit for a category.</p>
+        <button
+          type="button"
+          onClick={onCreate}
+          className="cv-button cv-button--primary cv-focus-ring budgets-empty-action"
+        >
+          Create budget
+        </button>
+      </div>
+    </section>
   );
 };
 

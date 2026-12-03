@@ -1,6 +1,9 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
+import { SlidersHorizontal, X } from "lucide-react";
 
 import { useTransactions, useDeleteTransaction } from "../hooks/useTransactions";
+import TransactionSearch from "../components/transactions/TransactionSearch";
 import TransactionPagination from "../components/transactions/TransactionPagination";
 import TransactionsHeader from "../components/transactions/TransactionsHeader";
 import TransactionsFilters from "../components/transactions/TransactionsFilters";
@@ -10,11 +13,16 @@ import TransactionsModals from "../components/transactions/TransactionsModals";
 import TransactionSorts from "../components/transactions/TransactionSorts";
 
 const Transaction = () => {
+  const location = useLocation();
+  const navigate = useNavigate();
   const [selectedType, setSelectedType] = useState("");
   const [pageNumber, setPageNumber] = useState(1);
+  const [isFiltersOpen, setIsFiltersOpen] = useState(false);
   
   // Modal controllers
-  const [isAddOpen, setIsAddOpen] = useState(false);
+  const [isAddOpen, setIsAddOpen] = useState(
+    Boolean(location.state?.openCreateTransaction),
+  );
   const [isEditOpen, setIsEditOpen] = useState(false);
   const [isDeleteOpen, setIsDeleteOpen] = useState(false);
   const [editingTransaction, setEditingTransaction] = useState(null);
@@ -45,42 +53,118 @@ const Transaction = () => {
     deletingTransaction,
     setDeletingTransaction}
 
-  return (
-    <div className="p-4 max-w-6xl mx-auto min-h-screen bg-base-100">
+    useEffect(() => {
+      const handleOpenCreateTransaction = () => setIsAddOpen(true);
+      window.addEventListener(
+        "cashvolt:open-transaction-create",
+        handleOpenCreateTransaction,
+      );
+      return () =>
+        window.removeEventListener(
+          "cashvolt:open-transaction-create",
+          handleOpenCreateTransaction,
+        );
+    }, []);
 
+    useEffect(() => {
+      if (location.state?.openCreateTransaction) {
+        navigate(location.pathname, { replace: true, state: null });
+      }
+    }, [location.pathname, location.state, navigate]);
+
+  return (
+    <div className="transactions-page">
       <TransactionsHeader
         onAdd={() => setIsAddOpen(true)}
+        search={<TransactionSearch disabled />}
       />
 
-      <TransactionsFilters
-        selectedType={selectedType}
-        setSelectedType={setSelectedType}
-      />
-      
-      <TransactionSorts
-        order={order}
-        onClickDescending={() => {
-          setOrder(order === "desc" ? "asc" : "desc");
-        }}
-        onSortChange={(value) => setSortBy(value)}
-        isLoading={isLoading}
-      />
+      <div className="transactions-layout">
+        <aside className="transactions-desktop-filters" aria-label="Transaction filters">
+          <TransactionsFilters
+            selectedType={selectedType}
+            setSelectedType={setSelectedType}
+          />
+        </aside>
 
-      <TransactionsGrid
-        transactions={transactions}
-        isLoading={isLoading}
-        onEdit={(tx) => {
-          setEditingTransaction(tx);
-          setIsEditOpen(true);
-        }}
-        onDelete={(tx) => {
-          setDeletingTransaction(tx);
-          setIsDeleteOpen(true);
-        }}
-      />
+        <section className="transactions-content" aria-label="Transaction list">
+          <div className="transactions-mobile-tools">
+            <button
+              className="cv-button cv-button--secondary transactions-mobile-filter-button cv-focus-ring"
+              type="button"
+              onClick={() => setIsFiltersOpen(true)}
+            >
+              <SlidersHorizontal size={17} aria-hidden="true" />
+              Filters
+            </button>
+          </div>
 
-      {!isLoading && !transactions?.length && (
-        <TransactionsEmptyState />
+          <TransactionSorts
+            order={order}
+            onClickDescending={() => {
+              setOrder(order === "desc" ? "asc" : "desc");
+            }}
+            onSortChange={(value) => setSortBy(value)}
+            isLoading={isLoading}
+          />
+
+          <TransactionsGrid
+            transactions={transactions}
+            isLoading={isLoading}
+            onEdit={(tx) => {
+              setEditingTransaction(tx);
+              setIsEditOpen(true);
+            }}
+            onDelete={(tx) => {
+              setDeletingTransaction(tx);
+              setIsDeleteOpen(true);
+            }}
+          />
+
+          {!isLoading && !transactions?.length && (
+            <TransactionsEmptyState onAdd={() => setIsAddOpen(true)} />
+          )}
+
+          <TransactionPagination
+            onClickNext={() => setPageNumber((prev) => prev + 1)}
+            onClickPrevious={() => setPageNumber((prev) => prev - 1)}
+            pageNumber={pageNumber}
+            isLastPage={transactions?.length < transactionsLimit}
+            isFirstPage={pageNumber === 1}
+            transactions={transactions}
+          />
+        </section>
+      </div>
+
+      {isFiltersOpen && (
+        <div
+          className="transactions-filter-sheet"
+          onClick={() => setIsFiltersOpen(false)}
+        >
+          <section
+            className="transactions-filter-sheet-content"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="transactions-filter-title"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="transactions-filter-sheet-heading">
+              <h2 id="transactions-filter-title">Filters</h2>
+              <button
+                className="cv-icon-button cv-focus-ring"
+                type="button"
+                onClick={() => setIsFiltersOpen(false)}
+                aria-label="Close filters"
+              >
+                <X size={18} aria-hidden="true" />
+              </button>
+            </div>
+            <TransactionsFilters
+              selectedType={selectedType}
+              setSelectedType={setSelectedType}
+            />
+          </section>
+        </div>
       )}
 
       <TransactionsModals
@@ -88,15 +172,6 @@ const Transaction = () => {
         deleteTransaction={deleteTransaction}
         isDeleting={isPending}
         isTransactionLoading={isLoading}
-      />
-
-      <TransactionPagination 
-        onClickNext={() => setPageNumber(prev => prev + 1)}
-        onClickPrevious={() => setPageNumber(prev => prev - 1)}
-        pageNumber={pageNumber}
-        isLastPage={transactions?.length < transactionsLimit}
-        isFirstPage={pageNumber === 1}
-        transactions={transactions}
       />
     </div>
   );

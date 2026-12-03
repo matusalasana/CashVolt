@@ -9,9 +9,10 @@ const TransactionFormCloseButton = ({onSuccess}: CloseButonProps) => {
     <button
       type="button"
       onClick={onSuccess}
-      className="btn btn-sm btn-circle btn-ghost absolute right-4 top-4"
+      className="cv-icon-button transaction-form-close cv-focus-ring"
+      aria-label="Close transaction form"
     >
-      <X size={18} />
+      <X size={18} aria-hidden="true" />
     </button>
   )
 }

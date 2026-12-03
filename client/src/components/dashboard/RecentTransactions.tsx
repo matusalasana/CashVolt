@@ -1,71 +1,46 @@
-import { useTransactions } from "../../hooks/useTransactions";
-import TransactionCard from "../transactions/TransactionCard";
-import RectangularLoadingSkeleton from "../RectangularLoadingSkeleton";
 import { ArrowRightIcon } from "lucide-react";
 import { Link } from "react-router-dom";
+import { useTransactions } from "../../hooks/useTransactions";
+import RectangularLoadingSkeleton from "../RectangularLoadingSkeleton";
+import TransactionCard from "../transactions/TransactionCard";
 
 const RecentTransactions = () => {
   const { data: transactions, isLoading } =
     useTransactions("", "created_at", "desc", 5, 0);
 
-  if (isLoading){
-    return (
-      <RectangularLoadingSkeleton 
-        amount={5} 
-        height="h-20"
-      />
-    );
+  if (isLoading) {
+    return <RectangularLoadingSkeleton amount={5} height="h-16" />;
   }
 
   return (
-    <div className="bg-base-200 dark:bg-base-300 p-4 sm:p-2 rounded-2xl shadow-md hover:shadow-lg transition-all duration-300 overflow-hidden">
-  
-  {/* Header */}
-  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
-    <h2 className="text-base sm:text-lg font-semibold text-base-content">
-      Recent Transactions
-    </h2>
+    <section className="dashboard-panel" aria-label="Recent transactions">
+      <header className="dashboard-panel-header">
+        <h2 className="dashboard-panel-title">Recent transactions</h2>
+        <Link className="dashboard-panel-link cv-focus-ring" to="/transactions">
+          View all
+          <ArrowRightIcon size={16} aria-hidden="true" />
+        </Link>
+      </header>
 
-    <Link
-      to="/transactions"
-      className="text-sm flex items-center gap-1 text-primary hover:gap-2 transition-all duration-200"
-    >
-      View all
-      <ArrowRightIcon className="w-4 h-4" />
-    </Link>
-  </div>
-
-  {/* List */}
-  <div className="space-y-3">
-    {transactions?.length > 0 ? (
-      transactions.map((tx) => (
-        <div
-          key={tx.id}
-          className="bg-base-100 dark:bg-base-200 rounded-xl
-                     hover:shadow-md transition-all duration-200"
-        >
-          <TransactionCard
-            amount={tx.amount}
-            date={tx.transaction_date}
-            type={tx.type}
-            category={tx.category_name}
-            account={tx.account}
-          />
+      {transactions?.length ? (
+        <div>
+          {transactions.map((transaction) => (
+            <TransactionCard
+              key={transaction.id}
+              amount={transaction.amount}
+              date={transaction.transaction_date}
+              type={transaction.type}
+              category={transaction.category_name}
+              account={transaction.account}
+            />
+          ))}
         </div>
-      ))
-    ) : (
-      <div className="text-center py-8 sm:py-10">
-        <div className="text-base-content/60 text-sm">
-          No recent transactions yet.
-        </div>
-        <p className="text-xs text-base-content/40 mt-1">
-          Your latest activity will appear here.
+      ) : (
+        <p className="dashboard-empty-state">
+          Your recent transactions will appear here.
         </p>
-      </div>
-    )}
-  </div>
-
-</div>
+      )}
+    </section>
   );
 };
 

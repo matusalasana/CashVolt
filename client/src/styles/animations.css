@@ -1,0 +1,34 @@
+@keyframes landing-type {
+  to { width: 23ch; }
+}
+
+@keyframes landing-card-arrive {
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes auth-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-demo-typed,
+  .landing-transaction-preview,
+  .auth-loading-icon {
+    animation: none;
+  }
+
+  .landing-demo-typed {
+    width: 23ch;
+  }
+
+  .landing-page *,
+  .landing-page *::before,
+  .landing-page *::after,
+  .auth-page *,
+  .auth-page *::before,
+  .auth-page *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}

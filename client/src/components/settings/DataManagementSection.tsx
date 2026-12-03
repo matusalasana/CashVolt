@@ -2,41 +2,22 @@ import { FileSpreadsheet, FileText } from "lucide-react";
 
 const DataManagementSection = () => {
   return (
-    <div className="mx-auto w-full p-4">
-      <div className="mb-3">
-        <h2 className="text-[10px] font-semibold uppercase tracking-wider text-base-content/50">
-          Data Management
-        </h2>
+    <section className="settings-section">
+      <div className="settings-section-heading">
+        <h2>Your data</h2>
+        <p>Download a copy of your CashVolt information.</p>
       </div>
-
-      <div className="flex gap-3">
-
-        {/* Export CSV */}
-        <button className="group flex flex-1 flex-col items-center justify-center gap-2 rounded-2xl bg-base-100 py-6 shadow-sm border border-base-300 hover:bg-base-200 hover:shadow-md active:scale-[0.98]">
-
-          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-emerald-50 text-emerald-600 group-hover:scale-105">
-            <FileSpreadsheet size={22} strokeWidth={2.2} />
-          </div>
-
-          <span className="text-sm font-semibold text-base-content">
-            CSV
-          </span>
+      <div className="settings-export-actions">
+        <button type="button" className="settings-export-button cv-focus-ring">
+          <FileSpreadsheet size={20} aria-hidden="true" />
+          <span>Export CSV</span>
         </button>
-
-        {/* Export PDF */}
-        <button className="group flex flex-1 flex-col items-center justify-center gap-2 rounded-2xl bg-base-100 py-6 shadow-sm border border-base-300 hover:bg-base-200 hover:shadow-md active:scale-[0.98]">
-
-          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-rose-50 text-rose-600 group-hover:scale-105">
-            <FileText size={22} strokeWidth={2.2} />
-          </div>
-
-          <span className="text-sm font-semibold text-base-content">
-            PDF
-          </span>
+        <button type="button" className="settings-export-button cv-focus-ring">
+          <FileText size={20} aria-hidden="true" />
+          <span>Export PDF</span>
         </button>
-
       </div>
-    </div>
+    </section>
   );
 };
 

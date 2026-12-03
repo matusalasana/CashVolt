@@ -1,31 +1,21 @@
 const CategoriesFilters = ({ categoryType, setCategoryType }) => {
   return (
-    <div className="flex flex-wrap gap-2">
-      
-      <button
-        className={`btn ${categoryType === "" ? "btn-primary" : "btn-ghost"}`}
-        onClick={() => setCategoryType("")}
-      >
-        All
-      </button>
-
-      <button
-        className={`btn ${
-          categoryType === "income" ? "btn-success" : "btn-ghost"
-        }`}
-        onClick={() => setCategoryType("income")}
-      >
-        Income
-      </button>
-
-      <button
-        className={`btn ${
-          categoryType === "expense" ? "btn-error" : "btn-ghost"
-        }`}
-        onClick={() => setCategoryType("expense")}
-      >
-        Expense
-      </button>
+    <div className="categories-filters" role="group" aria-label="Filter categories">
+      {[
+        { label: "All categories", value: "" },
+        { label: "Income", value: "income" },
+        { label: "Expense", value: "expense" },
+      ].map(({ label, value }) => (
+        <button
+          key={value || "all"}
+          type="button"
+          className={`categories-filter cv-focus-ring${categoryType === value ? " is-active" : ""}`}
+          onClick={() => setCategoryType(value)}
+          aria-pressed={categoryType === value}
+        >
+          {label}
+        </button>
+      ))}
     </div>
   );
 };

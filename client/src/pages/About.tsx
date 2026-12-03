@@ -2,115 +2,66 @@ import { Wallet, Zap, TrendingUp, ShieldCheck, Database } from "lucide-react";
 
 const About = () => {
   return (
-    <div className="max-w-5xl mx-auto p-6 space-y-10">
-
-      {/* HEADER */}
-      <div className="text-center space-y-3">
-        <h1 className="text-4xl font-bold">About CashVolt ⚡</h1>
-
-        <p className="text-gray-500 max-w-2xl mx-auto">
-          CashVolt is a full-stack personal finance system built around real
-          financial data relationships — not just a UI tracker. Every feature
-          is powered by transactions as the single source of truth.
+    <main className="public-info-page">
+      <header className="public-info-header">
+        <h1>About CashVolt</h1>
+        <p>
+          CashVolt helps you understand your money through clear transactions,
+          budgets, accounts and summaries.
         </p>
-      </div>
+      </header>
 
-      {/* CORE IDEA */}
-      <div className="card bg-base-100 shadow-xl p-6 text-center">
-        <h2 className="text-xl font-bold mb-2">Core Principle</h2>
-        <p className="text-gray-500">
-          <b>Transactions are the source of truth.</b> Everything else
-          (budgets, savings, analytics, balances) is derived from them.
+      <section className="public-info-summary">
+        <h2>How CashVolt works</h2>
+        <p>
+          <strong>Transactions are the source of truth.</strong> Budgets,
+          analytics and balances are derived from the transactions you record.
         </p>
-      </div>
+      </section>
 
-      {/* FEATURES */}
-      <div className="grid md:grid-cols-2 gap-6">
+      <section className="public-info-grid" aria-label="CashVolt features">
+        <article className="public-info-card">
+          <Zap aria-hidden="true" />
+          <h2>Transaction tracking</h2>
+          <p>Record income, expenses and savings activity in one place.</p>
+        </article>
+        <article className="public-info-card">
+          <TrendingUp aria-hidden="true" />
+          <h2>Clear summaries</h2>
+          <p>Review charts and summaries calculated from your transaction data.</p>
+        </article>
+        <article className="public-info-card">
+          <Wallet aria-hidden="true" />
+          <h2>Separate accounts</h2>
+          <p>Keep cash and bank balances organized in separate accounts.</p>
+        </article>
+        <article className="public-info-card">
+          <Database aria-hidden="true" />
+          <h2>Connected records</h2>
+          <p>Accounts, categories, transactions and budgets work together.</p>
+        </article>
+        <article className="public-info-card">
+          <ShieldCheck aria-hidden="true" />
+          <h2>Data integrity</h2>
+          <p>Financial values are stored once or calculated from your records.</p>
+        </article>
+      </section>
 
-        <div className="card bg-base-100 shadow-xl p-6">
-          <Zap className="w-8 h-8 text-yellow-500 mb-3" />
-          <h2 className="text-xl font-semibold">Instant Transaction System</h2>
-          <p className="text-gray-500 mt-2">
-            Every income, expense, or savings action updates your financial
-            state in real time through structured database relationships.
-          </p>
-        </div>
-
-        <div className="card bg-base-100 shadow-xl p-6">
-          <TrendingUp className="w-8 h-8 text-green-500 mb-3" />
-          <h2 className="text-xl font-semibold">Derived Analytics Engine</h2>
-          <p className="text-gray-500 mt-2">
-            Charts and insights are not stored — they are calculated from
-            live transaction data using aggregation logic.
-          </p>
-        </div>
-
-        <div className="card bg-base-100 shadow-xl p-6">
-          <Wallet className="w-8 h-8 text-blue-500 mb-3" />
-          <h2 className="text-xl font-semibold">Multi-Account System</h2>
-          <p className="text-gray-500 mt-2">
-            Users can simulate real financial environments with multiple
-            accounts, categories, and controlled budgets.
-          </p>
-        </div>
-
-        <div className="card bg-base-100 shadow-xl p-6">
-          <Database className="w-8 h-8 text-indigo-500 mb-3" />
-          <h2 className="text-xl font-semibold">Relational Data Design</h2>
-          <p className="text-gray-500 mt-2">
-            Built on PostgreSQL with proper relationships between users,
-            accounts, transactions, categories, and savings goals.
-          </p>
-        </div>
-
-        <div className="card bg-base-100 shadow-xl p-6">
-          <ShieldCheck className="w-8 h-8 text-purple-500 mb-3" />
-          <h2 className="text-xl font-semibold">Data Integrity First</h2>
-          <p className="text-gray-500 mt-2">
-            The system is designed to prevent data duplication — every value
-            is either stored once or derived from transactions.
-          </p>
-        </div>
-
-      </div>
-
-      {/* SYSTEM DESIGN */}
-      <div className="card bg-base-100 shadow-xl p-8">
-        <h2 className="text-2xl font-bold mb-3 text-center">
-          How CashVolt Works
-        </h2>
-
-        <ul className="space-y-2 text-gray-500 text-sm">
-          <li>• Users create accounts (wallets, banks, cash)</li>
-          <li>• Every financial action becomes a transaction</li>
-          <li>• Categories classify spending behavior</li>
-          <li>• Savings goals track progress via linked transactions</li>
-          <li>• Budgets are enforced per category per month</li>
-          <li>• Analytics are computed, not stored</li>
+      <section className="public-info-section">
+        <h2>From transaction to summary</h2>
+        <ul>
+          <li>Record money in an account.</li>
+          <li>Assign a category to each transaction.</li>
+          <li>Set monthly limits for spending categories.</li>
+          <li>Review summaries calculated from transaction data.</li>
         </ul>
-      </div>
+      </section>
 
-      {/* MISSION */}
-      <div className="card bg-base-100 shadow-xl p-8 text-center">
-        <h2 className="text-2xl font-bold mb-3">Mission</h2>
-        <p className="text-gray-500 max-w-3xl mx-auto">
-          To help users understand their money through structure, not
-          guesswork — by turning raw transactions into meaningful financial
-          insights and habits.
-        </p>
-      </div>
-
-      {/* FOOTER */}
-      <div className="text-center">
-        <h3 className="text-xl font-semibold">
-          Built like a real financial system, not just a tracker ⚡
-        </h3>
-        <p className="text-gray-500 mt-2">
-          Clean architecture. Real relationships. Real insights.
-        </p>
-      </div>
-
-    </div>
+      <section className="public-info-closing">
+        <h2>Clarity in every transaction</h2>
+        <p>CashVolt turns financial records into a clearer view of your money.</p>
+      </section>
+    </main>
   );
 };
 

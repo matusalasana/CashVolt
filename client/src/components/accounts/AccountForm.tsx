@@ -61,57 +61,58 @@ const AccountForm = ({ account, mode, onSuccess }: Props) => {
   };
 
   return (
-    <div className="relative">
-      <X
-        size={20}
+    <div className="account-form">
+      <button
+        type="button"
         onClick={handleClose}
-        className="btn btn-sm btn-circle btn-ghost absolute right-4 top-4 z-50"
+        className="cv-icon-button cv-focus-ring account-form-close"
         aria-label="Close form"
-      />
+      >
+        <X size={18} aria-hidden="true" />
+      </button>
       <form
         onSubmit={handleSubmit(onFormSubmit)}
-        className="w-full max-w-md mx-auto bg-base-100 shadow-xl rounded-xl p-6 border border-base-200 flex flex-col items-center gap-3"
+        className="account-form-card"
       >
-        {/* Title */}
-        <h2 className="text-lg font-semibold text-base-content">
-          {mode === "edit" ? "Edit Account" : "Create Account"}
-        </h2>
+        <div className="account-form-heading">
+          <h2 id="account-form-title">
+            {mode === "edit" ? "Edit account" : "Add account"}
+          </h2>
+          <p>Give this account a name you will recognize.</p>
+        </div>
 
-        {/* Input */}
-        <div className="space-y-1 w-full">
+        <div className="account-form-field">
+          <label htmlFor="account-name">Account name</label>
           <input
+            id="account-name"
             type="text"
-            placeholder="Account name"
-            className="w-full border border-gray-300 px-3 py-2 rounded-lg 
-                       focus:outline-none focus:ring-2 focus:ring-blue-500 
-                       focus:border-blue-500 transition"
+            placeholder="For example, cash on hand"
+            className="account-form-input cv-focus-ring"
             {...register("name")}
-            aria-label="Account name"
             aria-invalid={errors.name ? "true" : "false"}
             aria-describedby={errors.name ? "name-error" : undefined}
           />
 
           {errors.name && (
-            <p id="name-error" className="text-red-500 text-sm">
+            <p id="name-error" className="account-form-error">
               {errors.name.message}
             </p>
           )}
         </div>
 
-        {/* Button */}
         <button
           type="submit"
           disabled={isPending}
-          className="btn btn-primary btn-block md:btn-wide"
-          aria-label={mode === "edit" ? "Update account" : "Create account"}
+          className="cv-button cv-button--primary cv-focus-ring account-form-submit"
+          aria-label={mode === "edit" ? "Save changes" : "Add account"}
           aria-busy={isPending}
         >
           {isPending ? (
-            <Loader2 className="animate-spin" />
+            <Loader2 className="cv-spin" />
           ) : mode === "edit" ? (
-            "Update Account"
+            "Save changes"
           ) : (
-            "Add Account"
+            "Add account"
           )}
         </button>
       </form>

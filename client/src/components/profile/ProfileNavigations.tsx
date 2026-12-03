@@ -13,20 +13,20 @@ const ProfileNavigations = () => {
 
   const navItems = [
     {
-      section: "ACCOUNT",
+      section: "Account",
       items: [
-        { path: "/profile", icon: User, label: "Personal Info" },
-        { path: "/profile/payment-methods", icon: Wallet, label: "Payment Methods" },
+        { path: "/profile", icon: User, label: "Personal information" },
+        { path: "/profile/payment-methods", icon: Wallet, label: "Payment methods" },
       ],
     },
     {
-      section: "PREFERENCES",
+      section: "Preferences",
       items: [
         { path: "/profile/notifications", icon: Bell, label: "Notifications" },
       ],
     },
     {
-      section: "SECURITY",
+      section: "Security",
       items: [
         { path: "/profile/security", icon: ShieldCheck, label: "Security" },
       ],
@@ -34,42 +34,34 @@ const ProfileNavigations = () => {
   ];
 
   return (
-    <div className="card bg-base-100 shadow-xl p-2">
-
-      <ul className="menu w-full">
-
-        {/* GROUPED NAV */}
+    <nav className="profile-navigation" aria-label="Profile sections">
+      <ul>
         {navItems.map((group) => (
-          <div key={group.section} className="mb-3">
-
-            <p className="text-xs text-base-content/50 px-2 mt-2">
-              {group.section}
-            </p>
-
-            {group.items.map((item) => {
-              const isActive = location.pathname === item.path;
-
-              return (
-                <li key={item.path}>
-                  <button
-                    onClick={() => navigate(item.path)}
-                    className={`flex items-center gap-3 px-3 py-2 rounded-lg ${
-                      isActive
-                        ? "bg-primary text-primary-content"
-                        : "hover:bg-base-200"
-                    }`}
-                  >
-                    <item.icon size={18} />
-                    {item.label}
-                  </button>
-                </li>
-              );
-            })}
-          </div>
+          <li key={group.section} className="profile-navigation-group">
+            <h2>{group.section}</h2>
+            <ul>
+              {group.items.map((item) => {
+                const isActive = location.pathname === item.path;
+                const Icon = item.icon;
+                return (
+                  <li key={item.path}>
+                    <button
+                      type="button"
+                      onClick={() => navigate(item.path)}
+                      className={`cv-focus-ring${isActive ? " is-active" : ""}`}
+                      aria-current={isActive ? "page" : undefined}
+                    >
+                      <Icon size={17} aria-hidden="true" />
+                      {item.label}
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </li>
         ))}
-
       </ul>
-    </div>
+    </nav>
   );
 };
 

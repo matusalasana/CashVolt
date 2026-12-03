@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
-import { Calendar, Sparkles } from "lucide-react";
+import { Calendar } from "lucide-react";
 import RectangularLoadingSkeleton from "../RectangularLoadingSkeleton";
+import { formatDate } from "../../utils/format";
 
 type Props = {
   name: string;
@@ -12,7 +13,7 @@ type Props = {
 const WelcomeUserCard = ({ name, monthName, year, isLoading }: Props) => {
   const currentHour = new Date().getHours();
   const date = new Date();
-  const dayName = date.toLocaleDateString("en-US", { weekday: "long" });
+  const dayName = formatDate(date, { weekday: "long" });
 
   const getGreeting = () => {
     if (currentHour < 12) return "Good morning";
@@ -20,7 +21,7 @@ const WelcomeUserCard = ({ name, monthName, year, isLoading }: Props) => {
     return "Good evening";
   };
 
-  const fullText = `${getGreeting()}, ${name} 👋`;
+  const fullText = `${getGreeting()}, ${name}`;
 
   const [text, setText] = useState("");
   const [index, setIndex] = useState(0);
@@ -48,45 +49,21 @@ const WelcomeUserCard = ({ name, monthName, year, isLoading }: Props) => {
   
 
   return (
-    <div className="group relative overflow-hidden rounded-2xl backdrop-blur-xl bg-base-100/40 border border-base-300 shadow-xl">
-
-      {/* Background glow */}
-      <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-accent/5" />
-
-      <div className="relative p-6 md:p-8">
-
-        {/* Greeting */}
-        <div className="space-y-2">
-          <h1 className="text-2xl md:text-4xl font-semibold tracking-tight text-base-content">
+    <header className="dashboard-welcome">
+      <div>
+        <h1 className="dashboard-welcome-title">
             {text}
-            <span className="animate-pulse">|</span>
-          </h1>
-
-          <p className="text-sm md:text-base text-base-content/60">
-            Stay consistent and keep tracking your finances
-          </p>
-        </div>
-
-        {/* Divider */}
-        <div className="my-5 h-px bg-base-300" />
-
-        {/* Date */}
-        <div className="flex items-center justify-between flex-wrap gap-3">
-          <div className="flex items-center gap-2 text-base-content/70">
-            <Calendar size={16} className="text-primary" />
-            <span className="text-sm font-medium">
-              {dayName}, {monthName} {year}
-            </span>
-          </div>
-
-          <div className="flex items-center gap-2 text-amber-500 text-sm italic">
-            <Sparkles size={14} />
-            Small savings build big futures
-          </div>
-        </div>
-
+          <span className="dashboard-welcome-cursor" aria-hidden="true">|</span>
+        </h1>
+        <p className="dashboard-welcome-copy">
+          Stay consistent and keep tracking your finances.
+        </p>
       </div>
-    </div>
+      <div className="dashboard-welcome-meta">
+        <Calendar size={16} aria-hidden="true" />
+        <span>{dayName}, {monthName} {year}</span>
+      </div>
+    </header>
   );
 };
 

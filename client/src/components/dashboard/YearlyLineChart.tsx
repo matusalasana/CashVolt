@@ -1,9 +1,15 @@
 import { Line } from "react-chartjs-2";
-import { chartColors } from "../../utils/chart";
+import { getChartTheme } from "../../utils/chart";
 import RectangularLoadingSkeleton from "../RectangularLoadingSkeleton";
 
+interface YearlyRecord {
+  month: string | number;
+  total_income: number;
+  total_expense: number;
+}
+
 interface YearlyLineChartProps {
-  data: any[];
+  data: YearlyRecord[];
   months: string[];
   year: number;
   isLoading: boolean;
@@ -15,10 +21,10 @@ const YearlyLineChart = ({
   year,
   isLoading,
 }: YearlyLineChartProps) => {
-  
+  const chartTheme = getChartTheme();
   const currentMonth = new Date().getMonth() + 1;
 
-  const getYearlyChart = (data: any[] = []) => {
+  const getYearlyChart = (data: YearlyRecord[] = []) => {
     // Create full 12 months structure with zero values
     const fullYear = Array.from({ length: currentMonth }, (_, i) => ({
       month: i + 1,
@@ -70,12 +76,11 @@ const YearlyLineChart = ({
   if (!hasData) return null;
 
   return (
-    <div className="card bg-base-100 shadow-xl p-6 h-[350px]">
-      <h2 className="text-xl text-center font-bold mb-4">
-        {year} Overview
-      </h2>
-
-      <div className="h-full">
+    <section className="dashboard-panel" aria-label={`${year} overview`}>
+      <header className="dashboard-panel-header">
+        <h2 className="dashboard-panel-title">{year} overview</h2>
+      </header>
+      <div className="dashboard-chart">
         <Line
           data={{
             labels: monthsUptoNow,
@@ -83,15 +88,15 @@ const YearlyLineChart = ({
               {
                 label: "Income",
                 data: chart.income,
-                borderColor: chartColors.income,
-                backgroundColor: chartColors.income + "20",
+                borderColor: chartTheme.income,
+                backgroundColor: chartTheme.income,
                 tension: 0.4,
               },
               {
                 label: "Expense",
                 data: chart.expense,
-                borderColor: chartColors.expense,
-                backgroundColor: chartColors.expense + "20",
+                borderColor: chartTheme.expense,
+                backgroundColor: chartTheme.expense,
                 tension: 0.4,
               },
             ],
@@ -100,16 +105,33 @@ const YearlyLineChart = ({
             responsive: true,
             maintainAspectRatio: false,
             plugins: {
-              legend: { position: "bottom" },
+              legend: {
+                position: "bottom",
+                labels: { color: chartTheme.muted, usePointStyle: true },
+              },
+              tooltip: {
+                backgroundColor: chartTheme.surface,
+                titleColor: chartTheme.text,
+                bodyColor: chartTheme.text,
+                borderColor: chartTheme.border,
+                borderWidth: 1,
+              },
             },
             scales: {
-              x: { grid: { display: false } },
-              y: { beginAtZero: true },
+              x: {
+                grid: { display: false },
+                ticks: { color: chartTheme.muted },
+              },
+              y: {
+                beginAtZero: true,
+                grid: { color: chartTheme.border },
+                ticks: { color: chartTheme.muted },
+              },
             },
           }}
         />
       </div>
-    </div>
+    </section>
   );
 };
 

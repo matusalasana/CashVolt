@@ -1,6 +1,7 @@
 import { useState } from "react";
 
 import { useBudgets } from "../hooks/useBudgets";
+import { useAuth } from "../hooks/useAuth";
 import { useBudgetModals } from "../components/budgets/useBudgetModals";
 
 import BudgetHeader from "../components/budgets/BudgetHeader";
@@ -9,14 +10,13 @@ import BudgetGrid from "../components/budgets/BudgetGrid";
 import RectangularLoadingSkeleton from "../components/RectangularLoadingSkeleton";
 import BudgetModals from "../components/budgets/BudgetModals";
 import BudgetSorts from "../components/budgets/BudgetSorts";
+import { formatEtbAmount } from "../utils/format";
 
-// Helper to get month names
 const MONTHS = [
   "January", "February", "March", "April", "May", "June",
   "July", "August", "September", "October", "November", "December"
 ];
 
-// Generate last 5 years and next 5 years
 const getYears = () => {
   const currentYear = new Date().getFullYear();
   return Array.from({ length: 11 }, (_, i) => currentYear - 5 + i);
@@ -41,55 +41,101 @@ const Budget = () => {
     error,
   } = useBudgets(selectedMonth, selectedYear, sortBy, selectedOrder);
 
+  const { data: user } = useAuth();
   const modals = useBudgetModals();
+  const currency = user?.currency ?? "ETB";
+  const totalBudgeted =
+    budgets?.reduce((total, budget) => total + Number(budget.amount ?? 0), 0) ??
+    0;
+  const totalSpent =
+    budgets?.reduce((total, budget) => total + Number(budget.spent ?? 0), 0) ??
+    0;
+  const totalRemaining =
+    budgets?.reduce(
+      (total, budget) =>
+        total +
+        Number(
+          budget.remaining ??
+            Number(budget.amount ?? 0) - Number(budget.spent ?? 0),
+        ),
+      0,
+    ) ?? 0;
 
   // --- Error UI ---
   if (error) {
     return (
-      <div className="flex justify-center items-center min-h-[60vh]">
-        <div className="alert alert-error shadow-lg">
-          <span>
-            {error?.message || "Failed to load budgets. Please try again."}
-          </span>
+      <div className="budgets-error-page">
+        <div className="budgets-error" role="alert">
+          {error?.message || "Failed to load budgets. Please try again."}
         </div>
       </div>
     );
   }
 
   return (
-    <div className="p-4 max-w-6xl mx-auto min-h-screen bg-base-100 space-y-6">
-      
-      {/* Header */}
-      <BudgetHeader onAdd={() => modals.setIsAddOpen(true)} />
+    <div className="budgets-page">
+      <div className="budgets-toolbar">
+        <BudgetHeader onAdd={() => modals.setIsAddOpen(true)} />
+        <BudgetFilters
+          month={selectedMonth}
+          year={selectedYear}
+          setMonth={setSelectedMonth}
+          setYear={setSelectedYear}
+          months={MONTHS}
+          years={getYears()}
+        />
+      </div>
 
-      {/* Filters */}
-      <BudgetFilters
-        month={selectedMonth}
-        year={selectedYear}
-        setMonth={setSelectedMonth}
-        setYear={setSelectedYear}
-        months={MONTHS}
-        years={getYears()}
-      />
-      
+      {!isLoading && Boolean(budgets?.length) && (
+        <section className="budgets-summary" aria-label="Budget summary">
+          <article className="budgets-summary-card">
+            <span>Total budgeted</span>
+            <p>
+              <span>{currency}</span>
+              <strong>{formatEtbAmount(totalBudgeted)}</strong>
+            </p>
+          </article>
+          <article className="budgets-summary-card">
+            <span>Total spent</span>
+            <p>
+              <span>{currency}</span>
+              <strong>{formatEtbAmount(totalSpent)}</strong>
+            </p>
+          </article>
+          <article className="budgets-summary-card budgets-summary-card--remaining">
+            <span>
+              {totalRemaining < 0
+                ? "Over budget this month"
+                : "Left to spend this month"}
+            </span>
+            <p className={totalRemaining < 0 ? "is-over" : ""}>
+              <span>{currency}</span>
+              <strong>{formatEtbAmount(Math.abs(totalRemaining))}</strong>
+              <span>{totalRemaining < 0 ? "over" : "left"}</span>
+            </p>
+          </article>
+        </section>
+      )}
+
       <BudgetSorts
         order={selectedOrder}
         isLoading={isLoading}
         onClickDescending={() => {
-          setSelectedOrder(selectedOrder==="asc" ? "desc" : "asc")}
-        }
+          setSelectedOrder(selectedOrder === "asc" ? "desc" : "asc");
+        }}
         onSortChange={(val) => setSortBy(val)}
       />
 
-      {/* Loading */}
       {isLoading ? (
-        <RectangularLoadingSkeleton 
-          amount={8}
-          height={"h-60"}
+        <RectangularLoadingSkeleton
+          amount={6}
+          height="h-52"
+          style="budgets-loading-grid"
         />
       ) : (
         <BudgetGrid
           data={budgets}
+          onCreate={() => modals.setIsAddOpen(true)}
           onEdit={(budget) => {
             modals.setEditingBudget(budget);
             modals.setIsEditOpen(true);
@@ -101,7 +147,6 @@ const Budget = () => {
         />
       )}
 
-      {/* Modals */}
       <BudgetModals modals={modals} />
     </div>
   );

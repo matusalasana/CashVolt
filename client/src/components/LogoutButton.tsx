@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import { useLogout } from "../hooks/useAuth";
-import { LogOut } from "lucide-react";
+import { Loader2, LogOut } from "lucide-react";
 
 const LogoutButton = () => {
   const navigate = useNavigate();
@@ -8,25 +8,26 @@ const LogoutButton = () => {
 
   const handleLogout = () => {
     logoutUser(undefined, {
-      onSuccess: () => navigate("/login"),
+      onSuccess: () => navigate("/"),
     });
   };
 
   return (
     <button
+      type="button"
       onClick={handleLogout}
       disabled={isPending}
-      className="btn btn-error btn-outline w-full flex items-center justify-center gap-2 rounded-xl transition-all active:scale-[0.98] disabled:opacity-60"
+      className="cv-button cv-button--secondary cv-focus-ring logout-button"
     >
       {isPending ? (
         <>
-          <span className="loading loading-spinner loading-sm"></span>
-          Logging out...
+          <Loader2 className="cv-spin" aria-hidden="true" size={18} />
+          Logging out
         </>
       ) : (
         <>
-          <LogOut size={18} />
-          Logout
+          <LogOut size={18} aria-hidden="true" />
+          Log out
         </>
       )}
     </button>

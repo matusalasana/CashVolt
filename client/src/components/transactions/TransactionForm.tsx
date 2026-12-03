@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { formatInputDate } from "../../utils/format";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Loader2 } from "lucide-react";
@@ -68,7 +69,7 @@ useEffect(() => {
     reset(transaction);
   } else {
     const today = new Date();
-    const localDate = today.toLocaleDateString("en-CA"); // Returns YYYY-MM-DD
+    const localDate = formatInputDate(today);
     reset({
       transaction_date: localDate
     });
@@ -92,26 +93,28 @@ useEffect(() => {
   };
 
   return (
-    <div className="relative card w-full max-w-lg bg-base-100 shadow-xl border border-base-200">
+    <div className="transaction-form-card">
       
       {/* Close */}
       <TransactionFormCloseButton
         onSuccess={onSuccess}
       />
 
-      <div className="card-body">
+      <div className="transaction-form-body">
 
         {/* Title */}
         <TransactionFormTitle mode={mode}/>
 
-        <form onSubmit={handleSubmit(submitHandler)} className="space-y-4">
+        <form onSubmit={handleSubmit(submitHandler)} className="transaction-form-fields">
 
           {/* AMOUNT */}
           <div>
             <input
               type="number"
               placeholder="Amount"
-              className={`input input-bordered w-full ${errors.amount ? "input-error" : ""}`}
+              aria-label="Amount"
+              aria-invalid={Boolean(errors.amount)}
+              className="transaction-form-field"
               {...register("amount", { valueAsNumber: true })}
             />
           </div>
@@ -119,7 +122,8 @@ useEffect(() => {
           {/* TYPE */}
           <select
             disabled={isTransactionLoading}
-            className="select select-bordered w-full"
+            className="transaction-form-field"
+            aria-label="Transaction type"
             {...register("type")}
           >
             <option value="expense">Expense</option>
@@ -130,11 +134,13 @@ useEffect(() => {
           {/* ACCOUNT */}
           <select
             disabled={accountsLoading}
-            className={`select select-bordered w-full ${errors.account_id ? "input-error" : ""}`}
+            className="transaction-form-field"
+            aria-label="Account"
+            aria-invalid={Boolean(errors.account_id)}
             {...register("account_id", { valueAsNumber: true })}
           >
             <option value="">
-              {isLoading ? "Loading..." : "Select Account"}
+              {isLoading ? "Loading..." : "Select account"}
             </option>
             {accounts?.map((acc) => (
               <option key={acc.id} value={acc.id}>
@@ -147,11 +153,13 @@ useEffect(() => {
           {selectedType !== "savings" && (
             <select
               disabled={categoriesLoading}
-              className={`select select-bordered w-full ${"category_id" in errors && errors.category_id && "input-error"}`}
+              className="transaction-form-field"
+              aria-label="Category"
+              aria-invalid={Boolean("category_id" in errors && errors.category_id)}
               {...register("category_id", { valueAsNumber: true })}
             >
               <option value="">
-                {categoriesLoading ? "Loading..." : "Select Category"}
+                {categoriesLoading ? "Loading..." : "Select category"}
               </option>
               {categories?.map((cat) => (
                 <option key={cat.id} value={cat.id}>
@@ -165,11 +173,12 @@ useEffect(() => {
           {selectedType === "savings" && (
             <select
               disabled={savingsLoading}
-              className="select select-bordered w-full"
+              className="transaction-form-field"
+              aria-label="Savings goal"
               {...register("savings_id", { valueAsNumber: true })}
             >
               <option value="">
-                {savingsLoading ? "Loading..." : "Select Savings Goal"}
+                {savingsLoading ? "Loading..." : "Select savings goal"}
               </option>
               {savings?.map((s) => (
                 <option key={s.id} value={s.id}>
@@ -182,14 +191,18 @@ useEffect(() => {
           {/* DATE */}
           <input
             type="date"
-            className={`input input-bordered w-full ${errors.transaction_date ? "input-error" : ""}`}
+            className="transaction-form-field"
+            aria-label="Transaction date"
+            aria-invalid={Boolean(errors.transaction_date)}
             {...register("transaction_date")}
           />
 
           {/* DESCRIPTION */}
           <textarea
-            className={`input input-bordered w-full ${errors.description ? "input-error" : ""}`}
+            className="transaction-form-field transaction-form-field--textarea"
             placeholder="Description"
+            aria-label="Description"
+            aria-invalid={Boolean(errors.description)}
             {...register("description")}
           />
 
@@ -197,14 +210,14 @@ useEffect(() => {
           <button
             type="submit"
             disabled={isPending}
-            className="btn btn-primary w-full"
+            className="cv-button cv-button--primary transaction-form-submit cv-focus-ring"
           >
             {isPending ? (
               <Loader2 className="animate-spin" size={18} />
             ) : mode === "edit" ? (
-              "Update Transaction"
+              "Update transaction"
             ) : (
-              "Create Transaction"
+              "Create transaction"
             )}
           </button>
 

@@ -8,9 +8,12 @@ const MenuButton = ({ onClickMenu }: Props) => {
   return (
     <button
       onClick={onClickMenu}
-      className="lg:hidden btn btn-circle btn-primary fixed top-4 left-4 z-50"
+      className="mobile-menu-button cv-focus-ring"
+      type="button"
+      aria-label="Open more navigation"
     >
-      <Menu size={18} />
+      <Menu size={18} aria-hidden="true" />
+      <span>More</span>
     </button>
   );
 };

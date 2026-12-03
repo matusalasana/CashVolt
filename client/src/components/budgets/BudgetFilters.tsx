@@ -16,13 +16,12 @@ const BudgetFilters = ({
   years,
 }: Props) => {
   return (
-    <div className="flex gap-4 flex-wrap items-end">
-
-      {/* Month */}
-      <div className="flex flex-col">
-        <label className="text-sm mb-1">Month</label>
+    <div className="budget-filters">
+      <div className="budget-filter-field">
+        <label htmlFor="budget-month">Month</label>
         <select
-          className="select select-bordered"
+          id="budget-month"
+          className="budget-filter-select cv-focus-ring"
           value={month}
           onChange={(e) => setMonth(Number(e.target.value))}
         >
@@ -34,11 +33,11 @@ const BudgetFilters = ({
         </select>
       </div>
 
-      {/* Year */}
-      <div className="flex flex-col">
-        <label className="text-sm mb-1">Year</label>
+      <div className="budget-filter-field">
+        <label htmlFor="budget-year">Year</label>
         <select
-          className="select select-bordered"
+          id="budget-year"
+          className="budget-filter-select cv-focus-ring"
           value={year}
           onChange={(e) => setYear(Number(e.target.value))}
         >
@@ -50,15 +49,16 @@ const BudgetFilters = ({
         </select>
       </div>
       
-      <div className="flex flex-col">
+      <div className="budget-filter-action">
         <button
+          type="button"
           onClick={() => {
             setMonth(new Date().getMonth() + 1);
             setYear(new Date().getFullYear());
           }}
-          className="btn btn-outline btn-sm"
+          className="cv-button cv-button--secondary cv-focus-ring"
         >
-          Reset to Current
+          This month
         </button>
       </div>
       

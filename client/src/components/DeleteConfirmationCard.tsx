@@ -12,54 +12,47 @@ const DeleteConfirmationCard = ({
   onDelete,
   onCancel,
   item_name,
-}: Props) => {
-  return (
-    <div className="modal modal-open">
-      <div className="modal-box">
-
-        {/* Title */}
-        <h3 className="font-bold text-lg">
-          Confirm Deletion
-        </h3>
-
-        {/* Message */}
-        <p className="py-3 text-sm text-base-content/80">
-          Are you sure you want to remove{" "}
-          <span className="font-medium text-error">
-            {item_name || "this item"}
-          </span>
-          ? This action cannot be undone.
-        </p>
-
-        {/* Actions */}
-        <div className="modal-action">
-          <button
-            onClick={onCancel}
-            disabled={isDeleting}
-            className="btn btn-ghost"
-          >
-            Cancel
-          </button>
-
-          <button
-            onClick={() => {
-              if (!isDeleting) onDelete?.();
-            }}
-            disabled={isDeleting}
-            className="btn btn-error min-w-[90px] flex items-center justify-center gap-2"
-          >
-            {isDeleting ? (
-              <Loader2 className="animate-spin w-4 h-4" />
-            ) : (
-              "Delete"
-            )}
-          </button>
-        </div>
+}: Props) => (
+  <div className="cv-confirmation-overlay">
+    <section
+      className="cv-confirmation-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="confirmation-title"
+    >
+      <h2 id="confirmation-title">Confirm deletion</h2>
+      <p>
+        Are you sure you want to remove{" "}
+        <strong>{item_name || "this item"}</strong>? This action cannot be undone.
+      </p>
+      <div className="cv-confirmation-actions">
+        <button
+          className="cv-button cv-button--secondary cv-focus-ring"
+          type="button"
+          onClick={onCancel}
+          disabled={isDeleting}
+        >
+          Cancel
+        </button>
+        <button
+          className="cv-button cv-button--danger cv-focus-ring"
+          type="button"
+          onClick={() => {
+            if (!isDeleting) onDelete?.();
+          }}
+          disabled={isDeleting}
+        >
+          {isDeleting ? <Loader2 className="cv-spin" size={17} /> : "Delete"}
+        </button>
       </div>
-
-      <div className="modal-backdrop" onClick={onCancel} />
-    </div>
-  );
-};
+    </section>
+    <button
+      className="cv-confirmation-backdrop"
+      type="button"
+      onClick={onCancel}
+      aria-label="Close deletion confirmation"
+    />
+  </div>
+);
 
 export default DeleteConfirmationCard;

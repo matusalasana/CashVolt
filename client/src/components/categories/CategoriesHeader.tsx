@@ -1,12 +1,26 @@
+import { Plus, Tags } from "lucide-react";
+
 const CategoriesHeader = ({ onAdd }) => {
   return (
-    <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
-      <h1 className="text-2xl font-bold">Categories</h1>
-
-      <button className="btn btn-primary" onClick={onAdd}>
-        + Add Category
+    <header className="categories-header">
+      <div className="categories-heading">
+        <span className="categories-heading-icon" aria-hidden="true">
+          <Tags size={20} />
+        </span>
+        <div>
+          <h1>Categories</h1>
+          <p>Organize income and spending with clear labels.</p>
+        </div>
+      </div>
+      <button
+        type="button"
+        className="cv-button cv-button--primary cv-focus-ring"
+        onClick={onAdd}
+      >
+        <Plus size={18} aria-hidden="true" />
+        Add category
       </button>
-    </div>
+    </header>
   );
 };
 

@@ -1,63 +1,70 @@
 import {
-  Chart as ChartJS,
-  CategoryScale,
-  LinearScale,
+  ArcElement,
   BarElement,
-  PointElement,
+  CategoryScale,
+  Chart as ChartJS,
+  Legend,
+  LinearScale,
   LineElement,
+  PointElement,
   Title,
   Tooltip,
-  Legend,
-  ArcElement,
 } from "chart.js";
+
+const getThemeToken = (token: string) => {
+  if (typeof document === "undefined") return "currentColor";
+  return getComputedStyle(document.documentElement).getPropertyValue(token).trim();
+};
+
+if (typeof document !== "undefined") {
+  document.addEventListener("cashvolt:themechange", () => {
+    refreshChartTheme();
+  });
+}
+
+export const getChartTheme = () => ({
+  text: getThemeToken("--cv-text"),
+  muted: getThemeToken("--cv-muted"),
+  surface: getThemeToken("--cv-surface"),
+  border: getThemeToken("--cv-border"),
+  income: getThemeToken("--cv-income"),
+  expense: getThemeToken("--cv-expense"),
+  categories: [
+    getThemeToken("--cv-chart-food"),
+    getThemeToken("--cv-chart-home"),
+    getThemeToken("--cv-chart-transport"),
+  ],
+});
+
+export const refreshChartTheme = () => {
+  const theme = getChartTheme();
+  ChartJS.defaults.color = theme.muted;
+  ChartJS.defaults.font.family = '"Public Sans", "Noto Sans Ethiopic", Nyala, sans-serif';
+  ChartJS.defaults.plugins.legend.labels.usePointStyle = true;
+  ChartJS.defaults.plugins.legend.position = "bottom";
+  ChartJS.defaults.plugins.tooltip.backgroundColor = theme.surface;
+  ChartJS.defaults.plugins.tooltip.titleColor = theme.text;
+  ChartJS.defaults.plugins.tooltip.bodyColor = theme.text;
+  ChartJS.defaults.plugins.tooltip.borderColor = theme.border;
+  ChartJS.defaults.plugins.tooltip.borderWidth = 1;
+};
 
 export const initChartConfig = () => {
   ChartJS.register(
     CategoryScale,
     LinearScale,
     BarElement,
-    PointElement, 
+    PointElement,
     LineElement,
     ArcElement,
     Title,
     Tooltip,
-    Legend
+    Legend,
   );
-
-  // Global defaults
   ChartJS.defaults.responsive = true;
   ChartJS.defaults.maintainAspectRatio = false;
-  ChartJS.defaults.plugins.legend.labels.usePointStyle = true;
-
-  // Fonts & colors
-  ChartJS.defaults.color = "#9CA3AF";
-  ChartJS.defaults.font.family = "Inter, sans-serif";
-
-  // Legend
-  ChartJS.defaults.plugins.legend.labels.usePointStyle = true;
-  ChartJS.defaults.plugins.legend.position = "bottom";
-
-  // Tooltip
-  ChartJS.defaults.plugins.tooltip.backgroundColor = "#111827";
-  ChartJS.defaults.plugins.tooltip.titleColor = "#fff";
-  ChartJS.defaults.plugins.tooltip.bodyColor = "#d1d5db";
-  
+  refreshChartTheme();
 };
-
-export const chartColors = {
-  income: "#22c55e",     // green
-  expense: "#ef4444",    // red
-  balance: "#3b82f6",    // blue
-  budget: "#f59e0b",     // yellow
-};
-
-export const chartBgColors = [
-  "#3b82f6",
-  "#22c55e",
-  "#ef4444",
-  "#f59e0b",
-  "#8b5cf6",
-];
 
 export const barOptions = {
   responsive: true,
@@ -66,8 +73,7 @@ export const barOptions = {
       position: "bottom" as const,
     },
     title: {
-      display: true,
-      text: "Income vs Expenses",
+      display: false,
     },
   },
   scales: {

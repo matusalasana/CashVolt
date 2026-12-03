@@ -42,16 +42,16 @@ const ProfilePictureUploader = () => {
       // 2. save URL in backend
       updateImage({ profile_picture: imageUrl });
 
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error(err);
-      alert(err.message || "Upload failed");
+      alert(err instanceof Error ? err.message : "Upload failed");
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div>
+    <div className="profile-picture-uploader">
       <input
         type="file"
         accept="image/*"
@@ -63,9 +63,11 @@ const ProfilePictureUploader = () => {
       <button
         onClick={() => inputRef.current?.click()}
         disabled={loading}
-        className="btn btn-circle btn-primary btn-sm absolute bottom-0 right-[calc(50%-3.5rem)] shadow-lg"
+        className="profile-picture-button cv-focus-ring"
+        type="button"
+        aria-label="Change profile picture"
       >
-        <Camera size={16} />
+        <Camera size={16} aria-hidden="true" />
       </button>
     </div>
   );

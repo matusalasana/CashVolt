@@ -1,4 +1,5 @@
 import { Pencil, Trash2, Target, Clock } from "lucide-react";
+import { formatDate, formatEtbAmount } from "../../utils/format";
 
 interface Props {
   id: number;
@@ -49,7 +50,7 @@ const SavingsCard = ({
 
           <div className="flex items-center gap-1.5 text-xs font-medium text-base-content/60">
             <Target size={14} className="text-primary" />
-            <span>Goal: {target.toLocaleString()} ETB</span>
+            <span>Goal: ETB {formatEtbAmount(target)}</span>
           </div>
         </div>
 
@@ -75,7 +76,7 @@ const SavingsCard = ({
         <div className="mb-2 flex justify-between items-end">
           <div className="flex items-baseline gap-1">
             <span className="text-2xl font-black text-base-content">
-              {saved.toLocaleString()}
+              {formatEtbAmount(saved)}
             </span>
             <span className="text-xs font-bold uppercase text-base-content/50">
               ETB
@@ -105,7 +106,7 @@ const SavingsCard = ({
             Remaining
           </span>
           <div className="text-sm font-bold text-base-content">
-            {remaining.toLocaleString()} ETB
+            ETB {formatEtbAmount(remaining)}
           </div>
         </div>
 
@@ -119,7 +120,7 @@ const SavingsCard = ({
 
           {due_date && (
             <div className="text-[10px] text-base-content/40">
-              Due {new Date(due_date).toLocaleDateString()}
+              Due {formatDate(due_date)}
             </div>
           )}
         </div>

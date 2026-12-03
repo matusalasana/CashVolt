@@ -1,12 +1,10 @@
 
 const CategoryLoader = () => {
   return (
-    <div className="flex p-6 w-full flex-col gap-8">
-      <div className="flex flex-wrap gap-5 w-full">
+    <div className="categories-grid categories-loading" role="status" aria-label="Loading categories">
         {[...Array(6)].map((_, i) => (
-          <div key={i} className="skeleton h-20 w-full"></div>
+          <div key={i} className="category-skeleton" />
         ))}
-      </div>
     </div>
   )
 }
