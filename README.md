@@ -123,6 +123,13 @@ Run `npm run dev` from `server/` to start the API with Nodemon.
 
 The client is configured for Vercel deployment. The Express API can be deployed to a Node.js host that supports long-running services. Configure the database connection, JWT secret, and allowed frontend origins in the server environment before deploying.
 
+### Backend health check
+
+The backend serves a responsive health page at `/health` and `/api/health`.
+Each request checks database connectivity and reports the API process uptime.
+The endpoint returns `200` when the database is available and `503` when the
+service is degraded, making it suitable for deployment monitoring.
+
 ## Contributing
 
 Issues and pull requests are welcome. For substantial changes, please open an issue first to discuss the approach. Before submitting a client change, run:
