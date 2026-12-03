@@ -17,9 +17,10 @@ const getTimeoutMs = () => {
 };
 
 export class ChatCompletionsProvider {
-  constructor({ baseUrl, defaultModel }) {
+  constructor({ baseUrl, defaultModel, requestOptions = {} }) {
     this.baseUrl = baseUrl;
     this.defaultModel = defaultModel;
+    this.requestOptions = requestOptions;
   }
 
   async generateResponse(systemPrompt, userPrompt) {
@@ -43,8 +44,7 @@ export class ChatCompletionsProvider {
         signal: AbortSignal.timeout(timeoutMs),
         body: JSON.stringify({
           model: process.env.AI_MODEL || this.defaultModel,
-          temperature: 0,
-          max_completion_tokens: 350,
+          ...this.requestOptions,
           response_format: { type: "json_object" },
           messages: [
             { role: "system", content: systemPrompt },
@@ -77,7 +77,9 @@ export class ChatCompletionsProvider {
     }
 
     if (!response.ok) {
-      throw new AIProviderError("AI provider returned an unsuccessful response.");
+      throw new AIProviderError(
+        `AI provider returned an unsuccessful response (HTTP ${response.status}).`,
+      );
     }
 
     let payload;

@@ -75,7 +75,8 @@ test("provider failures are surfaced without forwarding provider response detail
           () => new OpenAIProvider().generateResponse("system", "question"),
           (error) =>
             error instanceof AIProviderError &&
-            !error.message.includes("sensitive"),
+            !error.message.includes("sensitive") &&
+            error.message.includes("HTTP 500"),
         );
       },
     );
@@ -161,6 +162,8 @@ test("Gemini provider uses Google's endpoint, default model, and JSON output", a
         );
         assert.equal(request.options.headers.Authorization, "Bearer test-key-not-used");
         assert.equal(body.model, "gemini-2.5-flash");
+        assert.equal("temperature" in body, false);
+        assert.equal("max_completion_tokens" in body, false);
         assert.deepEqual(body.response_format, { type: "json_object" });
         assert.equal(content, '{"intent":"unsupported"}');
       },

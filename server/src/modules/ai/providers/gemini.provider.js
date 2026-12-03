@@ -5,6 +5,7 @@ export class GeminiProvider extends ChatCompletionsProvider {
     super({
       baseUrl: "https://generativelanguage.googleapis.com/v1beta/openai",
       defaultModel: "gemini-2.5-flash",
+      requestOptions: {},
     });
   }
 }

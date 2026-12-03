@@ -239,10 +239,11 @@ configuration error. The default provider is Gemini.
 Both adapters use the shared Chat Completions request, with provider-specific
 fixed endpoints. Gemini uses Google's
 `https://generativelanguage.googleapis.com/v1beta/openai` endpoint; no
-endpoint environment variable is needed. Requests retain JSON-object output,
-temperature zero, and a bounded completion length. The shared adapter uses
-`AI_REQUEST_TIMEOUT_MS` as a request deadline. Provider output is parsed and
-validated before use.
+endpoint environment variable is needed. Both request JSON-object output.
+OpenAI requests use temperature zero and a bounded completion length; Gemini
+omits those options so routed Gemini 3.x models can use their supported
+defaults. The shared adapter uses `AI_REQUEST_TIMEOUT_MS` as a request
+deadline. Provider output is parsed and validated before use.
 
 The model has no database access or tools. It performs only these constrained
 tasks:
