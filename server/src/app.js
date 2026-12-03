@@ -34,7 +34,7 @@ const formatUptime = (uptimeSeconds) => {
   return `${seconds}s`;
 };
 
-app.get("/health", async (_req, res) => {
+app.get(["/health", "/api/health"], async (_req, res) => {
   const databaseCheckStartedAt = performance.now();
   const databaseConnected = await testDBConnection({ log: false });
   const databaseCheckDuration = Math.round(
