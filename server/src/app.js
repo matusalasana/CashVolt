@@ -23,13 +23,18 @@ const healthTemplate = readFileSync(
 );
 
 app.get("/health", async (_req, res) => {
+  const databaseCheckStartedAt = performance.now();
   const databaseConnected = await testDBConnection({ log: false });
+  const databaseCheckDuration = Math.round(
+    performance.now() - databaseCheckStartedAt,
+  );
   const status = databaseConnected ? "Operational" : "Degraded";
   const statusClass = databaseConnected ? "good" : "warning";
   const html = healthTemplate
     .replaceAll("{{STATUS}}", status)
     .replaceAll("{{STATUS_CLASS}}", statusClass)
     .replaceAll("{{DATABASE_STATUS}}", databaseConnected ? "Connected" : "Unavailable")
+    .replaceAll("{{DATABASE_CHECK_MS}}", databaseCheckDuration.toString())
     .replaceAll("{{UPTIME_SECONDS}}", Math.floor(process.uptime()).toString())
     .replaceAll("{{CHECKED_AT}}", new Date().toISOString());
 
