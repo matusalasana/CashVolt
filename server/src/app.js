@@ -22,6 +22,18 @@ const healthTemplate = readFileSync(
   "utf8",
 );
 
+const formatUptime = (uptimeSeconds) => {
+  const days = Math.floor(uptimeSeconds / 86_400);
+  const hours = Math.floor((uptimeSeconds % 86_400) / 3_600);
+  const minutes = Math.floor((uptimeSeconds % 3_600) / 60);
+  const seconds = uptimeSeconds % 60;
+
+  if (days) return `${days}d ${hours}h`;
+  if (hours) return `${hours}h ${minutes}m`;
+  if (minutes) return `${minutes}m ${seconds}s`;
+  return `${seconds}s`;
+};
+
 app.get("/health", async (_req, res) => {
   const databaseCheckStartedAt = performance.now();
   const databaseConnected = await testDBConnection({ log: false });
@@ -35,7 +47,7 @@ app.get("/health", async (_req, res) => {
     .replaceAll("{{STATUS_CLASS}}", statusClass)
     .replaceAll("{{DATABASE_STATUS}}", databaseConnected ? "Connected" : "Unavailable")
     .replaceAll("{{DATABASE_CHECK_MS}}", databaseCheckDuration.toString())
-    .replaceAll("{{UPTIME_SECONDS}}", Math.floor(process.uptime()).toString())
+    .replaceAll("{{UPTIME}}", formatUptime(Math.floor(process.uptime())))
     .replaceAll("{{CHECKED_AT}}", new Date().toISOString());
 
   res
