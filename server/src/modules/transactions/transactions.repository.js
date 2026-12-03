@@ -31,13 +31,10 @@ export const getTransactionsRepo = async (
     LEFT JOIN categories c ON t.category_id = c.id
     LEFT JOIN savings s ON s.id = t.savings_id
     
-    WHERE t.user_id = ${user_id} 
-      
-      AND (
-        ${searchText ? sql`
-          t.description_tsv @@ plainto_tsquery('english', ${searchText})
-        ` : sql``}
-      )
+    WHERE t.user_id = ${user_id}
+      ${searchText ? sql`
+        AND t.description_tsv @@ plainto_tsquery('english', ${searchText})
+      ` : sql``}
       ${type ? sql`AND t.type = ${type}` : sql``}
       
     ORDER BY ${sql.unsafe(safeSort)} ${sql.unsafe(safeOrder)}
