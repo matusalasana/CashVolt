@@ -3,7 +3,6 @@ import { useSavingsModals } from "../components/savings/useSavingsModals";
 
 import SavingsHeader from "../components/savings/SavingsHeader";
 import SavingsGrid from "../components/savings/SavingsGrid";
-import SavingsEmptyState from "../components/savings/SavingsEmptyState";
 import SavingsModals from "../components/savings/SavingsModals";
 import SavingsPredictions from "../components/ai/SavingsPredictions";
 
@@ -14,9 +13,7 @@ const Savings = () => {
   const modals = useSavingsModals();
 
   return (
-    <div className="p-4 max-w-6xl mx-auto min-h-screen">
-
-      {/* HEADER */}
+    <main className="savings-page">
       <SavingsHeader
         savingsLength={savings?.length || 0}
         onAdd={() => modals.setIsAddOpen(true)}
@@ -24,7 +21,6 @@ const Savings = () => {
 
       <SavingsPredictions />
 
-      {/* GRID */}
       <SavingsGrid
         savings={savings}
         isLoading={isLoading}
@@ -38,18 +34,12 @@ const Savings = () => {
         }}
       />
 
-      {/* EMPTY STATE */}
-      {!isLoading && savings?.length === 0 && (
-        <SavingsEmptyState />
-      )}
-
-      {/* MODALS */}
       <SavingsModals
         {...modals}
         deleteSavings={deleteSavings}
         isPending={isPending}
       />
-    </div>
+    </main>
   );
 };
 

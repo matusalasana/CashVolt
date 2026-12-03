@@ -73,92 +73,83 @@ const SavingsForm = ({ savings, mode="add", onSuccess }: Props) => {
   };
 
   return (
-    <div className="relative">
-      <X
-        size={20}
-        onClick={handleClose}
-        className="btn btn-sm btn-circle btn-ghost absolute right-4 top-4 z-50"
-        aria-label="Close form"
-      />
-
+    <div className="savings-form-shell">
       <form
         onSubmit={handleSubmit(onFormSubmit)}
-        className="w-full max-w-md mx-auto bg-base-100 shadow-xl rounded-xl p-6 border border-base-200 flex flex-col items-center gap-3"
+        className="savings-form-card"
       >
-        {/* Title */}
-        <h2 className="text-lg font-semibold text-base-content">
-          {mode === "edit" ? "Edit Savings Goal" : "Create Savings Goal"}
+        <button
+          type="button"
+          onClick={handleClose}
+          className="savings-form-close cv-focus-ring"
+          aria-label="Close form"
+        >
+          <X size={19} aria-hidden="true" />
+        </button>
+
+        <h2 className="savings-form-title">
+          {mode === "edit" ? "Edit savings goal" : "Create savings goal"}
         </h2>
 
-        {/* Title Input */}
-        <div className="space-y-1 w-full">
+        <div className="savings-form-field">
+          <label htmlFor="savings-title">Goal name</label>
           <input
+            id="savings-title"
             type="text"
             placeholder="Savings title"
-            className="w-full border border-gray-300 px-3 py-2 rounded-lg 
-                       focus:outline-none focus:ring-2 focus:ring-blue-500 
-                       focus:border-blue-500 transition"
+            className="transaction-form-field cv-focus-ring"
             {...register("title")}
             aria-invalid={errors.title ? "true" : "false"}
           />
 
           {errors.title && (
-            <p className="text-red-500 text-sm">
-              {errors.title.message}
-            </p>
+            <p className="savings-form-error">{errors.title.message}</p>
           )}
         </div>
 
-        {/* Target Amount */}
-        <div className="space-y-1 w-full">
+        <div className="savings-form-field">
+          <label htmlFor="savings-target">Target amount (ETB)</label>
           <input
+            id="savings-target"
             type="number"
             placeholder="Target amount"
-            className="w-full border border-gray-300 px-3 py-2 rounded-lg 
-                       focus:outline-none focus:ring-2 focus:ring-blue-500 
-                       focus:border-blue-500 transition"
+            className="transaction-form-field cv-focus-ring"
             {...register("target_amount", { valueAsNumber: true })}
             aria-invalid={errors.target_amount ? "true" : "false"}
           />
 
           {errors.target_amount && (
-            <p className="text-red-500 text-sm">
-              {errors.target_amount.message}
-            </p>
+            <p className="savings-form-error">{errors.target_amount.message}</p>
           )}
         </div>
 
-        {/* Due Date */}
-        <div className="space-y-1 w-full">
+        <div className="savings-form-field">
+          <label htmlFor="savings-due-date">Due date</label>
           <input
+            id="savings-due-date"
             type="date"
-            className="w-full border border-gray-300 px-3 py-2 rounded-lg 
-                       focus:outline-none focus:ring-2 focus:ring-blue-500 
-                       focus:border-blue-500 transition"
+            className="transaction-form-field cv-focus-ring"
             {...register("due_date")}
             aria-invalid={errors.due_date ? "true" : "false"}
           />
 
           {errors.due_date && (
-            <p className="text-red-500 text-sm">
-              {errors.due_date.message}
-            </p>
+            <p className="savings-form-error">{errors.due_date.message}</p>
           )}
         </div>
 
-        {/* Submit Button */}
         <button
           type="submit"
           disabled={isPending}
-          className="btn btn-primary btn-block md:btn-wide"
+          className="cv-button cv-button--primary cv-focus-ring savings-form-submit"
           aria-busy={isPending}
         >
           {isPending ? (
             <Loader2 className="animate-spin" />
           ) : mode === "edit" ? (
-            "Update Savings"
+            "Update goal"
           ) : (
-            "Create Savings"
+            "Create goal"
           )}
         </button>
       </form>

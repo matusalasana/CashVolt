@@ -62,7 +62,7 @@ const SavingsModals = ({
           </div>
 
           <div
-            className="modal-backdrop bg-base-900/40 backdrop-blur-sm"
+            className="modal-backdrop savings-modal-backdrop"
             onClick={() => setIsAddOpen(false)}
           />
         </div>
@@ -83,7 +83,7 @@ const SavingsModals = ({
           </div>
 
           <div
-            className="modal-backdrop bg-base-900/40 backdrop-blur-sm"
+            className="modal-backdrop savings-modal-backdrop"
             onClick={() => setIsEditOpen(false)}
           />
         </div>
