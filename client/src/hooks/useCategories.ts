@@ -35,6 +35,10 @@ export const useCreateCategory = () => {
       queryClient.invalidateQueries({
         queryKey: ["categories"]
       })
+      queryClient.invalidateQueries({ queryKey: ["ai", "insights"] })
+      queryClient.invalidateQueries({
+        queryKey: ["ai", "budget-recommendations"],
+      })
     },
     onError: (error) => {
       toast.error(getErrorMessage(error))
@@ -50,6 +54,10 @@ export const useUpdateCategory = () => {
       toast.success("Category updated successfully")
       queryClient.invalidateQueries({
         queryKey: ["categories"]
+      })
+      queryClient.invalidateQueries({ queryKey: ["ai", "insights"] })
+      queryClient.invalidateQueries({
+        queryKey: ["ai", "budget-recommendations"],
       })
     },
     onError: (error) => {
@@ -67,6 +75,10 @@ export const useDeleteCategory = () => {
       toast.success("Category deleted successfully")
       queryClient.invalidateQueries({
         queryKey: ["categories"]
+      })
+      queryClient.invalidateQueries({ queryKey: ["ai", "insights"] })
+      queryClient.invalidateQueries({
+        queryKey: ["ai", "budget-recommendations"],
       })
     },
     onError: (error) => {

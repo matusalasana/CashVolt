@@ -5,6 +5,7 @@ import SavingsHeader from "../components/savings/SavingsHeader";
 import SavingsGrid from "../components/savings/SavingsGrid";
 import SavingsEmptyState from "../components/savings/SavingsEmptyState";
 import SavingsModals from "../components/savings/SavingsModals";
+import SavingsPredictions from "../components/ai/SavingsPredictions";
 
 const Savings = () => {
   const { data: savings, isLoading } = useSavings();
@@ -20,6 +21,8 @@ const Savings = () => {
         savingsLength={savings?.length || 0}
         onAdd={() => modals.setIsAddOpen(true)}
       />
+
+      <SavingsPredictions />
 
       {/* GRID */}
       <SavingsGrid

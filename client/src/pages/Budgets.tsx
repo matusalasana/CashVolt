@@ -11,6 +11,13 @@ import RectangularLoadingSkeleton from "../components/RectangularLoadingSkeleton
 import BudgetModals from "../components/budgets/BudgetModals";
 import BudgetSorts from "../components/budgets/BudgetSorts";
 import { formatEtbAmount } from "../utils/format";
+import BudgetSuggestions from "../components/budgets/BudgetSuggestions";
+import {
+  useCreateBudget,
+  useUpdateBudget,
+} from "../hooks/useBudgets";
+import { useBudgetRecommendations } from "../hooks/useAI";
+import { getErrorMessage } from "../utils/getErrorMessage";
 
 const MONTHS = [
   "January", "February", "March", "April", "May", "June",
@@ -42,6 +49,13 @@ const Budget = () => {
   } = useBudgets(selectedMonth, selectedYear, sortBy, selectedOrder);
 
   const { data: user } = useAuth();
+  const {
+    data: budgetRecommendations,
+    isLoading: recommendationsLoading,
+    error: recommendationsError,
+  } = useBudgetRecommendations(selectedMonth, selectedYear);
+  const { mutate: createBudget, isPending: creatingBudget } = useCreateBudget();
+  const { mutate: updateBudget, isPending: updatingBudget } = useUpdateBudget();
   const modals = useBudgetModals();
   const currency = user?.currency ?? "ETB";
   const totalBudgeted =
@@ -115,6 +129,42 @@ const Budget = () => {
             </p>
           </article>
         </section>
+      )}
+
+      {recommendationsLoading && (
+        <p className="ai-state" role="status">
+          Reviewing recent category spending for budget ideas…
+        </p>
+      )}
+      {recommendationsError && (
+        <div className="ai-state ai-state--error" role="alert">
+          {getErrorMessage(recommendationsError)}
+        </div>
+      )}
+      {budgetRecommendations && budgetRecommendations.length > 0 && (
+        <BudgetSuggestions
+          key={`${selectedMonth}-${selectedYear}`}
+          suggestions={budgetRecommendations}
+          isSaving={creatingBudget || updatingBudget}
+          onAccept={(suggestion, amount) => {
+            const data = {
+              category_id: suggestion.categoryId,
+              amount,
+              month: suggestion.month,
+              year: suggestion.year,
+            };
+
+            if (suggestion.existingBudgetId) {
+              updateBudget({
+                id: suggestion.existingBudgetId,
+                data,
+              });
+              return;
+            }
+
+            createBudget(data);
+          }}
+        />
       )}
 
       <BudgetSorts

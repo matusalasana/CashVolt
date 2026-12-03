@@ -21,9 +21,14 @@ CashVolt is a personal finance app for organizing accounts, transactions, budget
 - **Accounts and categories** — keep financial accounts and spending categories organized.
 - **Budgets and savings** — set spending limits and track savings goals.
 - **Dashboard and analytics** — review balances, spending, and financial trends.
+- **AI financial intelligence** — get grounded insights, ask questions about your records, review budget suggestions, forecast savings goals, and request optional category suggestions.
 - **Personal workspace** — use account authentication and profile settings.
 - **Responsive interface** — use the app on desktop or mobile, with light and dark themes.
 - **Backend health page** — check API and database availability at `/health`.
+
+AI calculations stay on the backend, and suggestions never change financial
+records without your approval. See the [AI integration guide](./docs/AI_INTEGRATION.md)
+for data handling, setup, endpoint details, and calculation rules.
 
 ## Technology
 
@@ -63,9 +68,16 @@ JWT_SECRET=replace_with_a_long_random_secret
 FRONTEND_URL=https://cash-volt.vercel.app
 FRONTEND_LOCALHOST_URL=http://localhost:5173
 NODE_ENV=development
+AI_PROVIDER=openai
+OPENAI_API_KEY=your_openai_api_key
+OPENAI_MODEL=gpt-4o-mini
+AI_REQUEST_TIMEOUT_MS=20000
 ```
 
-`DATABASE_URL` and `JWT_SECRET` are required for database and authentication features. Keep real credentials in your local `.env` file and never commit them.
+`DATABASE_URL` and `JWT_SECRET` are required for database and authentication
+features. The AI endpoints that use a language model also require a server-side
+`OPENAI_API_KEY`. Keep real credentials in your local `.env` file and never
+commit them.
 
 Install the server dependencies and start the API:
 

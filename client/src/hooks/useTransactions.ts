@@ -51,6 +51,13 @@ export const useCreateTransaction = () => {
       queryClient.invalidateQueries({
         queryKey: ["transactions"],
       });
+      queryClient.invalidateQueries({ queryKey: ["ai", "insights"] });
+      queryClient.invalidateQueries({
+        queryKey: ["ai", "budget-recommendations"],
+      });
+      queryClient.invalidateQueries({
+        queryKey: ["ai", "savings-predictions"],
+      });
     },
 
     onError: (error) => {
@@ -72,6 +79,13 @@ export const useDeleteTransaction = () => {
       queryClient.invalidateQueries({
         queryKey: ["transactions"],
       });
+      queryClient.invalidateQueries({ queryKey: ["ai", "insights"] });
+      queryClient.invalidateQueries({
+        queryKey: ["ai", "budget-recommendations"],
+      });
+      queryClient.invalidateQueries({
+        queryKey: ["ai", "savings-predictions"],
+      });
     },
 
     onError: (error) => {
@@ -92,6 +106,13 @@ export const useUpdateTransaction = () => {
       queryClient.invalidateQueries({
       queryKey: ["transactions"],
       exact: false,
+    });
+    queryClient.invalidateQueries({ queryKey: ["ai", "insights"] });
+    queryClient.invalidateQueries({
+      queryKey: ["ai", "budget-recommendations"],
+    });
+    queryClient.invalidateQueries({
+      queryKey: ["ai", "savings-predictions"],
     });
     },
     

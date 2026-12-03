@@ -13,6 +13,7 @@ import CategorySpentCard from "../components/dashboard/CategorySpentCard";
 import { Helmet } from 'react-helmet-async';
 import { initChartConfig } from "../utils/chart";
 import { Sparkles } from "lucide-react";
+import AIInsights from "../components/ai/AIInsights";
 
 initChartConfig();
 
@@ -85,51 +86,9 @@ const Dashboard = () => {
         />
       </div>
 
-      <section
-        className="dashboard-insights-grid dashboard-span-12"
-        aria-label="AI insights"
-      >
-        <article className="dashboard-insight-card">
-          <div className="dashboard-insight-copy">
-            <span className="dashboard-ai-label">
-              <Sparkles size={15} aria-hidden="true" />
-              AI insight
-            </span>
-            <p>
-              Spending patterns and summaries will appear here when AI insights
-              are available.
-            </p>
-          </div>
-          <button
-            className="dashboard-dismiss"
-            type="button"
-            disabled
-            title="Dismissal is not available yet"
-          >
-            Dismiss
-          </button>
-        </article>
-        <article className="dashboard-insight-card">
-          <div className="dashboard-insight-copy">
-            <span className="dashboard-ai-label">
-              <Sparkles size={15} aria-hidden="true" />
-              AI insight
-            </span>
-            <p>
-              Budget recommendations will appear here when an AI insight
-              service is connected.
-            </p>
-          </div>
-          <button
-            className="dashboard-dismiss"
-            type="button"
-            disabled
-            title="Dismissal is not available yet"
-          >
-            Dismiss
-          </button>
-        </article>
-      </section>
+      <div className="dashboard-span-12">
+        <AIInsights />
+      </div>
 
       <div className="dashboard-span-7">
         <RecentTransactions />

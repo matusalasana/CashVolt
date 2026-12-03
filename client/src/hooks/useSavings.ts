@@ -37,6 +37,9 @@ export const useCreateSavings = () => {
       queryClient.invalidateQueries({
         queryKey: ["savings"],
       });
+      queryClient.invalidateQueries({
+        queryKey: ["ai", "savings-predictions"],
+      });
 
       toast.success("Savings goal created successfully");
     },
@@ -59,6 +62,9 @@ export const useUpdateSavings = () => {
       queryClient.invalidateQueries({
         queryKey: ["savings"],
       });
+      queryClient.invalidateQueries({
+        queryKey: ["ai", "savings-predictions"],
+      });
 
       toast.success("Savings updated");
     },
@@ -80,6 +86,9 @@ export const useDeleteSavings = () => {
     onSuccess: () => {
       queryClient.invalidateQueries({
         queryKey: ["savings"],
+      });
+      queryClient.invalidateQueries({
+        queryKey: ["ai", "savings-predictions"],
       });
 
       toast.success("Savings deleted");

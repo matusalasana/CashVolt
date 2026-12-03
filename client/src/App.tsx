@@ -15,6 +15,7 @@ const Accounts = lazy(() => import("./pages/Accounts"));
 const Categories = lazy(() => import("./pages/Categories"));
 const Savings = lazy(() => import("./pages/Savings"));
 const Analytics = lazy(() => import("./pages/Analytics"));
+const Assistant = lazy(() => import("./pages/Assistant"));
 const Settings = lazy(() => import("./pages/Settings"));
 const About = lazy(() => import("./pages/About"));
 const Contact = lazy(() => import("./pages/Contact"));
@@ -65,6 +66,7 @@ function App() {
               <Route path="/categories" element={<Categories />} />
               <Route path="/savings" element={<Savings />} />
               <Route path="/analytics" element={<Analytics />} />
+              <Route path="/assistant" element={<Assistant />} />
               <Route path="/settings" element={<Settings />} />
               <Route path="/profile" element={<Profile />} />
             </Route>

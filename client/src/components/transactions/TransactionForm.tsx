@@ -1,8 +1,8 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { formatInputDate } from "../../utils/format";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Loader2 } from "lucide-react";
+import { Loader2, Sparkles } from "lucide-react";
 
 import { type TransactionInput, transactionSchema } from "../../types/transaction";
 
@@ -10,6 +10,8 @@ import { useCreateTransaction, useUpdateTransaction } from "../../hooks/useTrans
 import { useAccounts } from "../../hooks/useAccounts";
 import { useCategories } from "../../hooks/useCategories";
 import { useSavings } from "../../hooks/useSavings";
+import { useTransactionCategorySuggestion } from "../../hooks/useAI";
+import { getErrorMessage } from "../../utils/getErrorMessage";
 
 import TransactionFormTitle from "./TransactionFormTitle";
 import TransactionFormCloseButton from "./TransactionFormCloseButton";
@@ -31,13 +33,15 @@ const TransactionForm = ({
     register,
     handleSubmit,
     reset,
-    watch,
+    control,
+    setValue,
     formState: { errors },
   } = useForm<TransactionInput>({
     resolver: zodResolver(transactionSchema),
   });
 
-  const selectedType = watch("type");
+  const selectedType = useWatch({ control, name: "type" });
+  const description = useWatch({ control, name: "description" }) ?? "";
 
   // data
   const { 
@@ -57,9 +61,21 @@ const TransactionForm = ({
   const { 
     mutate: updateTransaction, 
     isPending: updating } = useUpdateTransaction();
+  const categorySuggestionMutation = useTransactionCategorySuggestion();
+  const [requestedSuggestionKey, setRequestedSuggestionKey] = useState("");
 
   const isLoading = isTransactionLoading || accountsLoading || categoriesLoading || savingsLoading;
   const isPending = creating || updating;
+  const categoryTransactionType =
+    selectedType === "income" || selectedType === "expense"
+      ? selectedType
+      : null;
+  const currentSuggestionKey = `${selectedType ?? ""}:${description.trim()}`;
+  const categorySuggestion =
+    requestedSuggestionKey === currentSuggestionKey
+      ? categorySuggestionMutation.data
+      : undefined;
+  const suggestedCategory = categorySuggestion?.suggestion;
 
 
 useEffect(() => {
@@ -151,22 +167,94 @@ useEffect(() => {
 
           {/* CATEGORY */}
           {selectedType !== "savings" && (
-            <select
-              disabled={categoriesLoading}
-              className="transaction-form-field"
-              aria-label="Category"
-              aria-invalid={Boolean("category_id" in errors && errors.category_id)}
-              {...register("category_id", { valueAsNumber: true })}
-            >
-              <option value="">
-                {categoriesLoading ? "Loading..." : "Select category"}
-              </option>
-              {categories?.map((cat) => (
-                <option key={cat.id} value={cat.id}>
-                  {cat.name}
+            <div className="transaction-category-field">
+              <select
+                disabled={categoriesLoading}
+                className="transaction-form-field"
+                aria-label="Category"
+                aria-invalid={Boolean("category_id" in errors && errors.category_id)}
+                {...register("category_id", { valueAsNumber: true })}
+              >
+                <option value="">
+                  {categoriesLoading ? "Loading..." : "Select category"}
                 </option>
-              ))}
-            </select>
+                {categories?.map((cat) => (
+                  <option key={cat.id} value={cat.id}>
+                    {cat.name}
+                  </option>
+                ))}
+              </select>
+              {categoryTransactionType && (
+                <div className="transaction-category-suggestion">
+                  <button
+                    className="transaction-category-suggest-button cv-focus-ring"
+                    disabled={
+                      isPending ||
+                      categorySuggestionMutation.isPending ||
+                      !description.trim()
+                    }
+                    onClick={() => {
+                      if (!categoryTransactionType) return;
+                      setRequestedSuggestionKey(currentSuggestionKey);
+                      categorySuggestionMutation.mutate({
+                        description: description.trim(),
+                        type: categoryTransactionType,
+                      });
+                    }}
+                    type="button"
+                  >
+                    {categorySuggestionMutation.isPending ? (
+                      <Loader2 className="cv-spin" size={15} aria-hidden="true" />
+                    ) : (
+                      <Sparkles size={15} aria-hidden="true" />
+                    )}
+                    Suggest category
+                  </button>
+                  <p>
+                    The description and your category names are sent to the
+                    configured AI provider only when you request a suggestion.
+                  </p>
+                  {suggestedCategory && (
+                    <div className="transaction-category-suggestion-result" role="status">
+                      <span>
+                        Suggested:{" "}
+                        <strong>
+                          {suggestedCategory.categoryName}
+                        </strong>{" "}
+                        · {suggestedCategory.confidence} confidence
+                      </span>
+                      <button
+                        className="cv-button cv-button--secondary cv-focus-ring"
+                        onClick={() =>
+                          setValue(
+                            "category_id",
+                            suggestedCategory.categoryId,
+                            { shouldDirty: true, shouldValidate: true },
+                          )
+                        }
+                        type="button"
+                      >
+                        Use suggestion
+                      </button>
+                    </div>
+                  )}
+                  {categorySuggestion?.message && !suggestedCategory && (
+                      <p className="transaction-category-suggestion-message">
+                        {categorySuggestion.message}
+                      </p>
+                    )}
+                  {categorySuggestionMutation.error &&
+                    requestedSuggestionKey === currentSuggestionKey && (
+                      <p
+                        className="transaction-category-suggestion-error"
+                        role="alert"
+                      >
+                        {getErrorMessage(categorySuggestionMutation.error)}
+                      </p>
+                    )}
+                </div>
+              )}
+            </div>
           )}
 
           {/* SAVINGS */}

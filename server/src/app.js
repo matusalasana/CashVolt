@@ -12,6 +12,7 @@ import budgetsRoutes from "./modules/budgets/budgets.routes.js";
 import savingsRoutes from "./modules/savings/savings.routes.js";
 import analyticsRoutes from "./modules/analytics/analytics.routes.js";
 import usersRoutes from "./modules/users/users.routes.js";
+import aiRoutes from "./modules/ai/ai.routes.js";
 import {FRONTEND_URL, FRONTEND_LOCALHOST_URL  } from "./config/env.js";
 import { testDBConnection } from "./config/db.js";
 
@@ -86,6 +87,7 @@ app.use("/api/budgets", budgetsRoutes);
 app.use("/api/savings", savingsRoutes);
 app.use("/api/analytics", analyticsRoutes);
 app.use("/api/users", usersRoutes);
+app.use("/api/ai", aiRoutes);
 
 
 export default app;

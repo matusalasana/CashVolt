@@ -30,6 +30,10 @@ export const useCreateBudget = () => {
     onSuccess: () => {
       toast.success("Budget added successfully");
       queryClient.invalidateQueries({ queryKey: ["budgets"] });
+      queryClient.invalidateQueries({ queryKey: ["ai", "insights"] });
+      queryClient.invalidateQueries({
+        queryKey: ["ai", "budget-recommendations"],
+      });
     },
     onError: (error) => {
       toast.error(getErrorMessage(error))
@@ -45,6 +49,10 @@ export const useUpdateBudget = () => {
 
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["budgets"] });
+      queryClient.invalidateQueries({ queryKey: ["ai", "insights"] });
+      queryClient.invalidateQueries({
+        queryKey: ["ai", "budget-recommendations"],
+      });
       toast.success("Budget updated successfully");
     },
     onError: (error) => {
@@ -61,6 +69,10 @@ export const useDeleteBudget = () => {
     onSuccess: () => {
       toast.success("Budget deleted successfully");
       queryClient.invalidateQueries({ queryKey: ["budgets"] });
+      queryClient.invalidateQueries({ queryKey: ["ai", "insights"] });
+      queryClient.invalidateQueries({
+        queryKey: ["ai", "budget-recommendations"],
+      });
     },
     onError: (error) => {
       toast.error(getErrorMessage(error))

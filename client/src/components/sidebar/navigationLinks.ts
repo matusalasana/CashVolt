@@ -4,6 +4,7 @@ import {
   HandCoins,
   LayoutDashboard,
   PieChart,
+  Sparkles,
   Settings,
   Tags,
   UserRound,
@@ -18,6 +19,7 @@ export const navigationLinks = [
   { to: "/savings", label: "Savings", icon: HandCoins },
   { to: "/budgets", label: "Budgets", icon: PieChart },
   { to: "/analytics", label: "Analytics", icon: ChartColumnBig },
+  { to: "/assistant", label: "AI assistant", icon: Sparkles },
   { to: "/settings", label: "Settings", icon: Settings },
   { to: "/profile", label: "Profile", icon: UserRound },
 ];
