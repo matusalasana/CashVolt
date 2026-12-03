@@ -1,4 +1,5 @@
 import express from "express";
+import { readFileSync } from "node:fs";
 import cors from "cors";
 import cookieParser from "cookie-parser";
 import rateLimit from "express-rate-limit";
@@ -12,9 +13,32 @@ import savingsRoutes from "./modules/savings/savings.routes.js";
 import analyticsRoutes from "./modules/analytics/analytics.routes.js";
 import usersRoutes from "./modules/users/users.routes.js";
 import {FRONTEND_URL, FRONTEND_LOCALHOST_URL  } from "./config/env.js";
+import { testDBConnection } from "./config/db.js";
 
 
 const app = express();
+const healthTemplate = readFileSync(
+  new URL("./templates/health.html", import.meta.url),
+  "utf8",
+);
+
+app.get("/health", async (_req, res) => {
+  const databaseConnected = await testDBConnection({ log: false });
+  const status = databaseConnected ? "Operational" : "Degraded";
+  const statusClass = databaseConnected ? "good" : "warning";
+  const html = healthTemplate
+    .replaceAll("{{STATUS}}", status)
+    .replaceAll("{{STATUS_CLASS}}", statusClass)
+    .replaceAll("{{DATABASE_STATUS}}", databaseConnected ? "Connected" : "Unavailable")
+    .replaceAll("{{UPTIME_SECONDS}}", Math.floor(process.uptime()).toString())
+    .replaceAll("{{CHECKED_AT}}", new Date().toISOString());
+
+  res
+    .status(databaseConnected ? 200 : 503)
+    .set("Cache-Control", "no-store")
+    .type("html")
+    .send(html);
+});
 
 // Rate limiter
 const limiter = rateLimit({
