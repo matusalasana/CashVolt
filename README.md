@@ -1,25 +1,29 @@
 # CashVolt
 
-CashVolt is a personal finance app for keeping accounts, transactions, budgets, savings goals, and financial insights in one place. Its dashboard turns everyday money activity into a clearer picture of your finances.
+CashVolt is a personal finance app for organizing accounts, transactions, budgets, and savings in one place. It is designed for everyday money management in Ethiopian birr (ETB), with clear summaries that help you understand where your money goes.
 
 <p align="center">
-  <a href="https://cash-volt.vercel.app">Live app</a>
+  <a href="https://cash-volt.vercel.app">Open the live app</a>
   ·
   <a href="https://github.com/matusalasana/CashVolt/issues">Report an issue</a>
 </p>
 
+## Screenshots
+
 <p align="center">
-  <img src="./screenshots/dashboard-preview.jpg" alt="CashVolt dashboard" width="900" />
+  <img src="./screenshots/landing-desktop.png" alt="CashVolt landing page on desktop" width="760" />
+  <img src="./screenshots/landing-mobile.png" alt="CashVolt landing page on a mobile phone" width="210" />
 </p>
 
 ## Features
 
-- **Dashboard and analytics** — review account balances, income, expenses, and trends.
-- **Transactions and categories** — record financial activity and organize it by category.
-- **Accounts** — keep multiple financial accounts together.
-- **Budgets and savings** — set category budgets and track savings goals.
-- **Authentication** — sign in to a protected, personal workspace.
-- **Responsive interface** — use the app on desktop and mobile, with light and dark themes.
+- **Transaction tracking** — record and organize income and expenses.
+- **Accounts and categories** — keep financial accounts and spending categories organized.
+- **Budgets and savings** — set spending limits and track savings goals.
+- **Dashboard and analytics** — review balances, spending, and financial trends.
+- **Personal workspace** — use account authentication and profile settings.
+- **Responsive interface** — use the app on desktop or mobile, with light and dark themes.
+- **Backend health page** — check API and database availability at `/health`.
 
 ## Technology
 
@@ -31,36 +35,15 @@ CashVolt is a personal finance app for keeping accounts, transactions, budgets, 
 | Charts | Chart.js, Recharts |
 | Server | Node.js, Express 5 |
 | Database | PostgreSQL with Neon |
-| Authentication | JSON Web Tokens, HTTP cookies |
-
-## Project layout
-
-```text
-CashVolt/
-├── client/
-│   ├── public/
-│   └── src/
-│       ├── api/          # API client and resource endpoints
-│       ├── components/   # Shared UI and feature components
-│       ├── context/      # App-wide context providers
-│       ├── hooks/        # Data and authentication hooks
-│       ├── pages/        # Route-level screens
-│       ├── types/        # TypeScript types and validation schemas
-│       └── utils/
-└── server/
-    └── src/
-        ├── config/       # Database and environment configuration
-        ├── middleware/
-        ├── modules/      # API routes and feature logic
-        └── utils/
-```
+| Authentication | JSON Web Tokens and HTTP cookies |
 
 ## Getting started
 
 ### Prerequisites
 
 - Node.js 20 or newer and npm
-- A PostgreSQL database, such as a Neon project
+- A PostgreSQL database compatible with Neon
+- The CashVolt database schema provisioned in that database
 
 ### 1. Clone the repository
 
@@ -69,9 +52,9 @@ git clone https://github.com/matusalasana/CashVolt.git
 cd CashVolt
 ```
 
-### 2. Configure the server
+### 2. Configure and start the server
 
-Create `server/.env` with the database connection string and JWT secret:
+Create `server/.env` and add your local configuration:
 
 ```env
 PORT=3000
@@ -82,9 +65,9 @@ FRONTEND_LOCALHOST_URL=http://localhost:5173
 NODE_ENV=development
 ```
 
-`DATABASE_URL` and `JWT_SECRET` are required for the server to provide its database and authentication features. Use your own values; do not commit `.env` files.
+`DATABASE_URL` and `JWT_SECRET` are required for database and authentication features. Keep real credentials in your local `.env` file and never commit them.
 
-Install dependencies and start the API:
+Install the server dependencies and start the API:
 
 ```bash
 cd server
@@ -113,26 +96,30 @@ Run these commands from `client/`:
 | Command | Description |
 | --- | --- |
 | `npm run dev` | Start the Vite development server |
-| `npm run build` | Create the production client build |
 | `npm run lint` | Run ESLint |
+| `npm run build` | Create the production client build |
 | `npm run preview` | Preview the production build locally |
 
 Run `npm run dev` from `server/` to start the API with Nodemon.
+
+## API and health checks
+
+The API exposes feature routes under `/api`, including authentication, accounts, categories, transactions, budgets, savings, analytics, and users.
+
+The health page is available at:
+
+- `GET /health`
+- `GET /api/health`
+
+Each request checks database connectivity and reports API uptime. The endpoint returns `200` when the database is available and `503` when the service is degraded.
 
 ## Deployment
 
 The client is configured for Vercel deployment. The Express API can be deployed to a Node.js host that supports long-running services. Configure the database connection, JWT secret, and allowed frontend origins in the server environment before deploying.
 
-### Backend health check
-
-The backend serves a responsive health page at `/health` and `/api/health`.
-Each request checks database connectivity and reports the API process uptime.
-The endpoint returns `200` when the database is available and `503` when the
-service is degraded, making it suitable for deployment monitoring.
-
 ## Contributing
 
-Issues and pull requests are welcome. For substantial changes, please open an issue first to discuss the approach. Before submitting a client change, run:
+Issues and pull requests are welcome. For substantial changes, open an issue first to discuss the approach. Before submitting a client change, run:
 
 ```bash
 npm run lint
@@ -141,4 +128,4 @@ npm run build
 
 ## License
 
-No repository-wide license file is currently included. Please contact the project owner before redistributing this project.
+This repository does not currently include a project-wide license. Contact the project owner before redistributing the code.
