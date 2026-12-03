@@ -10,7 +10,10 @@ const TransactionsHeader = ({ onAdd, search }: Props) => (
   <header className="transactions-header">
     <div className="transactions-heading">
       <h1>Transactions</h1>
-      <p>Review and manage your money activity.</p>
+      <p>
+        Review your income, expenses, and savings records. Search or filter the
+        list to find a transaction and update its details.
+      </p>
     </div>
 
     <div className="transactions-header-controls">

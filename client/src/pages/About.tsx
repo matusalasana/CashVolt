@@ -1,4 +1,5 @@
 import { Wallet, Zap, TrendingUp, ShieldCheck, Database } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const About = () => {
   return (
@@ -57,9 +58,36 @@ const About = () => {
         </ul>
       </section>
 
+      <section className="public-info-section">
+        <h2>Designed for everyday money</h2>
+        <p>
+          Keep cash, bank, and wallet accounts separate, record activity in
+          Ethiopian birr, and choose categories that make sense for your life.
+          The dashboard and budget views use those records to show what changed
+          and what remains.
+        </p>
+      </section>
+
+      <section className="public-info-section">
+        <h2>A clear place to start</h2>
+        <ol>
+          <li>Create your account and add the accounts you use.</li>
+          <li>Record income and expenses as they happen.</li>
+          <li>Review your categories, budgets, and monthly summaries.</li>
+        </ol>
+      </section>
+
       <section className="public-info-closing">
         <h2>Clarity in every transaction</h2>
         <p>CashVolt turns financial records into a clearer view of your money.</p>
+        <div className="public-info-actions">
+          <Link className="cv-button cv-button--primary cv-focus-ring" to="/signup">
+            Create free account
+          </Link>
+          <Link className="public-info-link cv-focus-ring" to="/contact">
+            Contact CashVolt
+          </Link>
+        </div>
       </section>
     </main>
   );

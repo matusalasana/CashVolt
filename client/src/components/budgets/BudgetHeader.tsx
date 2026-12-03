@@ -4,7 +4,10 @@ const BudgetHeader = ({ onAdd }) => {
     <header className="budgets-header">
       <div>
         <h1>Budgets</h1>
-        <p>Set monthly limits and keep spending in view.</p>
+        <p>
+          Set monthly limits by category, then compare them with recorded
+          expenses to see what remains.
+        </p>
       </div>
       <button
         type="button"

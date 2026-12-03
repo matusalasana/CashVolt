@@ -19,6 +19,26 @@ import {
 import { Link } from "react-router-dom";
 import { useTheme } from "../context/theme";
 
+type LandingThemeToggleProps = {
+  isDark: boolean;
+  onToggle: () => void;
+};
+
+const LandingThemeToggle = ({ isDark, onToggle }: LandingThemeToggleProps) => (
+  <button
+    aria-label={`Switch to ${isDark ? "light" : "dark"} theme`}
+    className="landing-theme-toggle cv-focus-ring"
+    onClick={onToggle}
+    title={`Switch to ${isDark ? "light" : "dark"} theme`}
+    type="button"
+  >
+    {isDark ? <Sun size={16} aria-hidden="true" /> : <Moon size={16} aria-hidden="true" />}
+    <span className="landing-theme-toggle-label">
+      {isDark ? "Light theme" : "Dark theme"}
+    </span>
+  </button>
+);
+
 const Landing = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { theme, setTheme } = useTheme();
@@ -41,11 +61,13 @@ const Landing = () => {
           <a href="#how-it-works">How it works</a>
           <Link to="/about">About</Link>
           <Link to="/contact">Contact</Link>
+          <LandingThemeToggle isDark={isDark} onToggle={toggleTheme} />
           <Link className="landing-login-link" to="/login">Log in</Link>
           <Link className="landing-button landing-button-nav" to="/signup">Create free account</Link>
         </nav>
 
         <div className="landing-mobile-actions">
+          <LandingThemeToggle isDark={isDark} onToggle={toggleTheme} />
           <Link className="landing-button landing-button-mobile" to="/signup">Create free account</Link>
           <button
             aria-controls="landing-mobile-nav"
@@ -282,15 +304,6 @@ const Landing = () => {
           <Link to="/terms">Terms</Link>
           <Link to="/login">Log in</Link>
         </nav>
-        <button
-          aria-label={`Switch to ${isDark ? "light" : "dark"} theme`}
-          className="landing-theme-toggle"
-          onClick={toggleTheme}
-          type="button"
-        >
-          {isDark ? <Sun size={16} /> : <Moon size={16} />}
-          <span>{isDark ? "Light theme" : "Dark theme"}</span>
-        </button>
       </footer>
     </main>
   );

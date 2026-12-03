@@ -19,7 +19,7 @@ const SavingsHeader = ({ savingsLength, onAdd }: Props) => {
         </div>
 
         <p className="text-base-content/60">
-          Track your financial goals and build your future.
+          Set a target and due date, then record progress as you set money aside.
         </p>
       </div>
 

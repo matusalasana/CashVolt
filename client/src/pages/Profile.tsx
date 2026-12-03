@@ -4,6 +4,7 @@ import UserProfileForm from "../components/profile/UserProfileForm";
 import ProfileNavigations from "../components/profile/ProfileNavigations";
 import ProfilePreferences from "../components/profile/ProfilePreferences";
 import { useAuth } from "../hooks/useAuth";
+import { formatDate } from "../utils/format";
 
 const Profile = () => {
   const { data: user, isLoading } = useAuth();
@@ -17,6 +18,10 @@ const Profile = () => {
       </main>
     );
   }
+
+  const memberSince = Number.isNaN(new Date(user.created_at).getTime())
+    ? "Recently"
+    : formatDate(user.created_at);
 
   return (
     <main className="profile-page">
@@ -37,6 +42,29 @@ const Profile = () => {
           <ProfileNavigations />
         </div>
         <div className="profile-content">
+          <section className="profile-preferences" aria-labelledby="profile-details-title">
+            <header>
+              <h2 id="profile-details-title">Account details</h2>
+              <p>
+                These details identify your CashVolt account. Use Edit profile
+                to update your name or email.
+              </p>
+            </header>
+            <dl className="profile-detail-list">
+              <div>
+                <dt>Name</dt>
+                <dd>{user.first_name} {user.last_name}</dd>
+              </div>
+              <div>
+                <dt>Email address</dt>
+                <dd>{user.email}</dd>
+              </div>
+              <div>
+                <dt>Member since</dt>
+                <dd>{memberSince}</dd>
+              </div>
+            </dl>
+          </section>
           <UserProfileForm
             isEditOpen={isEditOpen}
             onClickClose={() => setIsEditOpen(false)}

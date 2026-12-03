@@ -2,9 +2,7 @@ import {
   ChartColumnBig,
   CreditCard,
   HandCoins,
-  Info,
   LayoutDashboard,
-  Mail,
   PieChart,
   Settings,
   Tags,
@@ -22,8 +20,6 @@ export const navigationLinks = [
   { to: "/analytics", label: "Analytics", icon: ChartColumnBig },
   { to: "/settings", label: "Settings", icon: Settings },
   { to: "/profile", label: "Profile", icon: UserRound },
-  { to: "/about", label: "About", icon: Info },
-  { to: "/contact", label: "Contact", icon: Mail },
 ];
 
 export const mobileNavigationLinks = navigationLinks.filter(({ to }) =>

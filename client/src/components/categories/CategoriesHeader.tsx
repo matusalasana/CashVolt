@@ -9,7 +9,10 @@ const CategoriesHeader = ({ onAdd }) => {
         </span>
         <div>
           <h1>Categories</h1>
-          <p>Organize income and spending with clear labels.</p>
+          <p>
+            Organize income and spending with labels that keep budgets and
+            monthly summaries easy to understand.
+          </p>
         </div>
       </div>
       <button

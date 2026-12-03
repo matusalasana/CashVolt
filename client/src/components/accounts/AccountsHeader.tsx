@@ -15,7 +15,8 @@ const AccountsHeader = ({ accountsLength, onAdd }: Props) => {
         <div>
           <h1 className="accounts-title">Accounts</h1>
           <p className="accounts-description">
-            Manage the money you keep in cash, banks, and wallets.
+            Keep cash, bank, and wallet balances separate, then link each
+            transaction to the account it belongs to.
           </p>
           <span className="accounts-count">
             {accountsLength} {accountsLength === 1 ? "account" : "accounts"}
