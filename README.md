@@ -68,15 +68,15 @@ JWT_SECRET=replace_with_a_long_random_secret
 FRONTEND_URL=https://cash-volt.vercel.app
 FRONTEND_LOCALHOST_URL=http://localhost:5173
 NODE_ENV=development
-AI_PROVIDER=openai
-OPENAI_API_KEY=your_openai_api_key
-OPENAI_MODEL=gpt-4o-mini
+AI_PROVIDER=gemini
+AI_API_KEY=your_AI_API_KEY
+AI_MODEL=gemini-2.5-flash
 AI_REQUEST_TIMEOUT_MS=20000
 ```
 
 `DATABASE_URL` and `JWT_SECRET` are required for database and authentication
 features. The AI endpoints that use a language model also require a server-side
-`OPENAI_API_KEY`. Keep real credentials in your local `.env` file and never
+`AI_API_KEY`. Keep real credentials in your local `.env` file and never
 commit them.
 
 Install the server dependencies and start the API:

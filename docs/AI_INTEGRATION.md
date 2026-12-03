@@ -40,15 +40,14 @@ flowchart LR
   Context["Financial context service"]
   DB[("Neon PostgreSQL")]
   Provider["AI provider adapter"]
-  OpenAI["OpenAI Chat Completions"]
 
   Browser -->|"credentials include /api/ai"| API
   API --> AIModule
   AIModule --> Context
   Context -->|"user-scoped, parameterized queries"| DB
   AIModule --> Provider
-  Provider --> OpenAI
-  OpenAI --> Provider
+  Provider --> Google["Gemini API or OpenAI API"]
+  Google --> Provider
   Provider --> AIModule
   AIModule --> API
   API --> Browser
@@ -65,7 +64,7 @@ sequenceDiagram
   participant UI as Assistant page
   participant API as Express AI route
   participant Auth as protect middleware
-  participant Model as OpenAI provider
+  participant Model as Configured AI provider
   participant Context as Financial context service
   participant DB as PostgreSQL
 
@@ -122,6 +121,8 @@ server/src/modules/ai/
 ├── financialContext.service.js
 └── providers/
     ├── index.js
+    ├── chat-completions.provider.js
+    ├── gemini.provider.js
     └── openai.provider.js
 ```
 
@@ -139,8 +140,11 @@ server/src/modules/ai/
 - `ai.calculations.js` contains deterministic calculations and insight
   templates.
 - `providers/index.js` selects the configured provider.
-- `providers/openai.provider.js` calls OpenAI and handles timeouts and provider
-  failures.
+- `providers/chat-completions.provider.js` handles the shared request,
+  timeout, and error behavior.
+- `providers/gemini.provider.js` configures Google's Gemini OpenAI-compatible
+  endpoint and defaults to `gemini-2.5-flash`.
+- `providers/openai.provider.js` configures the OpenAI endpoint.
 - The two test files cover deterministic calculations and provider/error
   handling.
 
@@ -228,14 +232,15 @@ profile details, or raw transaction history.
 
 ### Provider abstraction and prompts
 
-`providers/index.js` reads `AI_PROVIDER`. `openai` currently selects
-`OpenAIProvider`; an unsupported provider fails with a configuration error.
-Business logic depends on the provider's `generateResponse` method rather than
-the OpenAI HTTP client directly. Adding another provider requires implementing
-that method and registering it in the factory.
+`providers/index.js` reads `AI_PROVIDER`. `gemini` selects `GeminiProvider`
+and `openai` selects `OpenAIProvider`; an unsupported value fails with a
+configuration error. The default provider is Gemini.
 
-The OpenAI adapter calls the Chat Completions API with JSON-object output,
-temperature zero, and a bounded completion length. It uses
+Both adapters use the shared Chat Completions request, with provider-specific
+fixed endpoints. Gemini uses Google's
+`https://generativelanguage.googleapis.com/v1beta/openai` endpoint; no
+endpoint environment variable is needed. Requests retain JSON-object output,
+temperature zero, and a bounded completion length. The shared adapter uses
 `AI_REQUEST_TIMEOUT_MS` as a request deadline. Provider output is parsed and
 validated before use.
 
@@ -298,10 +303,11 @@ Category mutations invalidate insight and budget recommendation queries.
 
 ### Provider and model
 
-- Provider: OpenAI Chat Completions API.
-- Default model: `gpt-4o-mini`.
-- Model override: `OPENAI_MODEL`.
-- Provider selector: `AI_PROVIDER=openai`.
+- Provider: Google Gemini by default; OpenAI is also supported.
+- Endpoint: `https://generativelanguage.googleapis.com/v1beta/openai`.
+- Default model: `gemini-2.5-flash`.
+- Model override: `AI_MODEL`.
+- Provider selector: `AI_PROVIDER=gemini` (default) or `AI_PROVIDER=openai`.
 - Credentials are read only by the backend provider adapter.
 
 ### Data sent to the provider
@@ -342,23 +348,23 @@ configuration is maintained in `server/.env.example`.
 | `FRONTEND_URL` | No | Allowed deployed frontend origin. |
 | `FRONTEND_LOCALHOST_URL` | No | Allowed local frontend origin; defaults to `http://localhost:5173`. |
 | `NODE_ENV` | No | Controls production cookie settings. |
-| `AI_PROVIDER` | No | Provider factory selection; currently `openai`. |
-| `OPENAI_API_KEY` | For model-backed endpoints | Backend-only OpenAI API key. |
-| `OPENAI_MODEL` | No | Model name; defaults to `gpt-4o-mini`. |
+| `AI_PROVIDER` | No | `gemini` (default) or `openai`. |
+| `AI_API_KEY` | For model-backed endpoints | API key for the selected provider, used only by the backend. |
+| `AI_MODEL` | No | Model name; defaults to `gemini-2.5-flash` for Gemini and `gpt-4o-mini` for OpenAI. |
 | `AI_REQUEST_TIMEOUT_MS` | No | Provider timeout from 1000 to 60000 ms; defaults to `20000`. |
 
 Example AI settings, using placeholders only:
 
 ```env
-AI_PROVIDER=openai
-OPENAI_API_KEY=replace_with_your_own_key
-OPENAI_MODEL=gpt-4o-mini
+AI_PROVIDER=gemini
+AI_API_KEY=replace_with_your_own_key
+AI_MODEL=gemini-2.5-flash
 AI_REQUEST_TIMEOUT_MS=20000
 ```
 
 Never add a real key to the client, source control, logs, or documentation.
 Model-backed routes report a clear configuration error when the key is absent
-or rejected. Savings forecasts do not require the OpenAI key.
+or rejected. Savings forecasts do not require a provider key.
 
 ## H. API reference
 
@@ -618,8 +624,8 @@ and validated selection to server-authored response templates.
   rejected as unknown request fields.
 - Every context query filters by that user ID and uses parameterized Neon
   template queries.
-- OpenAI keys remain in server environment variables. They are never sent to
-  the client or included in API responses.
+- Provider keys remain in server environment variables. They are never sent
+  to the client or included in API responses.
 - The model receives no SQL access, database tools, or raw transaction history.
 - Insights and budget ranking use aggregate data. Chat sends the question for
   intent classification, then calculates its answer locally in CashVolt.
@@ -642,9 +648,10 @@ external provider is subject to that provider's policies.
 
 1. Provision the CashVolt PostgreSQL schema in a Neon-compatible database.
 2. Copy the placeholders in `server/.env.example` to `server/.env`.
-3. Set `DATABASE_URL`, a strong `JWT_SECRET`, local frontend origins, and
-   `OPENAI_API_KEY` on the server. Keep the key out of the client and source
-   control.
+3. Set `DATABASE_URL`, a strong `JWT_SECRET`, local frontend origins, and the
+   selected provider's `AI_API_KEY` on the server. For Gemini, set
+   `AI_PROVIDER=gemini`; the Google endpoint is selected automatically. Keep
+   the key out of the client and source control.
 4. Install and start the backend:
 
    ```bash
@@ -664,7 +671,7 @@ external provider is subject to that provider's policies.
 6. Open the Vite URL, sign in, and use Dashboard, Budgets, Savings,
    Transactions, or the AI assistant in the authenticated sidebar.
 
-Without `OPENAI_API_KEY`, model-backed endpoints return a configuration error.
+Without `AI_API_KEY`, model-backed endpoints return a configuration error.
 Savings forecasts remain available because their calculations are local.
 The backend tests do not require a live API key.
 
@@ -688,16 +695,17 @@ npm run build
 
 The backend unit tests cover budget eligibility and limits, savings forecast
 dates and insufficient history, missing/invalid provider configuration,
-provider failures, and malformed structured output. They do not call OpenAI
-or a live PostgreSQL database.
+Gemini routing and defaults, provider failures, and malformed structured
+output. They do not call a live provider or PostgreSQL database.
 
 ### Common issues
 
-- **`AI_NOT_CONFIGURED`** — set `AI_PROVIDER=openai` and `OPENAI_API_KEY` in
+- **`AI_NOT_CONFIGURED`** — set `AI_PROVIDER=gemini` and `AI_API_KEY` in
   `server/.env`, then restart the backend.
 - **Provider credentials rejected** — verify the key and account permissions
   in the server environment; never put the key in frontend variables.
-- **`AI_PROVIDER_TIMEOUT`** — check server connectivity to OpenAI or increase
+- **`AI_PROVIDER_TIMEOUT`** — check server connectivity to the configured
+  provider or increase
   `AI_REQUEST_TIMEOUT_MS` within its supported 1,000–60,000 ms range.
 - **No budget suggestions** — the feature requires spending in at least two
   of the three complete months before the selected budget period. It also
@@ -712,7 +720,8 @@ or a live PostgreSQL database.
 
 ## M. Limitations and future improvements
 
-- OpenAI is the only implemented provider. The provider factory is the
+- Gemini and OpenAI are supported through Google's OpenAI-compatible API and
+  OpenAI Chat Completions, respectively. The provider factory is the
   extension point for alternatives.
 - The assistant supports a bounded intent list and deterministic answer
   templates rather than unrestricted generative financial advice.
@@ -725,7 +734,8 @@ or a live PostgreSQL database.
 - Rate-limit state is in-process; a multi-instance deployment would need a
   shared limiter store for a global per-user quota.
 - There is no provider usage dashboard, billing cap, or per-user AI preference
-  yet. Configure OpenAI account limits as an additional control.
+  yet. Configure usage limits with your selected provider as an additional
+  control.
 - Live provider and database integration tests require credentials and a
   provisioned schema; unit tests do not substitute for those deployment
   checks.
