@@ -46,6 +46,8 @@ const Budget = () => {
     data: budgets,
     isLoading,
     error,
+    isFetching,
+    refetch,
   } = useBudgets(selectedMonth, selectedYear, sortBy, selectedOrder);
 
   const { data: user } = useAuth();
@@ -80,7 +82,15 @@ const Budget = () => {
     return (
       <div className="budgets-error-page">
         <div className="budgets-error" role="alert">
-          {error?.message || "Failed to load budgets. Please try again."}
+          <p>{getErrorMessage(error)}</p>
+          <button
+            className="cv-button cv-button--secondary cv-focus-ring"
+            type="button"
+            disabled={isFetching}
+            onClick={() => void refetch()}
+          >
+            Try again
+          </button>
         </div>
       </div>
     );

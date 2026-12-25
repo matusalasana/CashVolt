@@ -36501,38 +36501,68 @@ init_modules_watch_stub();
 
 // src/modules/transactions/transactions.repository.js
 init_modules_watch_stub();
+
+// src/modules/transactions/transactions.listQuery.js
+init_modules_watch_stub();
+var sortColumnMap = {
+  created_at: "t.created_at",
+  amount: "t.amount",
+  transaction_date: "t.transaction_date"
+};
+var buildTransactionsListQuery = /* @__PURE__ */ __name((userId, type, sortBy, order, limit, offset, searchText) => {
+  const sortColumn = sortColumnMap[sortBy] ?? sortColumnMap.created_at;
+  const sortDirection = order === "ASC" ? "ASC" : "DESC";
+  const parsedLimit = Number(limit);
+  const parsedOffset = Number(offset);
+  return {
+    text: `
+      SELECT
+        t.id,
+        t.amount::float,
+        t.type,
+        t.description,
+        t.account_id::float,
+        t.category_id::float,
+        t.transaction_date,
+        t.savings_id::float,
+        t.created_at,
+        t.updated_at,
+        a.name AS account_name,
+        c.name AS category_name,
+        s.title AS savings_title
+      FROM transactions t
+      LEFT JOIN accounts a ON t.account_id = a.id
+      LEFT JOIN categories c ON t.category_id = c.id
+      LEFT JOIN savings s ON s.id = t.savings_id
+      WHERE t.user_id = $1
+        AND ($2::text IS NULL OR t.description_tsv @@ plainto_tsquery('english', $2))
+        AND ($3::text IS NULL OR t.type = $3)
+      ORDER BY ${sortColumn} ${sortDirection}
+      LIMIT $4
+      OFFSET $5;
+    `,
+    values: [
+      userId,
+      searchText?.trim() || null,
+      type || null,
+      Number.isInteger(parsedLimit) && parsedLimit > 0 ? parsedLimit : 10,
+      Number.isInteger(parsedOffset) && parsedOffset >= 0 ? parsedOffset : 0
+    ]
+  };
+}, "buildTransactionsListQuery");
+
+// src/modules/transactions/transactions.repository.js
 var getTransactionsRepo = /* @__PURE__ */ __name(async (user_id, type, safeSort, safeOrder, limit = 10, offset = 0, searchText) => {
-  return await sql2`
-    SELECT 
-      t.id,
-      t.amount::float,
-      t.type,
-      t.description,
-      t.account_id::float,
-      t.category_id::float,
-      t.transaction_date,
-      t.savings_id::float,
-      t.created_at, 
-      t.updated_at,
-      a.name AS account_name,
-      c.name AS category_name,
-      s.title AS savings_title
-      
-    FROM transactions t
-    LEFT JOIN accounts a ON t.account_id = a.id
-    LEFT JOIN categories c ON t.category_id = c.id
-    LEFT JOIN savings s ON s.id = t.savings_id
-    
-    WHERE t.user_id = ${user_id}
-      ${searchText ? sql2`
-        AND t.description_tsv @@ plainto_tsquery('english', ${searchText})
-      ` : sql2``}
-      ${type ? sql2`AND t.type = ${type}` : sql2``}
-      
-    ORDER BY ${sql2.unsafe(safeSort)} ${sql2.unsafe(safeOrder)}
-    LIMIT ${limit}
-    OFFSET ${offset};
-  `;
+  const query = buildTransactionsListQuery(
+    user_id,
+    type,
+    safeSort,
+    safeOrder,
+    limit,
+    offset,
+    searchText
+  );
+  return await sql2.query(query.text, query.values);
 }, "getTransactionsRepo");
 var createTransactionRepo = /* @__PURE__ */ __name(async (data, user_id) => {
   const {
@@ -36846,51 +36876,52 @@ init_modules_watch_stub();
 
 // src/modules/budgets/budgets.repository.js
 init_modules_watch_stub();
-var getBudgetsRepo = /* @__PURE__ */ __name(async (user_id, month, year, sortBy, order) => {
-  const sortColumnMap = {
-    created_at: "b.created_at",
-    amount: "b.amount",
-    spent: "COALESCE(SUM(t.amount), 0)::float"
-  };
-  const sortColumn = sortColumnMap[sortBy] || "b.created_at";
+
+// src/modules/budgets/budgets.listQuery.js
+init_modules_watch_stub();
+var sortColumnMap2 = {
+  created_at: "b.created_at",
+  amount: "b.amount",
+  spent: "COALESCE(SUM(t.amount), 0)::float"
+};
+var buildBudgetsListQuery = /* @__PURE__ */ __name((userId, month, year, sortBy, order) => {
+  const sortColumn = sortColumnMap2[sortBy] ?? sortColumnMap2.created_at;
   const sortDirection = order === "ASC" ? "ASC" : "DESC";
-  return await sql2`
-    SELECT 
-      b.id,
-      b.category_id,
-      b.amount::float,
-      b.month,
-      b.year,
-      b.created_at,
-      b.updated_at,
-      
-      c.name AS category_name,
-      COALESCE(SUM(t.amount), 0)::float AS spent,
-      (b.amount - COALESCE(SUM(t.amount), 0))::float AS remaining
-      
-    FROM budgets b
-    
-    INNER JOIN categories c 
-      ON b.category_id = c.id
-      
-    LEFT JOIN transactions t 
-      ON t.category_id = b.category_id
-      AND t.user_id = b.user_id
-      AND EXTRACT(MONTH FROM t.transaction_date) = b.month
-      AND EXTRACT(YEAR FROM t.transaction_date) = b.year
-    
-    WHERE 
-      b.user_id = ${user_id}
-      ${month !== void 0 ? sql2`AND b.month = ${month}` : sql2``}
-      ${year !== void 0 ? sql2`AND b.year = ${year}` : sql2``}
+  return {
+    text: `
+      SELECT
+        b.id,
+        b.category_id,
+        b.amount::float,
+        b.month,
+        b.year,
+        b.created_at,
+        b.updated_at,
+        c.name AS category_name,
+        COALESCE(SUM(t.amount), 0)::float AS spent,
+        (b.amount - COALESCE(SUM(t.amount), 0))::float AS remaining
+      FROM budgets b
+      INNER JOIN categories c
+        ON b.category_id = c.id
+      LEFT JOIN transactions t
+        ON t.category_id = b.category_id
+        AND t.user_id = b.user_id
+        AND EXTRACT(MONTH FROM t.transaction_date) = b.month
+        AND EXTRACT(YEAR FROM t.transaction_date) = b.year
+      WHERE b.user_id = $1
+        AND ($2::int IS NULL OR b.month = $2)
+        AND ($3::int IS NULL OR b.year = $3)
+      GROUP BY b.id, c.id, c.name
+      ORDER BY ${sortColumn} ${sortDirection};
+    `,
+    values: [userId, month ?? null, year ?? null]
+  };
+}, "buildBudgetsListQuery");
 
-    GROUP BY 
-      b.id, 
-      c.id, 
-      c.name
-
-    ORDER BY ${sql2.unsafe(sortColumn)} ${sql2.unsafe(sortDirection)};
-  `;
+// src/modules/budgets/budgets.repository.js
+var getBudgetsRepo = /* @__PURE__ */ __name(async (user_id, month, year, sortBy, order) => {
+  const query = buildBudgetsListQuery(user_id, month, year, sortBy, order);
+  return await sql2.query(query.text, query.values);
 }, "getBudgetsRepo");
 var createBudgetRepo = /* @__PURE__ */ __name(async (data, user_id) => {
   const { category_id, amount, month, year } = data;

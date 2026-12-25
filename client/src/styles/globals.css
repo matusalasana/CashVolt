@@ -6959,6 +6959,9 @@
 }
 
 .budgets-error {
+  display: grid;
+  justify-items: start;
+  gap: var(--cv-space-3);
   width: min(100%, 40rem);
   padding: var(--cv-space-4) var(--cv-space-5);
   border: 1px solid color-mix(in srgb, var(--cv-expense) 42%, var(--cv-border));
@@ -6967,6 +6970,29 @@
   color: var(--cv-expense);
   font-size: 0.9rem;
   line-height: 1.55;
+}
+
+.budgets-error p {
+  margin: 0;
+}
+
+.transactions-fetch-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--cv-space-3);
+  padding: var(--cv-space-4);
+  border: 1px solid color-mix(in srgb, var(--cv-expense) 42%, var(--cv-border));
+  border-radius: var(--cv-radius-card);
+  background: color-mix(in srgb, var(--cv-expense) 8%, var(--cv-surface));
+  color: var(--cv-expense);
+}
+
+.transactions-fetch-error p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
 }
 
 .budget-modal {

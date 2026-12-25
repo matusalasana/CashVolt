@@ -1,4 +1,5 @@
 import { sql } from "../../config/db.js";
+import { buildTransactionsListQuery } from "./transactions.listQuery.js";
 
 // GET
 export const getTransactionsRepo = async (
@@ -10,37 +11,16 @@ export const getTransactionsRepo = async (
   offset = 0,
   searchText
 ) => {
-  return await sql`
-    SELECT 
-      t.id,
-      t.amount::float,
-      t.type,
-      t.description,
-      t.account_id::float,
-      t.category_id::float,
-      t.transaction_date,
-      t.savings_id::float,
-      t.created_at, 
-      t.updated_at,
-      a.name AS account_name,
-      c.name AS category_name,
-      s.title AS savings_title
-      
-    FROM transactions t
-    LEFT JOIN accounts a ON t.account_id = a.id
-    LEFT JOIN categories c ON t.category_id = c.id
-    LEFT JOIN savings s ON s.id = t.savings_id
-    
-    WHERE t.user_id = ${user_id}
-      ${searchText ? sql`
-        AND t.description_tsv @@ plainto_tsquery('english', ${searchText})
-      ` : sql``}
-      ${type ? sql`AND t.type = ${type}` : sql``}
-      
-    ORDER BY ${sql.unsafe(safeSort)} ${sql.unsafe(safeOrder)}
-    LIMIT ${limit}
-    OFFSET ${offset};
-  `;
+  const query = buildTransactionsListQuery(
+    user_id,
+    type,
+    safeSort,
+    safeOrder,
+    limit,
+    offset,
+    searchText,
+  );
+  return await sql.query(query.text, query.values);
 };
 
 // CREATE

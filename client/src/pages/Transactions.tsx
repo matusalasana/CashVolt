@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { SlidersHorizontal, X } from "lucide-react";
+import { RefreshCw, SlidersHorizontal, X } from "lucide-react";
 
 import { useTransactions, useDeleteTransaction } from "../hooks/useTransactions";
 import TransactionSearch from "../components/transactions/TransactionSearch";
@@ -11,6 +11,7 @@ import TransactionsGrid from "../components/transactions/TransactionsGrid";
 import TransactionsEmptyState from "../components/transactions/TransactionsEmptyState";
 import TransactionsModals from "../components/transactions/TransactionsModals";
 import TransactionSorts from "../components/transactions/TransactionSorts";
+import { getErrorMessage } from "../utils/getErrorMessage";
 
 const Transaction = () => {
   const location = useLocation();
@@ -34,7 +35,13 @@ const Transaction = () => {
   const transactionsLimit = 10;
   const offset = transactionsLimit * (pageNumber - 1);
 
-  const { data: transactions, isLoading } =
+  const {
+    data: transactions,
+    isLoading,
+    error,
+    isFetching,
+    refetch,
+  } =
     useTransactions(selectedType, sortBy, order, transactionsLimit, offset);
 
   const { mutate: deleteTransaction, isPending } =
@@ -108,31 +115,48 @@ const Transaction = () => {
             isLoading={isLoading}
           />
 
-          <TransactionsGrid
-            transactions={transactions}
-            isLoading={isLoading}
-            onEdit={(tx) => {
-              setEditingTransaction(tx);
-              setIsEditOpen(true);
-            }}
-            onDelete={(tx) => {
-              setDeletingTransaction(tx);
-              setIsDeleteOpen(true);
-            }}
-          />
+          {error ? (
+            <div className="transactions-fetch-error" role="alert">
+              <p>{getErrorMessage(error)}</p>
+              <button
+                className="cv-button cv-button--secondary cv-focus-ring"
+                type="button"
+                disabled={isFetching}
+                onClick={() => void refetch()}
+              >
+                <RefreshCw size={16} aria-hidden="true" />
+                Try again
+              </button>
+            </div>
+          ) : (
+            <>
+              <TransactionsGrid
+                transactions={transactions}
+                isLoading={isLoading}
+                onEdit={(tx) => {
+                  setEditingTransaction(tx);
+                  setIsEditOpen(true);
+                }}
+                onDelete={(tx) => {
+                  setDeletingTransaction(tx);
+                  setIsDeleteOpen(true);
+                }}
+              />
 
-          {!isLoading && !transactions?.length && (
-            <TransactionsEmptyState onAdd={() => setIsAddOpen(true)} />
+              {!isLoading && !transactions?.length && (
+                <TransactionsEmptyState onAdd={() => setIsAddOpen(true)} />
+              )}
+
+              <TransactionPagination
+                onClickNext={() => setPageNumber((prev) => prev + 1)}
+                onClickPrevious={() => setPageNumber((prev) => prev - 1)}
+                pageNumber={pageNumber}
+                isLastPage={transactions?.length < transactionsLimit}
+                isFirstPage={pageNumber === 1}
+                transactions={transactions}
+              />
+            </>
           )}
-
-          <TransactionPagination
-            onClickNext={() => setPageNumber((prev) => prev + 1)}
-            onClickPrevious={() => setPageNumber((prev) => prev - 1)}
-            pageNumber={pageNumber}
-            isLastPage={transactions?.length < transactionsLimit}
-            isFirstPage={pageNumber === 1}
-            transactions={transactions}
-          />
         </section>
       </div>
 
