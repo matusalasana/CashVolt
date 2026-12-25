@@ -18,10 +18,8 @@ import { testDBConnection } from "./config/db.js";
 
 
 const app = express();
-const healthTemplate = readFileSync(
-  new URL("./templates/health.html", import.meta.url),
-  "utf8",
-);
+const healthHtml = `<!doctype html><html><body><h1>CashVolt API is running</h1></body></html>`;
+
 
 const formatUptime = (uptimeSeconds) => {
   const days = Math.floor(uptimeSeconds / 86_400);
@@ -43,7 +41,7 @@ app.get(["/health", "/api/health"], async (_req, res) => {
   );
   const status = databaseConnected ? "Operational" : "Degraded";
   const statusClass = databaseConnected ? "good" : "warning";
-  const html = healthTemplate
+  const html = healthHtml
     .replaceAll("{{STATUS}}", status)
     .replaceAll("{{STATUS_CLASS}}", statusClass)
     .replaceAll("{{DATABASE_STATUS}}", databaseConnected ? "Connected" : "Unavailable")
