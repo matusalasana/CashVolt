@@ -1,7 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "cashvolt",
-  "main": "src/index.js",
+  "main": "src/server.js",
   "compatibility_date": "2026-12-25",
   "compatibility_flags": ["nodejs_compat"]
 }
