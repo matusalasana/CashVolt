@@ -4,7 +4,7 @@ import dotenv from "dotenv";
 
 dotenv.config();
 
-export const db = (databaseUrl) => {
+export const sql = (databaseUrl) => {
   if (!databaseUrl) {
     throw new Error("DATABASE_URL is not configured");
   }
