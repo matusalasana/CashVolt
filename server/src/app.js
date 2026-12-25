@@ -2,7 +2,6 @@ import express from "express";
 import { readFileSync } from "node:fs";
 import cors from "cors";
 import cookieParser from "cookie-parser";
-import rateLimit from "express-rate-limit";
 
 import authRoutes from "./modules/auth/auth.routes.js";
 import accountsRoutes from "./modules/accounts/accounts.routes.js";
@@ -58,16 +57,9 @@ app.get(["/health", "/api/health"], async (_req, res) => {
     .send(html);
 });
 
-// Rate limiter
-const limiter = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  max: 100,
-});
-
 // Middlewares
 app.use(express.json());
 app.use(cookieParser());
-app.use(limiter);
 
 app.use(
   cors({
