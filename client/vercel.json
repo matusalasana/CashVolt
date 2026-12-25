@@ -2,7 +2,7 @@
   "rewrites": [
     {
       "source": "/api/(.*)",
-      "destination": "https://cashvolt-vxtn.onrender.com/api/$1"
+      "destination": "https://cashvolt.matusalasana.workers.dev/api/$1"
     },
     {
       "source": "/(.*)",
