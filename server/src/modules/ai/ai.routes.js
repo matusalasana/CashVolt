@@ -1,5 +1,4 @@
 import express from "express";
-import rateLimit from "express-rate-limit";
 import { protect } from "../../middleware/auth.middleware.js";
 import {
   categoryRequestSchema,
@@ -16,18 +15,6 @@ import {
 
 const router = express.Router();
 
-const aiRateLimit = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  limit: 20,
-  standardHeaders: true,
-  legacyHeaders: false,
-  keyGenerator: (req) => String(req.user.userId),
-  handler: (_req, res) =>
-    res.status(429).json({
-      message: "AI request limit reached. Try again later.",
-      code: "AI_RATE_LIMITED",
-    }),
-});
 
 const validate = (schema, source, target) => (req, res, next) => {
   const parsed = schema.safeParse(req[source]);
@@ -47,8 +34,6 @@ const validate = (schema, source, target) => (req, res, next) => {
 };
 
 router.use(protect);
-router.use(aiRateLimit);
-
 router.get("/insights", getInsights);
 router.post("/chat", validate(chatRequestSchema, "body", "validatedBody"), postChat);
 router.get(
