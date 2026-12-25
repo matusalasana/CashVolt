@@ -1,16 +1,29 @@
-import { neon } from "@neondatabase/serverless"
-import dotenv from "dotenv"
 
-dotenv.config()
+import { neon } from "@neondatabase/serverless";
+import dotenv from "dotenv";
 
-export const sql = neon(process.env.DATABASE_URL)
-export const testDBConnection = async ({ log = true } = {}) => {
+dotenv.config();
+
+export const getSQL = (databaseUrl) => {
+  if (!databaseUrl) {
+    throw new Error("DATABASE_URL is not configured");
+  }
+
+  return neon(databaseUrl);
+};
+
+export const testDBConnection = async (
+  { databaseUrl = process.env.DATABASE_URL, log = true } = {}
+) => {
   try {
-    const result = await sql`SELECT NOW()`;
-    if (log) console.log('✅ Database connected ');
+    const sql = getSQL(databaseUrl);
+    await sql`SELECT NOW()`;
+
+    if (log) console.log("✅ Database connected");
+
     return true;
   } catch (err) {
-    if (log) console.error('❌ Database connection failed:', err);
+    if (log) console.error("❌ Database connection failed:", err);
     return false;
   }
 };
