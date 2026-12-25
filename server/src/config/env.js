@@ -1,10 +1,21 @@
+import { env as cfEnv } from "cloudflare:workers";
 import dotenv from "dotenv";
 
 dotenv.config();
 
-export const PORT = process.env.PORT || 3000;
-export const FRONTEND_URL = process.env.FRONTEND_URL || "https://cash-volt.vercel.app";
-export const FRONTEND_LOCALHOST_URL = process.env.FRONTEND_LOCALHOST_URL || "http://localhost:5173";
-export const DATABASE_URL = process.env.DATABASE_URL;
-export const JWT_SECRET = process.env.JWT_SECRET;
-export const NODE_ENV = process.env.NODE_ENV;
+const getVar = (key, fallback = undefined) => {
+  return cfEnv?.[key] ?? process.env?.[key] ?? fallback;
+};
+
+export const env = {
+  get PORT() { return getVar("PORT", "3000"); },
+  get NODE_ENV() { return getVar("NODE_ENV", "production"); },
+  get DATABASE_URL() { return getVar("DATABASE_URL"); },
+  get JWT_SECRET() { return getVar("JWT_SECRET"); },
+  get AI_API_KEY() { return getVar("AI_API_KEY"); },
+  get AI_MODEL() { return getVar("AI_MODEL"); },
+  get AI_PROVIDER() { return getVar("AI_PROVIDER"); },
+  get AI_REQUEST_TIMEOUT_MS() { return Number(getVar("AI_REQUEST_TIMEOUT_MS", 30000)); },
+  get FRONTEND_URL() { return getVar("FRONTEND_URL"); },
+  get FRONTEND_LOCALHOST_URL() { return getVar("FRONTEND_LOCALHOST_URL"); },
+};

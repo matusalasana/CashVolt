@@ -1,4 +1,4 @@
-import { JWT_SECRET } from "../../config/env.js";
+import { env } from "../../config/env.js";
 import { hashPassword, comparePassword } from "../../utils/hash.js";
 import { signToken } from "../../utils/jwt.js";
 import {

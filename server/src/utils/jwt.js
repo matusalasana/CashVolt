@@ -1,9 +1,9 @@
 import jwt from "jsonwebtoken";
-import { JWT_SECRET } from "../config/env.js";
+import { env } from "../config/env.js";
 
 // Create token
 export const signToken = (payload) => {
-  return jwt.sign(payload, JWT_SECRET, {
+  return jwt.sign(payload, env.JWT_SECRET, {
     expiresIn: "7d",
   });
 };
@@ -11,7 +11,7 @@ export const signToken = (payload) => {
 // Verify token
 export const verifyToken = (token) => {
   try {
-    return jwt.verify(token, JWT_SECRET);
+    return jwt.verify(token, env.JWT_SECRET);
   } catch (error) {
     throw new Error("Invalid or expired token");
   }

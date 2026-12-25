@@ -4,7 +4,7 @@ import {
   updateUserService,
   getMeService
 } from "./auth.service.js";
-import { NODE_ENV } from "../../config/env.js"
+import { env } from "../../config/env.js"
 
 // REGISTER
 export const registerUser = async (req, res) => {
@@ -33,8 +33,8 @@ export const loginUser = async (req, res) => {
 
     res.cookie("token", token, {
       httpOnly: true,
-      secure: NODE_ENV === "production" ? true : false,
-      sameSite: NODE_ENV === "production" ? "none" : "lax",
+      secure: env.NODE_ENV === "production" ? true : false,
+      sameSite: env.NODE_ENV === "production" ? "none" : "lax",
       maxAge: 7 * 24 * 60 * 60 * 1000,
       path: "/"
     });
@@ -78,8 +78,8 @@ export const updateUser = async (req, res) => {
 export const logoutUser = (req, res) => {
   res.clearCookie("token", {
     httpOnly: true,
-    secure: NODE_ENV === "production" ? true : false,
-    sameSite: NODE_ENV === "production" ? "none" : "lax",
+    secure: env.NODE_ENV === "production" ? true : false,
+    sameSite: env.NODE_ENV === "production" ? "none" : "lax",
     path: "/"
   });
 

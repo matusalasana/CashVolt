@@ -12,7 +12,7 @@ import savingsRoutes from "./modules/savings/savings.routes.js";
 import analyticsRoutes from "./modules/analytics/analytics.routes.js";
 import usersRoutes from "./modules/users/users.routes.js";
 import aiRoutes from "./modules/ai/ai.routes.js";
-import {FRONTEND_URL, FRONTEND_LOCALHOST_URL  } from "./config/env.js";
+import { env  } from "./config/env.js";
 import { testDBConnection } from "./config/db.js";
 
 
@@ -63,7 +63,7 @@ app.use(cookieParser());
 
 app.use(
   cors({
-    origin: [ FRONTEND_URL, FRONTEND_LOCALHOST_URL ],
+    origin: [ env.FRONTEND_URL, env.FRONTEND_LOCALHOST_URL ],
     credentials: true,
   })
 );
